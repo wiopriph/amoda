@@ -33,8 +33,12 @@ const cards = cardSpecs.map((spec) => {
 });
 
 const WIDTH = 1600;
-const CARD_TOP = 220;
-const CARD_HEIGHT = 600;
+const ROW_STEP = 100;
+const FULL_ROWS = 3;
+const rowCount = Math.max(...cards.map(card => card.rows.length));
+// Карточка рассчитана на три строки; при меньшем числе укорачивается и остаётся по центру той же области
+const CARD_HEIGHT = 600 - Math.max(0, FULL_ROWS - rowCount) * ROW_STEP;
+const CARD_TOP = 220 + (600 - CARD_HEIGHT) / 2;
 const GAP = 28;
 // Карточка статьи в списке блога обрезает обложку до 4:3, поэтому данные держим в центральных 1200px
 const SIDE = 216;
@@ -57,11 +61,12 @@ const renderTape = (left) => {
 const renderCard = (card, index) => {
   const left = SIDE + index * (cardWidth + GAP);
   const center = left + cardWidth / 2;
-  const rowStep = 100;
   const rowsTop = CARD_TOP + 300;
+  // У Georgia цифры минускульные и проваливаются под базовую линию, для номеров берём шрифт с ровными
+  const headFont = /^\d+$/.test(card.head) ? '\'Times New Roman\', Times, serif' : 'Georgia, serif';
 
   const rows = card.rows.map((row, rowIndex) => {
-    const baseline = rowsTop + rowIndex * rowStep;
+    const baseline = rowsTop + rowIndex * ROW_STEP;
 
     return `<text x="${center}" y="${baseline}" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="22" letter-spacing="4" fill="#9d174d">${escapeXml(row.label.toUpperCase())}</text>
       <text x="${center}" y="${baseline + 48}" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="44" fill="#111111">${escapeXml(row.value)}</text>`;
@@ -72,7 +77,7 @@ const renderCard = (card, index) => {
       <rect x="${left}" y="${CARD_TOP}" width="${cardWidth}" height="${CARD_HEIGHT}" fill="#ffffff"/>
       ${renderTape(left)}
     </g>
-    <text x="${center}" y="${CARD_TOP + 200}" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="150" fill="#831843">${escapeXml(card.head)}</text>
+    <text x="${center}" y="${CARD_TOP + 200}" text-anchor="middle" font-family="${headFont}" font-style="italic" font-size="150" fill="#831843">${escapeXml(card.head)}</text>
     <rect x="${center - 30}" y="${CARD_TOP + 232}" width="60" height="4" rx="2" fill="#f6339a"/>
     ${rows.join('')}`;
 };
