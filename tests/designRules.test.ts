@@ -35,6 +35,25 @@ describe('правила дизайна витрины', () => {
     expect(storefrontFiles.some(file => file.path.startsWith('pages/admin/'))).toBe(false);
   });
 
+  it('сетку товаров собирает только CatalogGrid', () => {
+    // Герой главной и блок в статье блога раскладывают карточки по-своему
+    const ownLayouts = ['components/HomeHero.vue', 'components/content/ProductGrid.vue'];
+    const offenders = storefrontFiles
+      .filter(file => file.source.includes('<ProductCard') && !file.source.includes('<CatalogGrid') && !ownLayouts.includes(file.path))
+      .map(file => file.path);
+
+    expect(offenders).toEqual([]);
+  });
+
+  it('выбранное в каталоге и фильтрах не красится розовым', () => {
+    const catalogControls = ['components/CatalogFilterBar.vue', 'components/CatalogFilterSheet.vue', 'components/CategoryPills.vue', 'components/ColorSwatch.vue'];
+    const offenders = storefrontFiles
+      .filter(file => catalogControls.includes(file.path) && /\b(bg|border|ring|text)-primary\b/.test(file.source))
+      .map(file => file.path);
+
+    expect(offenders).toEqual([]);
+  });
+
   it('заголовки не набираются font-black, для них есть утилиты heading-*', () => {
     // Код из SMS - не заголовок, там жирные цифры нужны для читаемости
     expect(findOffenders(/\bfont-black\b/, ['components/Auth/PhoneLogin.vue'])).toEqual([]);
