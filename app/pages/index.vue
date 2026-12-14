@@ -144,8 +144,6 @@ const shoppingSteps = [
 // Компактный SEO-абзац на «tu», без повторов сообщений страницы
 const seoDescription = 'A Amoda é uma loja online de roupa feminina em Angola. Escolhes as peças no site, recebes sem pagamento antecipado e experimentas antes de decidir. Se gostares, levas e pagas na hora — em dinheiro ou TPA. Se não gostares, devolves sem custo. Entregamos em Luanda e enviamos para as províncias.';
 
-const { makeWhatsappHref } = useWhatsappLink();
-const whatsappHref = makeWhatsappHref(() => 'Olá! Preciso de ajuda para escolher peças na Amoda.');
 
 const startShoppingTo = { name: 'products' } as const;
 </script>
@@ -272,10 +270,5 @@ const startShoppingTo = { name: 'products' } as const;
         />
       </section>
     </UPageBody>
-
-    <WhatsappButton
-      :to="whatsappHref"
-      aria-label="Falar com a Amoda no WhatsApp"
-    />
   </UPage>
 </template>

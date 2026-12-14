@@ -85,8 +85,6 @@ const tocLinks = computed(() =>
 
 const faqEntries = computed(() => article.value?.faq || []);
 
-const { makeWhatsappHref } = useWhatsappLink();
-const whatsappHref = makeWhatsappHref(() => `Olá! Li o artigo «${article.value?.title}» no blog da Amoda e preciso de ajuda.`);
 
 // --- SEO ---
 
@@ -371,10 +369,5 @@ const faqAccordionItems = computed(() =>
         </aside>
       </div>
     </UPageBody>
-
-    <WhatsappButton
-      :to="whatsappHref"
-      aria-label="Falar com a Amoda no WhatsApp"
-    />
   </UPage>
 </template>

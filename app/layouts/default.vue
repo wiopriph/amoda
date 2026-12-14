@@ -1,13 +1,9 @@
 <template>
-  <UApp>
-    <AppHeader />
-
+  <AppShell>
     <UMain>
       <UContainer>
         <NuxtPage />
       </UContainer>
     </UMain>
-
-    <AppFooter />
-  </UApp>
+  </AppShell>
 </template>

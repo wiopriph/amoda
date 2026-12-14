@@ -35,9 +35,7 @@ const activeLabel = computed(() => NAV_ITEMS.find(navItem => navItem.isActive(ro
 </script>
 
 <template>
-  <UApp>
-    <AppHeader />
-
+  <AppShell>
     <UMain>
       <UContainer>
         <div class="mx-auto max-w-6xl sm:px-6 lg:px-8">
@@ -95,7 +93,5 @@ const activeLabel = computed(() => NAV_ITEMS.find(navItem => navItem.isActive(ro
         </div>
       </UContainer>
     </UMain>
-
-    <AppFooter />
-  </UApp>
+  </AppShell>
 </template>

@@ -280,10 +280,5 @@ const whatsappHref = makeWhatsappHref(() => `Olá! Estou à procura de: ${submit
         </div>
       </section>
     </UPageBody>
-
-    <WhatsappButton
-      :to="whatsappHref"
-      aria-label="Falar com a Amoda no WhatsApp"
-    />
   </UPage>
 </template>

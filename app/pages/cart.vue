@@ -413,7 +413,7 @@ watchCartCoupon();
           </aside>
         </div>
 
-        <div class="fixed bottom-0 left-0 right-0 z-60 border-t border-neutral-200 bg-white p-3 shadow-[0_-8px_24px_rgba(0,0,0,0.06)] lg:hidden">
+        <div class="fixed bottom-(--app-tabbar-height) left-0 right-0 z-40 border-t border-neutral-200 bg-white p-3 shadow-[0_-8px_24px_rgba(0,0,0,0.06)] lg:hidden">
           <div class="mx-auto max-w-5xl">
             <div class="mb-2 flex items-center justify-between gap-3">
               <div>
