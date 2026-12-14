@@ -15,8 +15,7 @@ type TabItem = {
 
 const route = useRoute();
 
-const { count: cartCount } = useCart();
-const { count: favoritesCount } = useFavorites();
+const { cartCount, favoritesCount } = useNavCounters();
 const { user } = useAuth();
 
 const tabs = computed<TabItem[]>(() => [

@@ -13,8 +13,7 @@ const isActiveCategory = (slug: string) => route.name === 'category-slug' && rou
 
 const { openMenu } = useAppMenu();
 
-const { count } = useCart();
-const { count: favoritesCount } = useFavorites();
+const { cartCount, favoritesCount } = useNavCounters();
 
 const { user } = useAuth();
 const accountRoute = computed(() => (user.value ? { name: 'conta' } : { name: 'entrar' }));
@@ -97,11 +96,11 @@ const COUNTER_CLASS = 'absolute -right-1 -top-1 rounded-full bg-primary px-1.5 p
             </span>
 
             <span
-              v-if="count"
-              :aria-label="cartCountLabel(count)"
+              v-if="cartCount"
+              :aria-label="cartCountLabel(cartCount)"
               :class="COUNTER_CLASS"
             >
-              {{ count }}
+              {{ cartCount }}
             </span>
           </UButton>
         </div>
