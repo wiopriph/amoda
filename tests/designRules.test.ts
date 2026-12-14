@@ -63,6 +63,14 @@ describe('правила дизайна витрины', () => {
     expect(offenders).toEqual([]);
   });
 
+  it('на витрине нет рамок-шапок и розовых подложек', () => {
+    const offenders = storefrontFiles
+      .filter(file => /\brounded-3xl\b|\b(?:bg|border)-primary\/\d+\b|\b(?:bg|border|text)-pink-\d+\b/.test(file.source))
+      .map(file => file.path);
+
+    expect(offenders).toEqual([]);
+  });
+
   it('заголовки не набираются font-black, для них есть утилиты heading-*', () => {
     // Код из SMS - не заголовок, там жирные цифры нужны для читаемости
     expect(findOffenders(/\bfont-black\b/, ['components/Auth/PhoneLogin.vue'])).toEqual([]);
