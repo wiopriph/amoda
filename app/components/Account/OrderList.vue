@@ -41,7 +41,7 @@ const itemsLabel = (count: number) => (count === 1 ? '1 peça' : `${count} peça
 
       <div class="min-w-0 flex-1">
         <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <span class="text-sm font-black text-highlighted">
+          <span class="text-sm font-bold text-highlighted">
             #{{ order.number }}
           </span>
 
@@ -58,7 +58,7 @@ const itemsLabel = (count: number) => (count === 1 ? '1 peça' : `${count} peça
           {{ formatDate(order.createdAt) }} · {{ itemsLabel(order.itemsCount) }}
         </div>
 
-        <div class="mt-1 text-sm font-bold text-primary">
+        <div class="mt-1 text-sm price">
           {{ formatPrice(order.total) }}
         </div>
       </div>

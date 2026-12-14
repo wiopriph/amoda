@@ -100,7 +100,7 @@ useHead({
             />
           </div>
 
-          <h1 class="mt-4 text-3xl font-black tracking-tight text-highlighted sm:text-5xl">
+          <h1 class="mt-4 heading-page">
             Reserva criada com sucesso
           </h1>
 
@@ -109,7 +109,7 @@ useHead({
               Número da reserva
             </div>
 
-            <div class="text-2xl font-black text-primary">
+            <div class="text-2xl price">
               #{{ orderNumber }}
             </div>
           </div>
@@ -154,7 +154,7 @@ useHead({
         <section class="mt-5 grid gap-5 sm:mt-6 lg:grid-cols-[1fr_340px] lg:items-start">
           <div class="space-y-5">
             <UCard>
-              <h2 class="text-lg font-black text-highlighted">
+              <h2 class="heading-block">
                 Onde experimentar
               </h2>
 
@@ -209,7 +209,7 @@ useHead({
             </UCard>
 
             <UCard>
-              <h2 class="text-lg font-black text-highlighted">
+              <h2 class="heading-block">
                 Itens reservados
               </h2>
 
@@ -243,7 +243,7 @@ useHead({
                         {{ orderItem.qty }} × {{ formatPrice(orderItem.unitPrice) }}
                       </div>
 
-                      <div class="text-sm font-black text-primary">
+                      <div class="text-sm price">
                         {{ formatPrice(orderItem.totalPrice) }}
                       </div>
                     </div>
@@ -271,7 +271,7 @@ useHead({
                     Total se levar tudo
                   </span>
 
-                  <span class="text-lg font-black text-primary">
+                  <span class="text-lg price">
                     {{ formatPrice(orderTotal) }}
                   </span>
                 </div>
@@ -285,7 +285,7 @@ useHead({
 
           <aside class="space-y-5">
             <UCard>
-              <h2 class="text-base font-bold text-highlighted">
+              <h2 class="heading-item">
                 O que acontece agora?
               </h2>
 
@@ -307,7 +307,7 @@ useHead({
             </UCard>
 
             <UCard>
-              <h2 class="text-base font-bold text-highlighted">
+              <h2 class="heading-item">
                 Os seus dados
               </h2>
 

@@ -90,7 +90,7 @@ function onFanCardClick(slotIndex: number, event: MouseEvent) {
           <span>{{ heroContent.socialProof }}</span>
         </NuxtLink>
 
-        <h1 class="mt-4 text-[1.9rem] font-black leading-tight tracking-tight text-highlighted text-balance sm:text-4xl lg:text-5xl">
+        <h1 class="mt-4 font-display text-[1.9rem] font-normal leading-tight tracking-tight text-highlighted text-balance sm:text-4xl lg:text-5xl">
           {{ heroContent.title }}
         </h1>
 

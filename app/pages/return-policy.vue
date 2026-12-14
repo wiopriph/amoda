@@ -78,7 +78,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Preciso de ajuda com troca ou
           Sem pagamento antes de experimentar
         </UBadge>
 
-        <h1 class="text-3xl font-black tracking-tight text-highlighted sm:text-5xl">
+        <h1 class="heading-page">
           Trocas e devoluções
         </h1>
 
@@ -104,7 +104,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Preciso de ajuda com troca ou
 
       <section class="mt-5 sm:mt-6">
         <UCard class="border-primary/20 bg-primary/5">
-          <h2 class="text-xl font-black text-highlighted">
+          <h2 class="heading-block">
             O mais importante
           </h2>
 
@@ -116,7 +116,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Preciso de ajuda com troca ou
 
       <section class="mt-5 sm:mt-6">
         <UCard>
-          <h2 class="text-xl font-black text-highlighted">
+          <h2 class="heading-block">
             Regras depois da compra
           </h2>
 
@@ -133,7 +133,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Preciso de ajuda com troca ou
                 />
 
                 <h3
-                  class="font-bold text-highlighted"
+                  class="heading-item"
                   v-text="rule.title"
                 />
               </div>
@@ -149,7 +149,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Preciso de ajuda com troca ou
 
       <section class="mt-5 sm:mt-6">
         <UCard>
-          <h2 class="text-xl font-black text-highlighted">
+          <h2 class="heading-block">
             Como pedir troca ou devolução
           </h2>
 

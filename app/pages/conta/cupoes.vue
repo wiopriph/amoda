@@ -92,7 +92,7 @@ const conditions = (coupon: AccountCoupon) => {
 
         <div class="min-w-0 flex-1">
           <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span class="text-lg font-black text-highlighted">
+            <span class="heading-block">
               {{ couponLabel(coupon) }}
             </span>
 

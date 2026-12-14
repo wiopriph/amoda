@@ -276,7 +276,7 @@ watchCartCoupon();
 
                     <div class="flex min-w-0 items-center justify-between gap-3 sm:block sm:text-right">
                       <div
-                        class="text-base font-black text-primary sm:text-lg"
+                        class="text-base price sm:text-lg"
                         v-text="formatPrice(cartItem.price * cartItem.qty)"
                       />
 
@@ -299,7 +299,7 @@ watchCartCoupon();
           <aside>
             <div class="sticky top-24 space-y-4">
               <UCard class="border-primary/20 bg-primary/5 hidden lg:block">
-                <h2 class="text-lg font-black text-highlighted">
+                <h2 class="heading-block">
                   Resumo do pedido
                 </h2>
 
@@ -327,7 +327,7 @@ watchCartCoupon();
                     </span>
 
                     <span
-                      class="text-lg font-black text-primary"
+                      class="text-lg price"
                       v-text="formatPrice(totalWithCoupon)"
                     />
                   </div>
@@ -422,7 +422,7 @@ watchCartCoupon();
                 </div>
 
                 <div
-                  class="text-lg font-black text-primary"
+                  class="text-lg price"
                   v-text="formatPrice(totalWithCoupon)"
                 />
               </div>

@@ -180,7 +180,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Quero falar com a Amoda sobre
           </UBadge>
         </div>
 
-        <h1 class="mt-5 text-3xl font-black tracking-tight text-highlighted sm:text-5xl">
+        <h1 class="mt-5 heading-page">
           Escolhe online. Experimenta antes de pagar.
         </h1>
 
@@ -216,7 +216,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Quero falar com a Amoda sobre
       <section class="mt-5 sm:mt-6">
         <UCard>
           <div>
-            <h2 class="text-xl font-bold text-highlighted">
+            <h2 class="heading-section">
               Comprar roupa online sem medo
             </h2>
 
@@ -238,7 +238,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Quero falar com a Amoda sobre
                 />
 
                 <h3
-                  class="font-semibold text-highlighted"
+                  class="heading-item"
                   v-text="valueCard.title"
                 />
               </div>
@@ -254,7 +254,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Quero falar com a Amoda sobre
 
       <section class="mt-5 sm:mt-6">
         <UCard>
-          <h2 class="text-xl font-bold text-highlighted">
+          <h2 class="heading-section">
             Como funciona
           </h2>
 
@@ -271,7 +271,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Quero falar com a Amoda sobre
 
               <div class="min-w-0">
                 <h3
-                  class="font-semibold text-highlighted"
+                  class="heading-item"
                   v-text="purchaseStep.title"
                 />
 
@@ -300,7 +300,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Quero falar com a Amoda sobre
         <UCard class="border-primary/20 bg-primary/5">
           <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 class="text-lg font-bold text-highlighted">
+              <h2 class="heading-block">
                 Queres ver onde experimentar?
               </h2>
 
@@ -323,7 +323,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Quero falar com a Amoda sobre
 
       <section class="mt-5 sm:mt-6">
         <UCard>
-          <h2 class="text-xl font-bold text-highlighted">
+          <h2 class="heading-section">
             Informações importantes
           </h2>
 
@@ -340,7 +340,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Quero falar com a Amoda sobre
                 />
 
                 <h3
-                  class="font-semibold text-highlighted"
+                  class="heading-item"
                   v-text="infoCard.title"
                 />
               </div>
@@ -368,7 +368,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Quero falar com a Amoda sobre
       <section class="mt-5 sm:mt-6">
         <UCard>
           <template #header>
-            <h2 class="text-xl font-bold text-highlighted">
+            <h2 class="heading-section">
               Dúvidas frequentes
             </h2>
           </template>

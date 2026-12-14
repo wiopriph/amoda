@@ -131,7 +131,7 @@ useHead(() => ({
       <section
         class="overflow-hidden rounded-3xl border border-pink-100 bg-gradient-to-br from-pink-50 via-white to-fuchsia-50 p-5 shadow-sm sm:p-8"
       >
-        <h1 class="text-3xl font-black tracking-tight text-highlighted sm:text-5xl">
+        <h1 class="heading-page">
           Todos os produtos
         </h1>
 

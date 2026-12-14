@@ -59,7 +59,7 @@ const goTo = (path: string) => clearError({ redirect: path });
                 {{ statusCode }} · {{ title }}
               </p>
 
-              <h1 class="mt-4 text-[2.5rem] font-black leading-[1.05] tracking-tight text-highlighted sm:mt-5 sm:text-6xl sm:leading-[1.02] lg:text-7xl">
+              <h1 class="mt-4 font-display text-[2.5rem] font-normal leading-[1.05] tracking-tight text-highlighted sm:mt-5 sm:text-6xl sm:leading-[1.02] lg:text-7xl">
                 <template v-if="is404">
                   Este look<br>não está aqui.
                 </template>

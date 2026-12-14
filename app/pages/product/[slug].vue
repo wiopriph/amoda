@@ -770,7 +770,7 @@ useHead(() => ({
             </nav>
 
             <h1
-              class="text-lg font-medium leading-snug text-highlighted sm:text-xl"
+              class="heading-title"
               v-text="product?.title"
             />
 
@@ -1042,7 +1042,7 @@ useHead(() => ({
             class="border-gray-200 bg-gray-50"
           >
             <div>
-              <h2 class="text-base font-bold text-highlighted">
+              <h2 class="heading-item">
                 Produto indisponível
               </h2>
 
@@ -1165,7 +1165,7 @@ useHead(() => ({
           </div>
 
           <div v-if="product?.description">
-            <h2 class="text-base font-bold text-highlighted">
+            <h2 class="heading-item">
               Descrição
             </h2>
 
@@ -1176,7 +1176,7 @@ useHead(() => ({
           </div>
 
           <div>
-            <h2 class="text-base font-bold text-highlighted">
+            <h2 class="heading-item">
               Partilhar
             </h2>
 
@@ -1213,7 +1213,7 @@ useHead(() => ({
         v-if="recommendedProducts.length"
         class="mt-10"
       >
-        <h2 class="text-2xl font-black tracking-tight text-highlighted">
+        <h2 class="heading-section">
           Também podes gostar
         </h2>
 
@@ -1293,7 +1293,7 @@ useHead(() => ({
                 />
 
                 <div
-                  class="mt-1 text-sm font-bold text-primary"
+                  class="mt-1 text-sm price"
                   v-text="formattedPrice"
                 />
               </div>

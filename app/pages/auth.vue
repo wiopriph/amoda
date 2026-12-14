@@ -81,7 +81,7 @@ const onMagicLink = async () => {
   <UPage>
     <UPageBody class="mx-auto max-w-sm sm:px-6 lg:px-8">
       <UCard>
-        <div class="mb-4 flex items-center gap-2 text-lg font-black text-highlighted">
+        <div class="mb-4 flex items-center gap-2 heading-block">
           <UIcon
             name="i-lucide-shield-check"
             class="size-5 text-primary"

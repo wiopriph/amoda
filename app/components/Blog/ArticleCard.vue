@@ -30,7 +30,7 @@ defineProps<{
     </div>
 
     <div class="flex flex-col px-4 py-3 sm:px-5 sm:py-4">
-      <h3 class="text-base font-extrabold leading-snug tracking-tight text-highlighted transition group-hover:text-primary sm:text-lg">
+      <h3 class="heading-title transition group-hover:text-primary">
         {{ article.title }}
       </h3>
 

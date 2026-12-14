@@ -226,7 +226,7 @@ const faqAccordionItems = computed(() =>
           Rascunho
         </UBadge>
 
-        <h1 class="mt-2 text-2xl font-black tracking-tight text-highlighted sm:mt-3 sm:text-4xl">
+        <h1 class="mt-2 heading-page sm:mt-3">
           {{ article.title }}
         </h1>
       </header>
@@ -274,7 +274,7 @@ const faqAccordionItems = computed(() =>
             v-if="faqAccordionItems.length"
             class="mt-10"
           >
-            <h2 class="text-xl font-black tracking-tight text-highlighted sm:text-2xl">
+            <h2 class="heading-section">
               Perguntas frequentes
             </h2>
 
@@ -289,7 +289,7 @@ const faqAccordionItems = computed(() =>
             v-if="categoryLinks.length"
             class="mt-10 rounded-2xl border border-pink-100 bg-pink-50/50 p-5"
           >
-            <h2 class="text-base font-extrabold text-highlighted">
+            <h2 class="heading-item">
               Ver na loja
             </h2>
 
@@ -333,7 +333,7 @@ const faqAccordionItems = computed(() =>
             v-if="relatedArticles?.length"
             class="mt-10"
           >
-            <h2 class="text-xl font-black tracking-tight text-highlighted sm:text-2xl">
+            <h2 class="heading-section">
               Artigos relacionados
             </h2>
 

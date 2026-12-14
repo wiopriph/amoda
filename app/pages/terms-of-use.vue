@@ -102,7 +102,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Tenho uma dúvida sobre os te
           Sem complicação
         </UBadge>
 
-        <h1 class="text-3xl font-black sm:text-5xl">
+        <h1 class="heading-page">
           Termos de Uso
         </h1>
 
@@ -127,7 +127,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Tenho uma dúvida sobre os te
 
       <section class="mt-6">
         <UCard class="border-primary/20 bg-primary/5">
-          <h2 class="text-xl font-black">
+          <h2 class="heading-block">
             Resumo rápido
           </h2>
 
@@ -149,7 +149,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Tenho uma dúvida sobre os te
             />
 
             <h2
-              class="font-bold"
+              class="heading-item"
               v-text="section.title"
             />
           </div>

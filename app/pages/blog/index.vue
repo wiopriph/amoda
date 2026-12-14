@@ -123,7 +123,7 @@ useHead(() => ({
           </span>
         </nav>
 
-        <h1 class="mt-3 text-2xl font-black tracking-tight text-highlighted sm:mt-4 sm:text-5xl">
+        <h1 class="mt-3 heading-page sm:mt-4">
           Blog da Amoda
         </h1>
 

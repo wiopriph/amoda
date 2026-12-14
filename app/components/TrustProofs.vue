@@ -44,7 +44,7 @@ const openViewer = (index: number) => {
 
 <template>
   <section class="mt-6 sm:mt-10">
-    <h2 class="text-2xl font-black tracking-tight text-highlighted sm:text-3xl">
+    <h2 class="heading-section">
       Quem já comprou connosco
     </h2>
 

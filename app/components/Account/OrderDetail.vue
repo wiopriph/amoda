@@ -50,7 +50,7 @@ const variantLabel = (item: any) => [item.variant?.size, colorLabel(item.variant
       </UButton>
 
       <div class="flex flex-wrap items-center gap-3">
-        <h1 class="text-2xl font-black tracking-tight text-highlighted sm:text-4xl">
+        <h1 class="heading-page">
           Pedido #{{ order.number }}
         </h1>
 
@@ -83,7 +83,7 @@ const variantLabel = (item: any) => [item.variant?.size, colorLabel(item.variant
 
     <div class="grid gap-5 lg:grid-cols-[1fr_320px] lg:items-start">
       <UCard>
-        <h2 class="text-lg font-black text-highlighted">
+        <h2 class="heading-block">
           Peças
         </h2>
 
@@ -118,7 +118,7 @@ const variantLabel = (item: any) => [item.variant?.size, colorLabel(item.variant
                   {{ item.qty }} × {{ formatPrice(item.unitPrice) }}
                 </div>
 
-                <div class="text-sm font-black text-primary">
+                <div class="text-sm price">
                   {{ formatPrice(item.totalPrice) }}
                 </div>
               </div>
@@ -146,7 +146,7 @@ const variantLabel = (item: any) => [item.variant?.size, colorLabel(item.variant
               Total se levares tudo
             </span>
 
-            <span class="text-lg font-black text-primary">
+            <span class="text-lg price">
               {{ formatPrice(totals.total) }}
             </span>
           </div>
@@ -158,7 +158,7 @@ const variantLabel = (item: any) => [item.variant?.size, colorLabel(item.variant
       </UCard>
 
       <UCard v-if="pickupOffice">
-        <h2 class="text-base font-bold text-highlighted">
+        <h2 class="heading-item">
           Ponto para experimentar
         </h2>
 

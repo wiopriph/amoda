@@ -45,7 +45,7 @@ const waLink = makeWhatsappHref(() => 'Olá! Preciso de ajuda com uma escolha na
           Atendimento rápido
         </UBadge>
 
-        <h1 class="text-3xl font-black tracking-tight text-highlighted sm:text-5xl">
+        <h1 class="heading-page">
           Como podemos ajudar?
         </h1>
 
@@ -75,7 +75,7 @@ const waLink = makeWhatsappHref(() => 'Olá! Preciso de ajuda com uma escolha na
                 class="size-4 text-green-600"
               />
 
-              <h2 class="text-lg font-bold text-highlighted">
+              <h2 class="heading-block">
                 WhatsApp
               </h2>
             </div>
@@ -104,7 +104,7 @@ const waLink = makeWhatsappHref(() => 'Olá! Preciso de ajuda com uma escolha na
                 class="size-4 text-pink-600"
               />
 
-              <h2 class="text-lg font-bold text-highlighted">
+              <h2 class="heading-block">
                 TikTok
               </h2>
             </div>
@@ -133,7 +133,7 @@ const waLink = makeWhatsappHref(() => 'Olá! Preciso de ajuda com uma escolha na
                 class="size-4 text-blue-600"
               />
 
-              <h2 class="text-lg font-bold text-highlighted">
+              <h2 class="heading-block">
                 Facebook
               </h2>
             </div>
@@ -162,7 +162,7 @@ const waLink = makeWhatsappHref(() => 'Olá! Preciso de ajuda com uma escolha na
                 class="size-4 text-gray-600"
               />
 
-              <h2 class="text-lg font-bold text-highlighted">
+              <h2 class="heading-block">
                 Email
               </h2>
             </div>
@@ -194,7 +194,7 @@ const waLink = makeWhatsappHref(() => 'Olá! Preciso de ajuda com uma escolha na
                   class="size-4 text-primary"
                 />
 
-                <h2 class="text-lg font-bold text-highlighted">
+                <h2 class="heading-block">
                   Endereço
                 </h2>
               </div>

@@ -122,7 +122,7 @@ const isOpen = computed({
     <template #body>
       <div class="flex max-h-[80vh] flex-col">
         <div class="flex items-center justify-between px-1 pb-3">
-          <h2 class="text-lg font-bold text-highlighted">
+          <h2 class="heading-block">
             Filtrar
           </h2>
 

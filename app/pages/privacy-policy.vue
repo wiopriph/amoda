@@ -121,7 +121,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Preciso de ajuda com privacid
           Privacidade simples
         </UBadge>
 
-        <h1 class="text-3xl font-black tracking-tight text-highlighted sm:text-5xl">
+        <h1 class="heading-page">
           Política de Privacidade
         </h1>
 
@@ -151,7 +151,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Preciso de ajuda com privacid
 
       <section class="mt-5 sm:mt-6">
         <UCard class="border-primary/20 bg-primary/5">
-          <h2 class="text-xl font-black text-highlighted">
+          <h2 class="heading-block">
             O mais importante
           </h2>
 
@@ -176,7 +176,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Preciso de ajuda com privacid
                 />
 
                 <h2
-                  class="text-lg font-bold text-highlighted"
+                  class="heading-block"
                   v-text="section.title"
                 />
               </div>

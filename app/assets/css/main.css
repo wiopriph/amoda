@@ -1,6 +1,12 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
+@theme {
+  /* Гротеск для всего текста; сериф только для крупных заголовков (страница, секция, hero) */
+  --font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces', ui-serif, Georgia, serif;
+}
+
 :root {
   /* Promo bar (h-7 in AppHeader) + UHeader height — top offset for elements that stick below the header */
   --app-header-offset: calc(var(--ui-header-height) + 1.75rem);

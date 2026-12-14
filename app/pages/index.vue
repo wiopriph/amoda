@@ -157,7 +157,7 @@ const startShoppingTo = { name: 'products' } as const;
 
       <section class="mt-6 sm:mt-10">
         <div class="flex items-baseline justify-between gap-3">
-          <h2 class="text-2xl font-black tracking-tight text-highlighted sm:text-3xl">
+          <h2 class="heading-section">
             Novidades
           </h2>
 
@@ -194,7 +194,7 @@ const startShoppingTo = { name: 'products' } as const;
         v-if="showcaseCategories.length"
         class="mt-6 sm:mt-10"
       >
-        <h2 class="text-2xl font-black tracking-tight text-highlighted sm:text-3xl">
+        <h2 class="heading-section">
           Categorias
         </h2>
 
@@ -229,7 +229,7 @@ const startShoppingTo = { name: 'products' } as const;
       </section>
 
       <section class="mt-6 sm:mt-10">
-        <h2 class="text-2xl font-black tracking-tight text-highlighted sm:text-3xl">
+        <h2 class="heading-section">
           Como funciona
         </h2>
 
@@ -247,7 +247,7 @@ const startShoppingTo = { name: 'products' } as const;
             </div>
 
             <h3
-              class="mt-4 font-bold text-highlighted"
+              class="mt-4 heading-item"
               v-text="step.title"
             />
 

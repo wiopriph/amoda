@@ -351,7 +351,7 @@ const submitCheckout = async () => {
       class="mx-auto max-w-6xl pb-28 sm:px-6 lg:px-8 lg:pb-16"
     >
       <div>
-        <h1 class="text-2xl font-black tracking-tight text-highlighted sm:text-4xl">
+        <h1 class="heading-page">
           Confirma o teu pedido
         </h1>
 
@@ -367,7 +367,7 @@ const submitCheckout = async () => {
       >
         <div class="grid gap-5">
           <UCard>
-            <h2 class="text-lg font-black text-highlighted">
+            <h2 class="heading-block">
               O teu contacto
             </h2>
 
@@ -487,7 +487,7 @@ const submitCheckout = async () => {
           </UCard>
 
           <UCard>
-            <h2 class="text-lg font-black text-highlighted">
+            <h2 class="heading-block">
               Como queres receber?
             </h2>
 
@@ -602,7 +602,7 @@ const submitCheckout = async () => {
               :aria-expanded="isItemsOpen"
               @click="isItemsOpen = !isItemsOpen"
             >
-              <span class="text-lg font-black text-highlighted">
+              <span class="heading-block">
                 Artigos do pedido · {{ totalCount }}
               </span>
 
@@ -646,7 +646,7 @@ const submitCheckout = async () => {
         </div>
 
         <UCard class="border-primary/20 bg-primary/5 lg:sticky lg:top-24">
-          <h2 class="text-lg font-black text-highlighted">
+          <h2 class="heading-block">
             Resumo do pedido
           </h2>
 
@@ -688,7 +688,7 @@ const submitCheckout = async () => {
               </span>
 
               <span
-                class="text-lg font-black text-primary"
+                class="text-lg price"
                 v-text="formatPrice(discountedTotal)"
               />
             </div>
@@ -730,7 +730,7 @@ const submitCheckout = async () => {
             </div>
 
             <div
-              class="text-lg font-black text-primary"
+              class="text-lg price"
               v-text="formatPrice(discountedTotal)"
             />
           </div>

@@ -32,7 +32,7 @@ const hasOrders = computed(() => Boolean(orders.value?.length));
         v-text="greeting"
       />
 
-      <h1 class="mt-1 text-2xl font-black tracking-tight text-highlighted sm:text-4xl">
+      <h1 class="mt-1 heading-page">
         Os meus pedidos
       </h1>
 

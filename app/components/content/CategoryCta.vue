@@ -53,7 +53,7 @@ const priceRangeLabel = computed(() => {
           Categoria
         </p>
 
-        <h3 class="mt-1 text-lg font-black tracking-tight text-highlighted sm:text-xl">
+        <h3 class="mt-1 heading-block sm:text-xl">
           {{ preview!.category.name }}
         </h3>
 

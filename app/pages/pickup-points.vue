@@ -177,7 +177,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Quero ajuda com o showroom da
           {{ firstPickupPoint.isOpen ? openNowLabel : closedLabel }}
         </UBadge>
 
-        <h1 class="text-3xl font-black tracking-tight text-highlighted sm:text-5xl">
+        <h1 class="heading-page">
           Showroom
         </h1>
 
@@ -216,7 +216,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Quero ajuda com o showroom da
               <div class="flex items-start justify-between gap-3">
                 <div class="min-w-0">
                   <h2
-                    class="text-xl font-bold text-highlighted"
+                    class="heading-block"
                     v-text="point.name"
                   />
                 </div>
@@ -250,7 +250,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Quero ajuda com o showroom da
                   class="size-4 text-primary"
                 />
 
-                <h3 class="text-sm font-semibold text-highlighted">
+                <h3 class="heading-item">
                   Horário
                 </h3>
               </div>

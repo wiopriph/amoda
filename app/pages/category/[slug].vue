@@ -291,7 +291,7 @@ useHead(() => ({
 
         <div class="mt-3 sm:mt-4">
           <h1
-            class="text-2xl font-black tracking-tight text-highlighted sm:text-5xl"
+            class="heading-page"
             v-text="categoryH1"
           />
 

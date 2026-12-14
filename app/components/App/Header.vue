@@ -135,7 +135,7 @@ if (import.meta.client) {
                 <div class="border-b border-gray-100 px-4 py-4">
                   <div class="flex items-center justify-between gap-3">
                     <div>
-                      <div class="text-lg font-black text-highlighted">
+                      <div class="heading-block">
                         Categorias
                       </div>
 
@@ -200,7 +200,7 @@ if (import.meta.client) {
           <NuxtLink
             :to="{ name: 'index' }"
             aria-label="Amoda - página inicial"
-            class="font-montserrat text-[22px] font-black tracking-tight text-highlighted transition hover:opacity-70"
+            class="text-highlighted transition hover:opacity-70"
           >
             <svg
               aria-hidden="true"
