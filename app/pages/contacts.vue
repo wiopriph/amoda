@@ -29,189 +29,99 @@ useHead(() => ({
 
 const { makeWhatsappHref } = useWhatsappLink();
 const waLink = makeWhatsappHref(() => 'Olá! Preciso de ajuda com uma escolha na Amoda.');
+
+const channels = [
+  { icon: 'i-simple-icons-tiktok', label: 'TikTok', note: 'Looks, novidades e inspirações', href: TIKTOK_LINK },
+  { icon: 'i-simple-icons-facebook', label: 'Facebook', note: 'Novidades, coleções e mensagens diretas', href: FACEBOOK_LINK },
+  { icon: 'i-lucide-mail', label: 'Email', note: 'Questões gerais e informação oficial', href: `mailto:${CONTACT_EMAIL}` },
+];
 </script>
 
 <template>
-  <UPage>
-    <UPageBody class="mx-auto max-w-4xl sm:px-6 lg:px-8">
-      <section
-        class="px-2 sm:px-0"
+  <InfoPage
+    title="Como podemos ajudar?"
+    lead="Fala connosco para confirmar escolhas, tirar dúvidas ou combinar a visita ao showroom."
+  >
+    <template #actions>
+      <UButton
+        :to="waLink"
+        target="_blank"
+        color="success"
+        size="xl"
+        icon="i-simple-icons-whatsapp"
+        class="justify-center"
       >
-        <h1 class="heading-page">
-          Como podemos ajudar?
-        </h1>
+        Abrir WhatsApp
+      </UButton>
+    </template>
 
-        <p class="mt-4 max-w-2xl text-base text-muted sm:text-lg">
-          Fala connosco para confirmar escolhas, tirar dúvidas ou combinar a visita ao showroom.
-        </p>
-
-        <div class="mt-6 grid gap-3 sm:flex sm:flex-wrap">
-          <UButton
-            :to="{ name: 'pickup-points' }"
-            size="xl"
-            variant="soft"
-            icon="i-lucide-map-pin"
+    <InfoSection title="Outros canais">
+      <ul class="divide-y divide-neutral-100 border-y border-neutral-100">
+        <li
+          v-for="channel in channels"
+          :key="channel.label"
+        >
+          <a
+            :href="channel.href"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex items-center gap-3 py-3.5"
           >
-            Ver pontos
-          </UButton>
-        </div>
-      </section>
+            <UIcon
+              :name="channel.icon"
+              class="size-5 shrink-0 text-highlighted"
+            />
 
-      <section class="mt-5 grid gap-4 sm:mt-6 md:grid-cols-2">
-        <UCard class="border-neutral-200 bg-neutral-50">
-          <div class="flex h-full flex-col gap-4">
-            <div class="flex items-center gap-2">
-              <UIcon
-                name="i-simple-icons-whatsapp"
-                class="size-4 text-success"
+            <span class="min-w-0 flex-1">
+              <span
+                class="block text-sm font-medium text-highlighted"
+                v-text="channel.label"
               />
 
-              <h2 class="heading-block">
-                WhatsApp
-              </h2>
-            </div>
-
-            <p class="text-sm text-muted">
-              Melhor opção para confirmar escolhas, tamanhos e visitas ao showroom.
-            </p>
-
-            <UButton
-              :to="waLink"
-              target="_blank"
-              color="success"
-              size="lg"
-              class="mt-auto w-full justify-center sm:w-fit"
-            >
-              Abrir WhatsApp
-            </UButton>
-          </div>
-        </UCard>
-
-        <UCard class="border-neutral-200 bg-neutral-50">
-          <div class="flex h-full flex-col gap-4">
-            <div class="flex items-center gap-2">
-              <UIcon
-                name="i-simple-icons-tiktok"
-                class="size-4 text-highlighted"
+              <span
+                class="block text-xs text-muted"
+                v-text="channel.note"
               />
+            </span>
 
-              <h2 class="heading-block">
-                TikTok
-              </h2>
-            </div>
+            <UIcon
+              name="i-lucide-chevron-right"
+              class="size-4 shrink-0 text-dimmed transition group-hover:translate-x-0.5 group-hover:text-highlighted"
+            />
+          </a>
+        </li>
+      </ul>
+    </InfoSection>
 
-            <p class="text-sm text-muted">
-              Vê looks, novidades e inspirações da Amoda.
-            </p>
+    <InfoSection title="Endereço">
+      <p
+        class="text-sm leading-7 text-toned"
+        v-text="COMPANY_ADDRESS"
+      />
 
-            <UButton
-              :to="TIKTOK_LINK"
-              target="_blank"
-              variant="outline"
-              size="lg"
-              class="mt-auto w-full justify-center sm:w-fit"
-            >
-              Seguir no TikTok
-            </UButton>
-          </div>
-        </UCard>
+      <p class="mt-1 text-xs text-muted">
+        Informação legal da empresa.
+      </p>
 
-        <UCard class="border-neutral-200 bg-neutral-50">
-          <div class="flex h-full flex-col gap-4">
-            <div class="flex items-center gap-2">
-              <UIcon
-                name="i-simple-icons-facebook"
-                class="size-4 text-highlighted"
-              />
+      <div class="mt-4 grid gap-3 sm:flex sm:flex-wrap">
+        <UButton
+          :to="COMPANY_ADDRESS_MAP_LINK"
+          target="_blank"
+          variant="outline"
+          icon="i-lucide-map-pin"
+          class="justify-center"
+        >
+          Abrir no Google Maps
+        </UButton>
 
-              <h2 class="heading-block">
-                Facebook
-              </h2>
-            </div>
-
-            <p class="text-sm text-muted">
-              Novidades, coleções e mensagens diretas.
-            </p>
-
-            <UButton
-              :to="FACEBOOK_LINK"
-              target="_blank"
-              variant="outline"
-              size="lg"
-              class="mt-auto w-full justify-center sm:w-fit"
-            >
-              Abrir Facebook
-            </UButton>
-          </div>
-        </UCard>
-
-        <UCard>
-          <div class="flex h-full flex-col gap-4">
-            <div class="flex items-center gap-2">
-              <UIcon
-                name="i-lucide-mail"
-                class="size-4 text-neutral-600"
-              />
-
-              <h2 class="heading-block">
-                Email
-              </h2>
-            </div>
-
-            <p class="text-sm text-muted">
-              Para questões gerais e informação oficial.
-            </p>
-
-            <UButton
-              :to="`mailto:${CONTACT_EMAIL}`"
-              color="neutral"
-              variant="soft"
-              size="lg"
-              class="mt-auto w-full justify-center sm:w-fit"
-            >
-              Enviar email
-            </UButton>
-          </div>
-        </UCard>
-      </section>
-
-      <section class="mt-5 sm:mt-6">
-        <UCard>
-          <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <div class="flex items-center gap-2">
-                <UIcon
-                  name="i-lucide-map-pin"
-                  class="size-4 text-primary"
-                />
-
-                <h2 class="heading-block">
-                  Endereço
-                </h2>
-              </div>
-
-              <p class="text-sm text-muted">
-                Informação legal da empresa.
-              </p>
-
-              <p
-                class="mt-3 text-sm leading-7 text-toned"
-                v-text="COMPANY_ADDRESS"
-              />
-            </div>
-
-            <UButton
-              :to="COMPANY_ADDRESS_MAP_LINK"
-              target="_blank"
-              variant="outline"
-              size="lg"
-              class="w-full justify-center sm:w-auto"
-            >
-              Abrir no Google Maps
-            </UButton>
-          </div>
-        </UCard>
-      </section>
-    </UPageBody>
-  </UPage>
+        <UButton
+          :to="{ name: 'pickup-points' }"
+          variant="outline"
+          class="justify-center"
+        >
+          Ver o showroom
+        </UButton>
+      </div>
+    </InfoSection>
+  </InfoPage>
 </template>

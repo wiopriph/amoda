@@ -18,24 +18,14 @@ useHead(() => ({
   ],
 }));
 
-const highlights = [
-  {
-    icon: 'i-lucide-shirt',
-    title: 'Escolher online',
-  },
-  {
-    icon: 'i-lucide-wallet',
-    title: 'Sem pagamento antecipado',
-  },
-  {
-    icon: 'i-simple-icons-whatsapp',
-    title: 'Confirmamos via WhatsApp',
-  },
+const facts = [
+  'Escolher online',
+  'Sem pagamento antecipado',
+  'Confirmamos via WhatsApp',
 ];
 
 const sections = [
   {
-    icon: 'i-lucide-shopping-cart',
     title: 'Como funciona',
     text: 'Podes navegar, escolher produtos e enviar a tua escolha sem criar conta. Se preferires, entra com o teu número de telefone para acompanhar os pedidos e usar cupões.',
     items: [
@@ -45,7 +35,6 @@ const sections = [
     ],
   },
   {
-    icon: 'i-lucide-user',
     title: 'O teu compromisso',
     text: 'Deves fornecer dados corretos para que possamos processar o pedido.',
     items: [
@@ -55,7 +44,6 @@ const sections = [
     ],
   },
   {
-    icon: 'i-lucide-alert-circle',
     title: 'Pedidos',
     text: 'Um pedido é uma intenção de compra. Podemos confirmar ou cancelar se houver problemas.',
     items: [
@@ -64,7 +52,6 @@ const sections = [
     ],
   },
   {
-    icon: 'i-lucide-tag',
     title: 'Preços',
     text: 'Tentamos manter tudo correto, mas podemos corrigir erros se acontecerem.',
     items: [
@@ -74,7 +61,6 @@ const sections = [
     ],
   },
   {
-    icon: 'i-lucide-shield',
     title: 'Uso da plataforma',
     text: 'Usa a Amoda de forma normal e legal.',
     items: [
@@ -91,101 +77,13 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Tenho uma dúvida sobre os te
 </script>
 
 <template>
-  <UPage>
-    <UPageBody class="mx-auto max-w-4xl sm:px-6 lg:px-8">
-      <section class="px-2 sm:px-0">
-        <h1 class="heading-page">
-          Termos de Uso
-        </h1>
-
-        <p class="mt-3 text-muted">
-          Regras simples para usar a Amoda
-        </p>
-
-        <div class="mt-5 flex flex-wrap gap-4 text-sm">
-          <div
-            v-for="item in highlights"
-            :key="item.title"
-            class="flex items-center gap-2"
-          >
-            <UIcon
-              :name="item.icon"
-              class="size-4 text-primary"
-            />
-            {{ item.title }}
-          </div>
-        </div>
-      </section>
-
-      <section class="mt-6">
-        <UCard class="border-neutral-200 bg-neutral-50">
-          <h2 class="heading-block">
-            Resumo rápido
-          </h2>
-
-          <p class="mt-3 text-muted">
-            Usas a Amoda para escolher roupas, selecionar sem pagar e experimentar antes de decidir. Nós usamos os teus dados apenas para processar o pedido e falar contigo.
-          </p>
-        </UCard>
-      </section>
-
-      <section class="mt-6 space-y-4">
-        <UCard
-          v-for="section in sections"
-          :key="section.title"
-        >
-          <div class="flex items-center gap-2">
-            <UIcon
-              :name="section.icon"
-              class="size-5 text-primary"
-            />
-
-            <h2
-              class="heading-item"
-              v-text="section.title"
-            />
-          </div>
-
-          <p
-            class="mt-2 text-muted"
-            v-text="section.text"
-          />
-
-          <ul
-            v-if="section.items.length"
-            class="mt-3 space-y-2 text-sm text-muted"
-          >
-            <li
-              v-for="item in section.items"
-              :key="item"
-              class="flex gap-2"
-            >
-              <span class="mt-2 size-1.5 rounded-full bg-neutral-400" />
-              {{ item }}
-            </li>
-          </ul>
-        </UCard>
-      </section>
-
-      <section class="mt-6">
-        <UAlert
-          color="success"
-          variant="soft"
-          icon="i-simple-icons-whatsapp"
-          title="Dúvidas?"
-          description="Fala connosco no WhatsApp se algo não estiver claro."
-        >
-          <template #actions>
-            <UButton
-              :to="whatsappHref"
-              target="_blank"
-              color="success"
-            >
-              Falar no WhatsApp
-            </UButton>
-          </template>
-        </UAlert>
-      </section>
-    </UPageBody>
-  </UPage>
+  <InfoPage
+    :facts="facts"
+    :whatsappHref="whatsappHref"
+    title="Termos de Uso"
+    lead="Usas a Amoda para escolher roupas, selecionar sem pagar e experimentar antes de decidir. Nós usamos os teus dados apenas para processar o pedido e falar contigo."
+    whatsappLabel="Tirar dúvidas no WhatsApp"
+  >
+    <InfoEntries :entries="sections" />
+  </InfoPage>
 </template>

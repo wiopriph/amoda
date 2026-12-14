@@ -21,30 +21,19 @@ useHead(() => ({
   ],
 }));
 
-const highlights = [
-  {
-    icon: 'i-lucide-user',
-    title: 'Sem cadastro obrigatório',
-  },
-  {
-    icon: 'i-simple-icons-whatsapp',
-    title: 'Usamos o WhatsApp para confirmar',
-  },
-  {
-    icon: 'i-lucide-shield-check',
-    title: 'Dados usados só para o pedido',
-  },
+const facts = [
+  'Sem cadastro obrigatório',
+  'Usamos o WhatsApp para confirmar',
+  'Dados usados só para o pedido',
 ];
 
 const sections = [
   {
-    icon: 'i-lucide-building-2',
     title: 'Quem somos',
     text: 'A Amoda é a responsável pelo website e pelo tratamento dos dados usados para escolhas online.',
     items: [`Endereço: ${COMPANY_ADDRESS}`],
   },
   {
-    icon: 'i-lucide-database',
     title: 'Dados que recolhemos',
     text: 'Não pedimos dados desnecessários. No checkout, recolhemos apenas o necessário para processar a tua escolha.',
     items: [
@@ -55,49 +44,41 @@ const sections = [
     ],
   },
   {
-    icon: 'i-lucide-message-circle',
     title: 'Como usamos os dados',
     text: 'Usamos os teus dados para confirmar a escolha, preparar as peças, falar contigo no WhatsApp, gerir a tua conta (se a criares) e prestar apoio ao cliente.',
     items: [],
   },
   {
-    icon: 'i-lucide-share-2',
     title: 'Partilha de dados',
     text: 'Não vendemos os teus dados. Só partilhamos informações quando for necessário para cumprir o pedido ou quando a lei exigir. Para enviar o código de entrada usamos um fornecedor técnico de SMS.',
     items: [],
   },
   {
-    icon: 'i-lucide-clock',
     title: 'Por quanto tempo guardamos',
     text: 'Guardamos os dados pelo tempo necessário para gerir a escolha, apoio ao cliente e obrigações legais. Depois, os dados podem ser eliminados ou anonimizados.',
     items: [],
   },
   {
-    icon: 'i-lucide-lock',
     title: 'Segurança',
     text: 'Aplicamos medidas razoáveis para proteger os teus dados contra acesso não autorizado, perda ou alteração.',
     items: [],
   },
   {
-    icon: 'i-lucide-user-check',
     title: 'Os teus direitos',
     text: 'Podes pedir informação, correção ou eliminação dos teus dados, quando aplicável. Para isso, fala connosco no WhatsApp.',
     items: [],
   },
   {
-    icon: 'i-lucide-scan-face',
     title: 'Menores',
     text: 'A Amoda não é destinada a menores. Se acreditas que recebemos dados de um menor, contacta-nos para resolvermos.',
     items: [],
   },
   {
-    icon: 'i-lucide-external-link',
     title: 'Links externos',
     text: 'O nosso site pode ter links para outros websites, como WhatsApp, TikTok, Facebook ou Google Maps. Não controlamos as políticas desses serviços.',
     items: [],
   },
   {
-    icon: 'i-lucide-refresh-ccw',
     title: 'Alterações',
     text: 'Podemos atualizar esta política quando necessário. A versão nova entra em vigor quando for publicada no site.',
     items: [],
@@ -110,114 +91,20 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Preciso de ajuda com privacid
 </script>
 
 <template>
-  <UPage>
-    <UPageBody class="mx-auto max-w-4xl sm:px-6 lg:px-8">
-      <section class="px-2 sm:px-0">
-        <h1 class="heading-page">
-          Política de Privacidade
-        </h1>
+  <InfoPage
+    :facts="facts"
+    :whatsappHref="whatsappHref"
+    title="Política de Privacidade"
+    lead="A Amoda usa apenas os dados necessários para receber a tua escolha, falar contigo no WhatsApp e preparar as tuas peças."
+    note="Atualizado em 09/01/2026"
+    whatsappLabel="Perguntar sobre os meus dados no WhatsApp"
+  >
+    <InfoSection title="O mais importante">
+      <p class="text-sm leading-7 text-muted sm:text-base">
+        Não precisas de criar conta para usar a Amoda. Quando confirmas uma escolha, pedimos apenas o teu nome e WhatsApp para confirmar o pedido e combinar a experimentação.
+      </p>
+    </InfoSection>
 
-        <p class="mt-4 max-w-2xl text-base leading-7 text-muted sm:text-lg">
-          A Amoda usa apenas os dados necessários para receber a tua escolha, falar contigo no WhatsApp e preparar as tuas peças.
-        </p>
-
-        <p class="mt-3 text-sm text-muted">
-          Atualizado em 09/01/2026
-        </p>
-
-        <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-toned">
-          <div
-            v-for="item in highlights"
-            :key="item.title"
-            class="flex items-center gap-2"
-          >
-            <UIcon
-              :name="item.icon"
-              class="size-4 text-primary"
-            />
-
-            <span v-text="item.title" />
-          </div>
-        </div>
-      </section>
-
-      <section class="mt-5 sm:mt-6">
-        <UCard class="border-neutral-200 bg-neutral-50">
-          <h2 class="heading-block">
-            O mais importante
-          </h2>
-
-          <p class="mt-3 text-sm leading-7 text-muted sm:text-base">
-            Não precisas de criar conta para usar a Amoda. Quando confirmas uma escolha, pedimos apenas o teu nome e WhatsApp para confirmar o pedido e combinar a experimentação.
-          </p>
-        </UCard>
-      </section>
-
-      <section class="mt-5 sm:mt-6">
-        <UCard>
-          <div class="divide-y divide-neutral-100">
-            <div
-              v-for="section in sections"
-              :key="section.title"
-              class="py-5 first:pt-0 last:pb-0"
-            >
-              <div class="flex items-center gap-2">
-                <UIcon
-                  :name="section.icon"
-                  class="size-5 text-primary"
-                />
-
-                <h2
-                  class="heading-block"
-                  v-text="section.title"
-                />
-              </div>
-
-              <p
-                class="mt-2 text-sm leading-7 text-muted sm:text-base"
-                v-text="section.text"
-              />
-
-              <ul
-                v-if="section.items.length"
-                class="mt-3 space-y-2 text-sm leading-6 text-muted"
-              >
-                <li
-                  v-for="item in section.items"
-                  :key="item"
-                  class="flex gap-2"
-                >
-                  <span class="mt-2 size-1.5 shrink-0 rounded-full bg-neutral-400" />
-
-                  <span v-text="item" />
-                </li>
-              </ul>
-            </div>
-          </div>
-        </UCard>
-      </section>
-
-      <section class="mt-5 sm:mt-6">
-        <UAlert
-          color="success"
-          variant="soft"
-          icon="i-simple-icons-whatsapp"
-          title="Precisas de ajuda com privacidade?"
-          description="Fala connosco no WhatsApp se quiseres perguntar algo sobre os teus dados pessoais."
-        >
-          <template #actions>
-            <UButton
-              :to="whatsappHref"
-              target="_blank"
-              color="success"
-              variant="solid"
-              size="sm"
-            >
-              Falar no WhatsApp
-            </UButton>
-          </template>
-        </UAlert>
-      </section>
-    </UPageBody>
-  </UPage>
+    <InfoEntries :entries="sections" />
+  </InfoPage>
 </template>

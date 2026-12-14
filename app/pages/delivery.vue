@@ -61,80 +61,70 @@ useHead(() => ({
 
 const valueCards = [
   {
-    icon: 'i-lucide-shirt',
     title: 'Provas primeiro',
-    description: 'Vês o tamanho, o tecido e como a peça te fica antes de decidir.',
+    text: 'Vês o tamanho, o tecido e como a peça te fica antes de decidir.',
   },
   {
-    icon: 'i-lucide-wallet',
     title: 'Paga só o que gostar',
-    description: 'Se uma peça não servir ou não agradar, simplesmente não a levas.',
+    text: 'Se uma peça não servir ou não agradar, simplesmente não a levas.',
   },
   {
-    icon: 'i-lucide-shield-check',
     title: 'Sem risco desnecessário',
-    description: 'Nada de pagar online por uma peça que ainda não viste ao vivo.',
+    text: 'Nada de pagar online por uma peça que ainda não viste ao vivo.',
   },
   {
-    icon: 'i-simple-icons-whatsapp',
     title: 'Ajuda no WhatsApp',
-    description: 'Se tiveres dúvidas sobre tamanho, ponto ou escolha, fala connosco pelo WhatsApp.',
+    text: 'Se tiveres dúvidas sobre tamanho, ponto ou escolha, fala connosco pelo WhatsApp.',
   },
 ];
 
 const purchaseSteps = [
   {
     title: 'Escolhe as peças',
-    description: 'Vê os produtos no site e adiciona à tua escolha as peças que queres experimentar.',
+    text: 'Vê os produtos no site e adiciona à tua escolha as peças que queres experimentar.',
   },
   {
     title: 'Envia o pedido no site',
-    description: 'Leva menos de um minuto: indicas o número de telefone e escolhes onde experimentar — no showroom em Luanda (grátis) ou com entrega ao domicílio. Não precisas de pagar online.',
+    text: 'Leva menos de um minuto: indicas o número de telefone e escolhes onde experimentar — no showroom em Luanda (grátis) ou com entrega ao domicílio. Não precisas de pagar online.',
   },
   {
     title: 'Nós confirmamos',
-    description: 'A nossa equipa fala contigo no WhatsApp para confirmar a disponibilidade, o horário e, na entrega, o custo até à tua morada.',
+    text: 'A nossa equipa fala contigo no WhatsApp para confirmar a disponibilidade, o horário e, na entrega, o custo até à tua morada.',
   },
   {
     title: 'Experimenta',
-    description: 'Em casa, com o estafeta à espera, ou no showroom, com calma em frente ao espelho.',
+    text: 'Em casa, com o estafeta à espera, ou no showroom, com calma em frente ao espelho.',
   },
   {
     title: 'Paga só o que levar',
-    description: 'Gostaste? Levas e pagas em dinheiro, transferência ou TPA. Não gostaste? Sem problema, não precisas de levar.',
+    text: 'Gostaste? Levas e pagas em dinheiro, transferência ou TPA. Não gostaste? Sem problema, não precisas de levar.',
   },
 ];
 
 const infoCards = [
   {
-    icon: 'i-lucide-shopping-bag',
     title: 'A escolha não é compra obrigatória',
-    description: 'Selecionar significa que queres experimentar. Só pagas se decidires levar.',
+    text: 'Selecionar significa que queres experimentar. Só pagas se decidires levar.',
   },
   {
-    icon: 'i-simple-icons-whatsapp',
     title: 'Confirmação pelo WhatsApp',
-    description: 'Depois do pedido, a nossa equipa entra em contacto para confirmar disponibilidade e detalhes.',
+    text: 'Depois do pedido, a nossa equipa entra em contacto para confirmar disponibilidade e detalhes.',
   },
   {
-    icon: 'i-lucide-clock',
     title: 'Produtos ficam separados por tempo limitado',
-    description: 'Informamos no WhatsApp até quando a tua escolha estará disponível.',
+    text: 'Informamos no WhatsApp até quando a tua escolha estará disponível.',
   },
   {
-    icon: 'i-lucide-search-check',
     title: 'Confere tudo antes de pagar',
-    description: 'Vê tamanho, cor, tecido e estado da peça antes de finalizar a compra.',
+    text: 'Vê tamanho, cor, tecido e estado da peça antes de finalizar a compra.',
   },
   {
-    icon: 'i-lucide-ticket',
     title: 'Conta e cupões',
-    description: 'Entra com o teu número ao fazer o pedido para acompanhar o estado na tua conta e usar os cupões de desconto disponíveis.',
+    text: 'Entra com o teu número ao fazer o pedido para acompanhar o estado na tua conta e usar os cupões de desconto disponíveis.',
   },
   {
-    icon: 'i-lucide-refresh-ccw',
     title: 'Trocas e devoluções',
-    description: 'Depois de comprar, trocas e devoluções seguem a nossa política oficial.',
+    text: 'Depois de comprar, trocas e devoluções seguem a nossa política oficial.',
   },
 ];
 
@@ -143,8 +133,6 @@ const accordionItems = faqEntries.map((faqEntry) => ({
   content: faqEntry.answer,
 }));
 
-const pickupPointsTo = { name: 'pickup-points' } as const;
-const returnPolicyTo = { name: 'return-policy' } as const;
 const blogGuideTo = '/blog/como-funciona-experimenta-antes-de-pagar';
 
 const { makeWhatsappHref } = useWhatsappLink();
@@ -152,226 +140,75 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Quero falar com a Amoda sobre
 </script>
 
 <template>
-  <UPage>
-    <UPageBody class="mx-auto max-w-4xl sm:px-6 lg:px-8">
-      <section
-        class="px-2 sm:px-0"
+  <InfoPage
+    :whatsappHref="whatsappHref"
+    title="Escolhe online. Experimenta antes de pagar."
+    lead="Na Amoda escolhes as peças pelo site, envias o pedido em menos de um minuto e experimentas antes de decidir — em casa ou no nosso showroom em Luanda. Pagas apenas pelo que gostares."
+    whatsappLabel="Tirar dúvidas no WhatsApp"
+  >
+    <template #actions>
+      <UButton
+        :to="{ name: 'products' }"
+        size="xl"
+        color="primary"
+        class="justify-center"
       >
-        <h1 class="heading-page">
-          Escolhe online. Experimenta antes de pagar.
-        </h1>
+        Ver a coleção
+      </UButton>
 
-        <p class="mt-4 max-w-2xl text-base leading-7 text-muted sm:text-lg">
-          Na Amoda escolhes as peças pelo site, envias o pedido em menos de um minuto e experimentas antes de decidir —
-          em casa ou no nosso showroom em Luanda. Pagas apenas pelo que gostares.
-        </p>
+      <UButton
+        :to="{ name: 'pickup-points' }"
+        size="xl"
+        variant="outline"
+        class="justify-center"
+      >
+        Ver o showroom
+      </UButton>
+    </template>
 
-        <div class="mt-6 grid gap-3 sm:flex sm:flex-wrap">
-          <UButton
-            :to="pickupPointsTo"
-            size="xl"
-            color="primary"
-            icon="i-lucide-map-pin"
-            class="justify-center"
-          >
-            Ver o showroom
-          </UButton>
+    <InfoSection title="Como funciona">
+      <InfoEntries
+        :entries="purchaseSteps"
+        isNumbered
+      />
 
-          <UButton
-            :to="returnPolicyTo"
-            size="xl"
-            variant="soft"
-            icon="i-lucide-refresh-ccw"
-            class="justify-center"
-          >
-            Ver política de trocas
-          </UButton>
-        </div>
-      </section>
+      <p class="mt-4 text-sm leading-6 text-muted">
+        Queres ver cada passo com imagens do site?
 
-      <section class="mt-5 sm:mt-6">
-        <UCard>
-          <div>
-            <h2 class="heading-section">
-              Comprar roupa online sem medo
-            </h2>
-
-            <p class="mt-2 text-sm leading-6 text-muted sm:text-base">
-              Sabemos que roupa pode ficar diferente no corpo. Por isso não precisas de pagar antes de experimentar.
-            </p>
-          </div>
-
-          <div class="mt-5 grid gap-3 sm:grid-cols-2">
-            <div
-              v-for="valueCard in valueCards"
-              :key="valueCard.title"
-              class="rounded-2xl border border-neutral-100 bg-neutral-50/60 p-4"
-            >
-              <div class="flex items-center gap-2">
-                <UIcon
-                  :name="valueCard.icon"
-                  class="size-5 text-primary"
-                />
-
-                <h3
-                  class="heading-item"
-                  v-text="valueCard.title"
-                />
-              </div>
-
-              <p
-                class="mt-2 text-sm leading-6 text-muted"
-                v-text="valueCard.description"
-              />
-            </div>
-          </div>
-        </UCard>
-      </section>
-
-      <section class="mt-5 sm:mt-6">
-        <UCard>
-          <h2 class="heading-section">
-            Como funciona
-          </h2>
-
-          <div class="mt-5 space-y-3">
-            <div
-              v-for="(purchaseStep, stepIndex) in purchaseSteps"
-              :key="purchaseStep.title"
-              class="flex gap-3 rounded-2xl border border-neutral-100 bg-white p-4"
-            >
-              <div
-                class="flex size-8 shrink-0 items-center justify-center rounded-full bg-inverted text-sm font-medium text-inverted"
-                v-text="stepIndex + 1"
-              />
-
-              <div class="min-w-0">
-                <h3
-                  class="heading-item"
-                  v-text="purchaseStep.title"
-                />
-
-                <p
-                  class="mt-1 text-sm leading-6 text-muted"
-                  v-text="purchaseStep.description"
-                />
-              </div>
-            </div>
-          </div>
-
-          <p class="mt-5 text-sm leading-6 text-muted">
-            Queres ver cada passo com imagens do site?
-
-            <NuxtLink
-              :to="blogGuideTo"
-              class="font-semibold text-primary underline-offset-2 hover:underline"
-            >
-              Vê o guia passo a passo no blog
-            </NuxtLink>.
-          </p>
-        </UCard>
-      </section>
-
-      <section class="mt-5 sm:mt-6">
-        <UCard class="border-neutral-200 bg-neutral-50">
-          <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <h2 class="heading-block">
-                Queres ver onde experimentar?
-              </h2>
-
-              <p class="mt-1 text-sm leading-6 text-muted">
-                Vê o endereço, o horário e os contactos do showroom.
-              </p>
-            </div>
-
-            <UButton
-              :to="pickupPointsTo"
-              variant="outline"
-              size="lg"
-              class="w-full justify-center sm:w-auto"
-            >
-              Ver o showroom
-            </UButton>
-          </div>
-        </UCard>
-      </section>
-
-      <section class="mt-5 sm:mt-6">
-        <UCard>
-          <h2 class="heading-section">
-            Informações importantes
-          </h2>
-
-          <div class="mt-5 divide-y divide-neutral-100">
-            <div
-              v-for="infoCard in infoCards"
-              :key="infoCard.title"
-              class="py-4 first:pt-0 last:pb-0"
-            >
-              <div class="flex items-center gap-2">
-                <UIcon
-                  :name="infoCard.icon"
-                  class="size-5 text-primary"
-                />
-
-                <h3
-                  class="heading-item"
-                  v-text="infoCard.title"
-                />
-              </div>
-
-              <p
-                class="mt-2 text-sm leading-6 text-muted"
-                v-text="infoCard.description"
-              />
-            </div>
-          </div>
-
-          <div class="mt-5">
-            <UButton
-              :to="returnPolicyTo"
-              color="neutral"
-              variant="soft"
-              class="w-full justify-center sm:w-auto"
-            >
-              Ver política de trocas
-            </UButton>
-          </div>
-        </UCard>
-      </section>
-
-      <section class="mt-5 sm:mt-6">
-        <UCard>
-          <template #header>
-            <h2 class="heading-section">
-              Dúvidas frequentes
-            </h2>
-          </template>
-
-          <UAccordion :items="accordionItems" />
-        </UCard>
-      </section>
-
-      <section class="mt-6">
-        <UAlert
-          color="success"
-          variant="soft"
-          icon="i-simple-icons-whatsapp"
-          title="Queres falar com a Amoda?"
-          description="Envia uma mensagem no WhatsApp para tirar dúvidas sobre escolhas, tamanhos e o showroom."
+        <NuxtLink
+          :to="blogGuideTo"
+          class="font-medium text-primary underline-offset-4 hover:underline"
         >
-          <template #actions>
-            <UButton
-              :to="whatsappHref"
-              target="_blank"
-              color="success"
-            >
-              Falar no WhatsApp
-            </UButton>
-          </template>
-        </UAlert>
-      </section>
-    </UPageBody>
-  </UPage>
+          Vê o guia passo a passo no blog
+        </NuxtLink>.
+      </p>
+    </InfoSection>
+
+    <InfoSection
+      title="Comprar roupa online sem medo"
+      lead="Sabemos que roupa pode ficar diferente no corpo. Por isso não precisas de pagar antes de experimentar."
+    >
+      <InfoEntries :entries="valueCards" />
+    </InfoSection>
+
+    <InfoSection title="Informações importantes">
+      <InfoEntries :entries="infoCards" />
+
+      <NuxtLink
+        :to="{ name: 'return-policy' }"
+        class="group mt-4 inline-flex items-center gap-1 text-sm font-medium text-highlighted underline-offset-4 hover:underline"
+      >
+        Ver política de trocas
+
+        <UIcon
+          name="i-lucide-arrow-right"
+          class="size-4 transition group-hover:translate-x-0.5"
+        />
+      </NuxtLink>
+    </InfoSection>
+
+    <InfoSection title="Dúvidas frequentes">
+      <UAccordion :items="accordionItems" />
+    </InfoSection>
+  </InfoPage>
 </template>

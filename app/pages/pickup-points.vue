@@ -133,156 +133,104 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Quero ajuda com o showroom da
 </script>
 
 <template>
-  <UPage>
-    <UPageBody class="mx-auto max-w-4xl sm:px-6 lg:px-8">
-      <section
-        class="px-2 sm:px-0"
-      >
-        <h1 class="heading-page">
-          Showroom
-        </h1>
+  <InfoPage
+    :whatsappHref="whatsappHref"
+    title="Showroom"
+    lead="Vê o endereço e o horário, e abre a localização no mapa."
+    whatsappLabel="Tirar dúvidas antes da visita"
+  >
+    <UAlert
+      v-if="error"
+      variant="soft"
+      color="error"
+      icon="i-lucide-alert-triangle"
+      title="Erro ao carregar o showroom."
+    />
 
-        <p class="mt-4 max-w-2xl text-base leading-7 text-muted sm:text-lg">
-          Escolhe um ponto, vê o horário e abre a localização no mapa.
-        </p>
-      </section>
+    <UAlert
+      v-else-if="pickupPoints.length === 0"
+      variant="soft"
+      icon="i-lucide-map-pin"
+      title="Ainda não há showroom disponível."
+    />
 
-      <UAlert
-        v-if="error"
-        class="mt-5 sm:mt-6"
-        variant="soft"
-        color="error"
-        icon="i-lucide-alert-triangle"
-        title="Erro ao carregar o showroom."
+    <section
+      v-for="point in pickupPoints"
+      v-else
+      :key="point.id"
+    >
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <h2
+          class="heading-section"
+          v-text="point.name"
+        />
+
+        <UBadge
+          :color="point.isOpen ? 'success' : 'neutral'"
+          variant="subtle"
+        >
+          {{ point.isOpen ? openNowLabel : closedLabel }}
+        </UBadge>
+      </div>
+
+      <p
+        v-if="point.address"
+        class="mt-2 text-sm leading-6 text-toned sm:text-base"
+        v-text="point.address"
       />
 
-      <UAlert
-        v-else-if="pickupPoints.length === 0"
-        class="mt-5 sm:mt-6"
-        variant="soft"
-        icon="i-lucide-map-pin"
-        title="Ainda não há showroom disponível."
+      <p
+        v-if="point.description"
+        class="mt-2 text-sm leading-6 text-muted"
+        v-text="point.description"
       />
 
-      <section
-        v-else
-        class="mt-5 grid gap-4 sm:mt-6"
-      >
-        <UCard
-          v-for="point in pickupPoints"
-          :key="point.id"
+      <h3 class="mt-6 heading-block">
+        Horário
+      </h3>
+
+      <dl class="mt-3 divide-y divide-neutral-100 border-y border-neutral-100 text-sm">
+        <div
+          v-for="group in point.schedule"
+          :key="`${group.label}-${group.value}`"
+          class="flex items-center justify-between gap-3 py-2.5"
         >
-          <div class="flex flex-col gap-5">
-            <div>
-              <div class="flex items-start justify-between gap-3">
-                <div class="min-w-0">
-                  <h2
-                    class="heading-block"
-                    v-text="point.name"
-                  />
-                </div>
+          <dt
+            class="text-toned"
+            v-text="group.label"
+          />
 
-                <UBadge
-                  :color="point.isOpen ? 'success' : 'error'"
-                  variant="soft"
-                  class="shrink-0"
-                >
-                  {{ point.isOpen ? openNowLabel : closedLabel }}
-                </UBadge>
-              </div>
+          <dd
+            class="tabular-nums text-highlighted"
+            v-text="group.value"
+          />
+        </div>
+      </dl>
 
-              <p
-                v-if="point.address"
-                class="mt-2 text-sm leading-6 text-muted"
-                v-text="point.address"
-              />
-
-              <p
-                v-if="point.description"
-                class="mt-3 text-sm leading-6 text-toned"
-                v-text="point.description"
-              />
-            </div>
-
-            <div class="rounded-2xl border border-neutral-100 bg-neutral-50/70 p-4">
-              <div class="mb-3 flex items-center gap-2">
-                <UIcon
-                  name="i-lucide-clock"
-                  class="size-4 text-primary"
-                />
-
-                <h3 class="heading-item">
-                  Horário
-                </h3>
-              </div>
-
-              <div class="grid gap-2 text-sm sm:grid-cols-2">
-                <div
-                  v-for="group in point.schedule"
-                  :key="`${group.label}-${group.value}`"
-                  class="flex items-center justify-between gap-3 rounded-xl bg-white px-3 py-2"
-                >
-                  <span
-                    class="font-medium text-toned"
-                    v-text="group.label"
-                  />
-
-                  <span
-                    class="tabular-nums text-muted"
-                    v-text="group.value"
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div class="grid gap-3 sm:flex sm:flex-wrap">
-              <UButton
-                v-if="point.mapUrl"
-                :to="point.mapUrl"
-                target="_blank"
-                color="primary"
-                size="lg"
-                icon="i-lucide-map-pin"
-                class="justify-center"
-              >
-                Abrir no Google Maps
-              </UButton>
-
-              <UButton
-                v-if="point.phoneHref"
-                :to="point.phoneHref"
-                color="neutral"
-                variant="soft"
-                size="lg"
-                icon="i-lucide-phone"
-                class="justify-center"
-              >
-                Ligar
-              </UButton>
-            </div>
-          </div>
-        </UCard>
-      </section>
-
-      <section class="mt-6">
-        <UAlert
-          color="success"
-          variant="soft"
-          icon="i-simple-icons-whatsapp"
-          title="Precisas de ajuda?"
-          description="Fala connosco no WhatsApp para tirar dúvidas antes de visitar o showroom."
+      <div class="mt-5 grid gap-3 sm:flex sm:flex-wrap">
+        <UButton
+          v-if="point.mapUrl"
+          :to="point.mapUrl"
+          target="_blank"
+          color="primary"
+          size="lg"
+          icon="i-lucide-map-pin"
+          class="justify-center"
         >
-          <template #actions>
-            <UButton
-              :to="whatsappHref"
-              target="_blank"
-              color="success"
-            >
-              Falar no WhatsApp
-            </UButton>
-          </template>
-        </UAlert>
-      </section>
-    </UPageBody>
-  </UPage>
+          Abrir no Google Maps
+        </UButton>
+
+        <UButton
+          v-if="point.phoneHref"
+          :to="point.phoneHref"
+          variant="outline"
+          size="lg"
+          icon="i-lucide-phone"
+          class="justify-center"
+        >
+          Ligar
+        </UButton>
+      </div>
+    </section>
+  </InfoPage>
 </template>
