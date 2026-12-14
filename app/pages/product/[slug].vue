@@ -4,6 +4,7 @@ import { formatPrice } from '~/utils/formatPrice';
 import { getProductBadgeDotClass, getProductBadgeLabel } from '~/utils/productBadges';
 import { makeGa4Item } from '~/utils/ga4';
 import { CURRENCY } from '~/constants/currency';
+import { cartCountLabel } from '~/utils/cartCountLabel';
 import { colorLabel } from '#shared/constants/colors';
 import { couponLabel, type CouponSummary } from '#shared/constants/coupons';
 
@@ -982,7 +983,7 @@ useHead(() => ({
 
                     <div class="flex-1 text-center">
                       <div class="text-xs text-muted">
-                        Selecionado
+                        Na escolha
                       </div>
 
                       <div
@@ -1006,7 +1007,7 @@ useHead(() => ({
                     color="primary"
                     class="w-full justify-center"
                   >
-                    Ver selecionados
+                    Ver a escolha
                   </UButton>
                 </div>
 
@@ -1250,12 +1251,12 @@ useHead(() => ({
           <div class="flex items-start justify-between gap-3">
             <div>
               <div class="text-sm font-semibold">
-                Selecionado
+                Adicionado à escolha
               </div>
 
               <div
                 class="text-xs text-muted"
-                v-text="`${selectedSkuQuantity} item(s) selecionado(s)`"
+                v-text="cartCountLabel(selectedSkuQuantity)"
               />
             </div>
 
@@ -1306,7 +1307,7 @@ useHead(() => ({
                 class="w-full justify-center"
                 @click="closeCartDrawer"
               >
-                Ver selecionados
+                Ver a escolha
               </UButton>
 
               <UButton
@@ -1371,7 +1372,7 @@ useHead(() => ({
                 size="xl"
                 color="primary"
               >
-                Ver selecionados
+                Ver a escolha
               </UButton>
             </template>
 
@@ -1405,7 +1406,7 @@ useHead(() => ({
                 size="xl"
                 variant="outline"
               >
-                Ver selecionados
+                Ver a escolha
               </UButton>
             </template>
           </div>

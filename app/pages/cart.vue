@@ -8,8 +8,8 @@ import { colorLabel } from '#shared/constants/colors';
 
 definePageMeta({ name: 'cart' });
 
-const title = 'Seleção para experimentar';
-const description = 'Revê a tua seleção na Amoda antes de confirmar. Não pagas online: experimentas primeiro e pagas só o que gostares.';
+const title = 'A tua escolha para experimentar';
+const description = 'Revê a tua escolha na Amoda antes de confirmar. Não pagas online: experimentas primeiro e pagas só o que gostares.';
 
 useHead(() => ({
   title,
@@ -149,8 +149,8 @@ watchCartCoupon();
       class="mx-auto max-w-6xl sm:px-6 lg:px-8"
     >
       <div>
-        <h1 class="text-2xl font-black tracking-tight text-highlighted sm:text-4xl">
-          O teu carrinho
+        <h1 class="heading-page">
+          A tua escolha
         </h1>
 
         <p class="mt-1 text-sm text-muted sm:text-base">
@@ -171,8 +171,8 @@ watchCartCoupon();
               />
             </div>
 
-            <h2 class="mt-4 text-xl font-bold text-highlighted">
-              A tua seleção está vazia
+            <h2 class="mt-4 heading-title">
+              A tua escolha está vazia
             </h2>
 
             <p class="mt-2 max-w-sm text-sm leading-6 text-muted">

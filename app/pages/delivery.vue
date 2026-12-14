@@ -85,7 +85,7 @@ const valueCards = [
 const purchaseSteps = [
   {
     title: 'Escolhe as peças',
-    description: 'Vê os produtos no site e adiciona ao carrinho as peças que queres experimentar.',
+    description: 'Vê os produtos no site e adiciona à tua escolha as peças que queres experimentar.',
   },
   {
     title: 'Envia o pedido no site',

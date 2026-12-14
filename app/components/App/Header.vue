@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@nuxt/ui';
+import { cartCountLabel } from '~/utils/cartCountLabel';
 import { couponLabel, type CouponSummary } from '#shared/constants/coupons';
 
 
@@ -284,7 +285,7 @@ if (import.meta.client) {
 
             <span
               v-if="count"
-              :aria-label="`Itens selecionados: ${count}`"
+              :aria-label="cartCountLabel(count)"
               class="absolute -right-1 -top-1 rounded-full bg-primary px-1.5 py-0.5 text-[11px] font-bold leading-none text-white"
             >
               {{ count }}

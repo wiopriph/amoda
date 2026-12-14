@@ -291,7 +291,7 @@ const submitCheckout = async () => {
 
   if (!items.value.length) {
     toast.add({
-      title: 'A tua seleção está vazia.',
+      title: 'A tua escolha está vazia.',
       color: 'error',
     });
 
