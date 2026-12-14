@@ -207,7 +207,7 @@ const startShoppingTo = { name: 'products' } as const;
             v-for="showcaseCategory in showcaseCategories"
             :key="showcaseCategory.slug"
             :to="{ name: 'category-slug', params: { slug: showcaseCategory.slug } }"
-            class="group relative overflow-hidden rounded-2xl bg-gray-100 transition hover:shadow-md"
+            class="group relative overflow-hidden rounded-2xl bg-neutral-100 transition hover:shadow-md"
           >
             <div class="aspect-[3/4] overflow-hidden">
               <img
@@ -237,7 +237,7 @@ const startShoppingTo = { name: 'products' } as const;
           <div
             v-for="step in shoppingSteps"
             :key="step.title"
-            class="rounded-2xl border border-gray-100 bg-gray-50/60 p-4"
+            class="rounded-2xl border border-neutral-100 bg-neutral-50/60 p-4"
           >
             <div class="flex size-10 items-center justify-center rounded-2xl bg-primary/10 text-primary">
               <UIcon
@@ -261,7 +261,7 @@ const startShoppingTo = { name: 'products' } as const;
 
       <TrustProofs />
 
-      <section class="mt-8 border-t border-gray-100 pt-6 sm:mt-12">
+      <section class="mt-8 border-t border-neutral-100 pt-6 sm:mt-12">
         <h2 class="text-sm font-bold text-muted">
           Loja online de roupa feminina em Luanda
         </h2>

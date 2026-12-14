@@ -15,7 +15,7 @@ defineProps<{
       :alt="alt"
       loading="lazy"
       sizes="100vw sm:768px"
-      class="w-full rounded-2xl border border-gray-100 object-cover"
+      class="w-full rounded-2xl border border-neutral-100 object-cover"
     />
 
     <figcaption

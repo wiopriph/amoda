@@ -148,7 +148,7 @@ const getProductTo = (item: CartItem) => item.slug ? { name: 'product-slug', par
     <UPageBody class="max-w-5xl mx-auto">
       <UCard
         v-if="isCartPending"
-        class="p-6 text-center text-gray-500"
+        class="p-6 text-center text-neutral-500"
       >
         A carregar...
       </UCard>
@@ -159,7 +159,7 @@ const getProductTo = (item: CartItem) => item.slug ? { name: 'product-slug', par
       >
         <UIcon
           name="i-lucide-shopping-cart"
-          class="mx-auto mb-4 size-12 text-gray-300"
+          class="mx-auto mb-4 size-12 text-neutral-300"
         />
 
         <p class="text-lg font-semibold text-highlighted">
@@ -184,7 +184,7 @@ const getProductTo = (item: CartItem) => item.slug ? { name: 'product-slug', par
         <UCard class="mb-6">
           <div class="grid gap-6 md:grid-cols-3">
             <div class="space-y-1">
-              <p class="text-xs font-semibold tracking-wide text-gray-500 uppercase">
+              <p class="text-xs font-semibold tracking-wide text-neutral-500 uppercase">
                 Carrinho
               </p>
 
@@ -202,13 +202,13 @@ const getProductTo = (item: CartItem) => item.slug ? { name: 'product-slug', par
                 </UBadge>
               </div>
 
-              <p class="text-sm text-gray-500">
+              <p class="text-sm text-neutral-500">
                 {{ totalItemsCount }} itens · {{ formattedCartTotal }}
               </p>
             </div>
 
             <div class="space-y-1">
-              <p class="text-xs font-semibold tracking-wide text-gray-500 uppercase">
+              <p class="text-xs font-semibold tracking-wide text-neutral-500 uppercase">
                 Contacto
               </p>
 
@@ -219,7 +219,7 @@ const getProductTo = (item: CartItem) => item.slug ? { name: 'product-slug', par
 
               <p
                 v-if="contact?.email"
-                class="text-sm text-gray-500 break-all"
+                class="text-sm text-neutral-500 break-all"
                 v-text="contact.email"
               />
 
@@ -253,7 +253,7 @@ const getProductTo = (item: CartItem) => item.slug ? { name: 'product-slug', par
             </div>
 
             <div class="space-y-1">
-              <p class="text-xs font-semibold tracking-wide text-gray-500 uppercase">
+              <p class="text-xs font-semibold tracking-wide text-neutral-500 uppercase">
                 Datas
               </p>
 
@@ -279,14 +279,14 @@ const getProductTo = (item: CartItem) => item.slug ? { name: 'product-slug', par
 
           <div
             v-if="!cartItems.length"
-            class="py-8 text-center text-sm text-gray-500"
+            class="py-8 text-center text-sm text-neutral-500"
           >
             Carrinho sem itens
           </div>
 
           <div
             v-else
-            class="divide-y divide-gray-200"
+            class="divide-y divide-neutral-200"
           >
             <div
               v-for="cartItem in cartItems"
@@ -302,7 +302,7 @@ const getProductTo = (item: CartItem) => item.slug ? { name: 'product-slug', par
 
                 <div
                   v-else
-                  class="w-16 h-16 rounded border flex items-center justify-center text-xs text-gray-400 flex-none"
+                  class="w-16 h-16 rounded border flex items-center justify-center text-xs text-neutral-400 flex-none"
                 >
                   —
                 </div>
@@ -322,7 +322,7 @@ const getProductTo = (item: CartItem) => item.slug ? { name: 'product-slug', par
                     v-text="cartItem.productName || '—'"
                   />
 
-                  <div class="mt-1 text-xs text-gray-500">
+                  <div class="mt-1 text-xs text-neutral-500">
                     brand: {{ cartItem.brand || '—' }} · size: {{ cartItem.sizeLabel || '—' }} · color:
                     {{ cartItem.variantLabel || '—' }}
                   </div>
@@ -330,11 +330,11 @@ const getProductTo = (item: CartItem) => item.slug ? { name: 'product-slug', par
               </div>
 
               <div class="text-right md:min-w-[160px]">
-                <div class="text-xs uppercase tracking-wide text-gray-400 mb-0.5">
+                <div class="text-xs uppercase tracking-wide text-neutral-400 mb-0.5">
                   qtd / unid
                 </div>
 
-                <div class="text-sm text-gray-600">
+                <div class="text-sm text-neutral-600">
                   {{ cartItem.qty }} × {{ formatPrice(cartItem.priceSnapshot) }}
                 </div>
 

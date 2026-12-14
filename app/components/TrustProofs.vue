@@ -61,7 +61,7 @@ const openViewer = (index: number) => {
         <button
           type="button"
           :aria-label="`Ampliar conversa: ${proof.caption}`"
-          class="block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-gray-100 bg-gray-50 transition hover:shadow-md"
+          class="block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-neutral-100 bg-neutral-50 transition hover:shadow-md"
           @click="openViewer(proofIndex)"
         >
           <img

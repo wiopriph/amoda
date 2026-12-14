@@ -70,7 +70,7 @@ const logout = async () => {
 
             <template #content>
               <div class="flex h-full flex-col bg-white">
-                <div class="border-b border-gray-100 px-4 py-4">
+                <div class="border-b border-neutral-100 px-4 py-4">
                   <div class="flex items-center justify-between gap-3">
                     <div class="flex items-center gap-2 font-semibold tracking-tight text-lg">
                       <UIcon
@@ -97,7 +97,7 @@ const logout = async () => {
                       v-for="menuItem in MENU_LIST"
                       :key="menuItem.label"
                       :to="menuItem.to"
-                      class="flex items-center gap-3 rounded-lg border border-gray-100 bg-white p-3 text-sm font-medium transition hover:border-primary/30 hover:bg-primary/5"
+                      class="flex items-center gap-3 rounded-lg border border-neutral-100 bg-white p-3 text-sm font-medium transition hover:border-primary/30 hover:bg-primary/5"
                       @click="closeMenu"
                     >
                       <UIcon

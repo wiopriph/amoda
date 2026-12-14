@@ -313,7 +313,7 @@ const formatOpeningHoursJson = () => {
               Horário (JSON)
             </div>
 
-            <div class="text-xs text-gray-500">
+            <div class="text-xs text-neutral-500">
               Vazio = null. dia -&gt; [["HH:mm","HH:mm"], ...]
             </div>
           </div>

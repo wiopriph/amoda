@@ -405,14 +405,14 @@ const submitCheckout = async () => {
                   v-for="option in contactOptions"
                   :key="option.value"
                   :aria-checked="contactMode === option.value"
-                  :class="contactMode === option.value ? 'border-primary/40 bg-primary/5' : 'border-gray-100 hover:border-primary/30 hover:bg-primary/5'"
+                  :class="contactMode === option.value ? 'border-primary/40 bg-primary/5' : 'border-neutral-100 hover:border-primary/30 hover:bg-primary/5'"
                   type="button"
                   role="radio"
                   class="flex items-start gap-3 rounded-2xl border bg-white p-4 text-left transition"
                   @click="contactMode = option.value"
                 >
                   <span
-                    :class="contactMode === option.value ? 'border-primary' : 'border-gray-300'"
+                    :class="contactMode === option.value ? 'border-primary' : 'border-neutral-300'"
                     class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border-2"
                   >
                     <span
@@ -499,14 +499,14 @@ const submitCheckout = async () => {
                 v-for="option in deliveryOptions"
                 :key="option.value"
                 :aria-checked="deliveryMode === option.value"
-                :class="deliveryMode === option.value ? 'border-primary/40 bg-primary/5' : 'border-gray-100 hover:border-primary/30 hover:bg-primary/5'"
+                :class="deliveryMode === option.value ? 'border-primary/40 bg-primary/5' : 'border-neutral-100 hover:border-primary/30 hover:bg-primary/5'"
                 type="button"
                 role="radio"
                 class="flex items-start gap-3 rounded-2xl border bg-white p-4 text-left transition"
                 @click="deliveryMode = option.value"
               >
                 <span
-                  :class="deliveryMode === option.value ? 'border-primary' : 'border-gray-300'"
+                  :class="deliveryMode === option.value ? 'border-primary' : 'border-neutral-300'"
                   class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border-2"
                 >
                   <span
@@ -563,7 +563,6 @@ const submitCheckout = async () => {
                   :to="showroomInfo.mapUrl"
                   target="_blank"
                   variant="soft"
-                  color="primary"
                   icon="i-lucide-map-pin"
                 >
                   Abrir no Google Maps
@@ -618,7 +617,7 @@ const submitCheckout = async () => {
 
             <ul
               v-if="isItemsOpen"
-              class="mt-4 divide-y divide-gray-100 border-t border-gray-100"
+              class="mt-4 divide-y divide-neutral-100 border-t border-neutral-100"
             >
               <li
                 v-for="cartItem in items"
@@ -722,7 +721,7 @@ const submitCheckout = async () => {
         </UCard>
       </UForm>
 
-      <div class="fixed inset-x-0 bottom-0 z-40 border-t border-gray-100 bg-white/95 p-3 backdrop-blur lg:hidden">
+      <div class="fixed inset-x-0 bottom-0 z-40 border-t border-neutral-100 bg-white/95 p-3 backdrop-blur lg:hidden">
         <div class="mx-auto flex max-w-6xl items-center gap-3">
           <div class="min-w-0">
             <div class="text-xs text-muted">

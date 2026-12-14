@@ -179,7 +179,7 @@ const faqAccordionItems = computed(() =>
 <template>
   <UPage v-if="article">
     <UPageBody class="mx-auto mt-4 max-w-6xl sm:mt-8 sm:px-6 lg:px-8">
-      <header class="overflow-hidden rounded-3xl border border-pink-100 bg-gradient-to-br from-pink-50 via-white to-fuchsia-50 p-4 shadow-sm sm:p-8">
+      <header class="overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50 p-4 shadow-sm sm:p-8">
         <nav
           aria-label="Breadcrumb"
           class="-mx-1 flex items-center gap-1 overflow-x-auto whitespace-nowrap px-1 text-xs text-dimmed [-ms-overflow-style:none] [scrollbar-width:none] sm:text-sm [&::-webkit-scrollbar]:hidden"
@@ -193,7 +193,7 @@ const faqAccordionItems = computed(() =>
 
           <UIcon
             name="i-lucide-chevron-right"
-            class="size-3.5 shrink-0 text-gray-300"
+            class="size-3.5 shrink-0 text-neutral-300"
           />
 
           <NuxtLink
@@ -205,7 +205,7 @@ const faqAccordionItems = computed(() =>
 
           <UIcon
             name="i-lucide-chevron-right"
-            class="size-3.5 shrink-0 text-gray-300"
+            class="size-3.5 shrink-0 text-neutral-300"
           />
 
           <span
@@ -236,7 +236,7 @@ const faqAccordionItems = computed(() =>
           <!-- TOC на мобиле: сворачиваемый блок над статьёй -->
           <UCollapsible
             v-if="tocLinks.length"
-            class="mb-6 rounded-2xl border border-gray-100 bg-gray-50 lg:hidden"
+            class="mb-6 rounded-2xl border border-neutral-100 bg-neutral-50 lg:hidden"
           >
             <UButton
               label="Neste artigo"
@@ -298,7 +298,6 @@ const faqAccordionItems = computed(() =>
                 v-for="categoryLink in categoryLinks"
                 :key="categoryLink.to"
                 :to="categoryLink.to"
-                color="primary"
                 variant="soft"
                 size="sm"
                 trailingIcon="i-lucide-arrow-right"
@@ -310,7 +309,7 @@ const faqAccordionItems = computed(() =>
           </section>
 
           <!-- Автор -->
-          <section class="mt-10 flex items-center gap-4 rounded-2xl border border-gray-100 bg-gray-50 p-5">
+          <section class="mt-10 flex items-center gap-4 rounded-2xl border border-neutral-100 bg-neutral-50 p-5">
             <UAvatar
               :src="BLOG_AUTHOR.photo"
               :alt="BLOG_AUTHOR.name"
@@ -350,7 +349,7 @@ const faqAccordionItems = computed(() =>
         <!-- TOC на десктопе: sticky-сайдбар -->
         <aside
           v-if="tocLinks.length"
-          class="sticky top-(--app-header-offset) hidden max-h-[calc(100vh-var(--app-header-offset)-2rem)] overflow-y-auto rounded-2xl border border-gray-100 bg-gray-50 p-5 lg:block"
+          class="sticky top-(--app-header-offset) hidden max-h-[calc(100vh-var(--app-header-offset)-2rem)] overflow-y-auto rounded-2xl border border-neutral-100 bg-neutral-50 p-5 lg:block"
         >
           <p class="text-sm font-extrabold uppercase tracking-wide text-highlighted">
             Neste artigo

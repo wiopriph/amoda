@@ -47,7 +47,7 @@ export default defineNuxtConfig({
         { name: 'twitter:image:alt', content: 'Amoda - moda feminina em Luanda' },
         { name: 'application-name', content: 'Amoda' },
         { name: 'apple-mobile-web-app-title', content: 'Amoda' },
-        { name: 'theme-color', content: '#f6339a' },
+        { name: 'theme-color', content: '#0a0a0a' },
         { name: 'format-detection', content: 'telephone=no' },
       ],
     },

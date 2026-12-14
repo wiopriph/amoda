@@ -35,7 +35,7 @@ const waLink = makeWhatsappHref(() => 'Olá! Preciso de ajuda com uma escolha na
   <UPage>
     <UPageBody class="mx-auto max-w-4xl sm:px-6 lg:px-8">
       <section
-        class="overflow-hidden rounded-3xl border border-pink-100 bg-gradient-to-br from-pink-50 via-white to-fuchsia-50 p-5 shadow-sm sm:p-8"
+        class="overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50 p-5 shadow-sm sm:p-8"
       >
         <UBadge
           color="primary"
@@ -57,7 +57,6 @@ const waLink = makeWhatsappHref(() => 'Olá! Preciso de ajuda com uma escolha na
           <UButton
             :to="{ name: 'pickup-points' }"
             size="xl"
-            color="primary"
             variant="soft"
             icon="i-lucide-map-pin"
           >
@@ -159,7 +158,7 @@ const waLink = makeWhatsappHref(() => 'Olá! Preciso de ajuda com uma escolha na
             <div class="flex items-center gap-2">
               <UIcon
                 name="i-lucide-mail"
-                class="size-4 text-gray-600"
+                class="size-4 text-neutral-600"
               />
 
               <h2 class="heading-block">

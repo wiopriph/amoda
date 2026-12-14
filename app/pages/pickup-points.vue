@@ -166,7 +166,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Quero ajuda com o showroom da
   <UPage>
     <UPageBody class="mx-auto max-w-4xl sm:px-6 lg:px-8">
       <section
-        class="overflow-hidden rounded-3xl border border-pink-100 bg-gradient-to-br from-pink-50 via-white to-fuchsia-50 p-5 shadow-sm sm:p-8"
+        class="overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50 p-5 shadow-sm sm:p-8"
       >
         <UBadge
           v-if="firstPickupPoint"
@@ -243,7 +243,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Quero ajuda com o showroom da
               />
             </div>
 
-            <div class="rounded-2xl border border-gray-100 bg-gray-50/70 p-4">
+            <div class="rounded-2xl border border-neutral-100 bg-neutral-50/70 p-4">
               <div class="mb-3 flex items-center gap-2">
                 <UIcon
                   name="i-lucide-clock"

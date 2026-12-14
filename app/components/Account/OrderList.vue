@@ -27,7 +27,7 @@ const itemsLabel = (count: number) => (count === 1 ? '1 peça' : `${count} peça
       v-for="order in orders"
       :key="order.number"
       :to="{ name: 'conta-pedidos-number', params: { number: order.number } }"
-      class="flex items-center gap-3 rounded-2xl border border-gray-100 bg-white p-3 transition hover:border-primary/30 sm:p-4"
+      class="flex items-center gap-3 rounded-2xl border border-neutral-100 bg-white p-3 transition hover:border-primary/30 sm:p-4"
     >
       <div class="flex shrink-0 -space-x-3">
         <NuxtImg

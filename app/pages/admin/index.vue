@@ -135,11 +135,11 @@ const runBackfill = async () => {
       <UCard>
         <div class="space-y-4">
           <div>
-            <h2 class="text-lg font-semibold text-gray-900">
+            <h2 class="text-lg font-semibold text-neutral-900">
               Sincronização MoySklad
             </h2>
 
-            <p class="mt-1 text-sm text-gray-600">
+            <p class="mt-1 text-sm text-neutral-600">
               Atualiza estoques e preços a partir do MoySklad para tamanhos vinculados por UUID.
             </p>
           </div>
@@ -187,9 +187,9 @@ const runBackfill = async () => {
 
           <div
             v-if="syncResult"
-            class="rounded-lg border border-gray-200 bg-gray-50 p-4"
+            class="rounded-lg border border-neutral-200 bg-neutral-50 p-4"
           >
-            <h3 class="text-sm font-semibold text-gray-900">
+            <h3 class="text-sm font-semibold text-neutral-900">
               Resultado da sincronização
             </h3>
 
@@ -199,11 +199,11 @@ const runBackfill = async () => {
                 :key="item.label"
                 class="rounded-md bg-white p-3 shadow-sm"
               >
-                <dt class="text-xs font-medium uppercase tracking-wide text-gray-500">
+                <dt class="text-xs font-medium uppercase tracking-wide text-neutral-500">
                   {{ item.label }}
                 </dt>
 
-                <dd class="mt-1 text-2xl font-semibold text-gray-900">
+                <dd class="mt-1 text-2xl font-semibold text-neutral-900">
                   {{ item.value }}
                 </dd>
               </div>
@@ -211,7 +211,7 @@ const runBackfill = async () => {
 
             <p
               v-if="syncResult.prices.conflicts.length"
-              class="mt-3 text-xs text-gray-600"
+              class="mt-3 text-xs text-neutral-600"
             >
               Conflitos (variante: preços): {{ syncResult.prices.conflicts.map(c => `#${c.variantId}: ${c.prices.join('/')}`).join(', ') }}
             </p>
@@ -235,15 +235,15 @@ const runBackfill = async () => {
 
           <div
             v-if="coverageResult"
-            class="rounded-lg border border-gray-200 bg-gray-50 p-4"
+            class="rounded-lg border border-neutral-200 bg-neutral-50 p-4"
           >
-            <h3 class="text-sm font-semibold text-gray-900">
+            <h3 class="text-sm font-semibold text-neutral-900">
               Cobertura: {{ coverageResult.productsWithIssues }} de {{ coverageResult.checkedProducts }} produtos com pendências
             </h3>
 
             <p
               v-if="!coverageResult.report.length"
-              class="mt-2 text-sm text-gray-600"
+              class="mt-2 text-sm text-neutral-600"
             >
               Tudo vinculado — nenhum problema encontrado.
             </p>
@@ -269,7 +269,7 @@ const runBackfill = async () => {
 
               <p
                 v-if="item.missingOnSite.length"
-                class="mt-1 text-xs text-gray-700"
+                class="mt-1 text-xs text-neutral-700"
               >
                 <strong>No MoySklad, sem par no site ({{ item.missingOnSite.length }} de {{ item.msVariantsTotal }}):</strong>
                 {{ item.missingOnSite.map(v => `${v.characteristics || v.name}${v.code ? ` [${v.code}]` : ''}`).join(', ') }}
@@ -277,7 +277,7 @@ const runBackfill = async () => {
 
               <p
                 v-if="item.unlinkedLocalSizes.length"
-                class="mt-1 text-xs text-gray-700"
+                class="mt-1 text-xs text-neutral-700"
               >
                 <strong>No site, sem vínculo MoySklad:</strong>
                 {{ item.unlinkedLocalSizes.map(s => `${s.color || '—'} / ${s.size}${s.msCode ? ` [${s.msCode}${s.foreignCode ? ' — código de outro produto MS' : ''}]` : ''}`).join(', ') }}

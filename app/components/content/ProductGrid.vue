@@ -38,7 +38,6 @@ const products = computed(() => preview.value?.items || []);
     <div class="mt-4 text-center">
       <UButton
         :to="`/category/${preview!.category.slug}`"
-        color="primary"
         variant="soft"
         trailingIcon="i-lucide-arrow-right"
         class="rounded-full"

@@ -81,7 +81,7 @@ const refreshSavedOffice = async () => {
     <UPageBody class="max-w-4xl mx-auto">
       <UCard
         v-if="isOfficePending"
-        class="p-6 text-center text-gray-500"
+        class="p-6 text-center text-neutral-500"
       >
         A carregar…
       </UCard>

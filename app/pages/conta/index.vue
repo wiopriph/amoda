@@ -26,7 +26,7 @@ const hasOrders = computed(() => Boolean(orders.value?.length));
 
 <template>
   <div class="space-y-5">
-    <section class="overflow-hidden rounded-3xl border border-pink-100 bg-gradient-to-br from-pink-50 via-white to-fuchsia-50 p-5 shadow-sm sm:p-8">
+    <section class="overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50 p-5 shadow-sm sm:p-8">
       <p
         class="text-sm font-semibold text-primary"
         v-text="greeting"

@@ -155,7 +155,7 @@ const deleteCategory = async () => {
       <UCard>
         <div
           v-if="!categoryTree"
-          class="text-gray-500"
+          class="text-neutral-500"
         >
           A carregar...
         </div>

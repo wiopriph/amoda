@@ -120,7 +120,6 @@ const welcomeText = computed(() => {
         <UButton
           :loading="isChecking"
           :disabled="!input.trim()"
-          color="primary"
           variant="soft"
           size="lg"
           @click="apply"
@@ -155,7 +154,6 @@ const welcomeText = computed(() => {
 
     <UButton
       :to="{ name: 'entrar', query: { redirected_from: props.redirectTo } }"
-      color="primary"
       variant="soft"
       size="sm"
       class="mt-3 w-full justify-center"

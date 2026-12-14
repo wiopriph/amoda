@@ -69,7 +69,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Preciso de ajuda com troca ou
 <template>
   <UPage>
     <UPageBody class="mx-auto max-w-4xl sm:px-6 lg:px-8">
-      <section class="overflow-hidden rounded-3xl border border-pink-100 bg-gradient-to-br from-pink-50 via-white to-fuchsia-50 p-5 shadow-sm sm:p-8">
+      <section class="overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50 p-5 shadow-sm sm:p-8">
         <UBadge
           color="primary"
           variant="soft"
@@ -120,7 +120,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Preciso de ajuda com troca ou
             Regras depois da compra
           </h2>
 
-          <div class="mt-5 divide-y divide-gray-100">
+          <div class="mt-5 divide-y divide-neutral-100">
             <div
               v-for="rule in rules"
               :key="rule.title"

@@ -248,13 +248,13 @@ const deleteCategory = async () => {
             >
               <NuxtImg
                 :src="category.image"
-                class="h-20 w-20 rounded-md border border-gray-200 object-cover"
+                class="h-20 w-20 rounded-md border border-neutral-200 object-cover"
               />
             </div>
 
             <div
               v-else
-              class="flex h-20 w-20 shrink-0 items-center justify-center rounded-md border border-dashed border-gray-300 bg-gray-50 text-gray-400"
+              class="flex h-20 w-20 shrink-0 items-center justify-center rounded-md border border-dashed border-neutral-300 bg-neutral-50 text-neutral-400"
             >
               <UIcon
                 name="i-lucide-image"
@@ -273,9 +273,9 @@ const deleteCategory = async () => {
               <template #files-bottom="{ files, removeFile }">
                 <div
                   v-if="files?.length"
-                  class="mt-3 flex items-center gap-2 rounded-md border border-gray-200 bg-gray-50 px-3 py-2"
+                  class="mt-3 flex items-center gap-2 rounded-md border border-neutral-200 bg-neutral-50 px-3 py-2"
                 >
-                  <span class="min-w-0 flex-1 truncate text-sm text-gray-600">{{ files[0]?.name }}</span>
+                  <span class="min-w-0 flex-1 truncate text-sm text-neutral-600">{{ files[0]?.name }}</span>
 
                   <UButton
                     size="xs"
@@ -352,7 +352,7 @@ const deleteCategory = async () => {
               Eliminar categoria
             </h3>
 
-            <p class="mt-1 text-sm text-gray-600">
+            <p class="mt-1 text-sm text-neutral-600">
               Remove a categoria e todas as suas subcategorias.
             </p>
           </div>

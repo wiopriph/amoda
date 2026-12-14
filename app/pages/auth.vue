@@ -164,7 +164,7 @@ const onMagicLink = async () => {
           </UForm>
 
           <UForm
-            class="space-y-3 border-t border-gray-100 pt-5"
+            class="space-y-3 border-t border-neutral-100 pt-5"
             @submit.prevent="onMagicLink"
           >
             <UFormField
@@ -184,7 +184,6 @@ const onMagicLink = async () => {
             <UButton
               :loading="isLoading"
               type="submit"
-              color="primary"
               variant="soft"
               size="lg"
               class="w-full justify-center"

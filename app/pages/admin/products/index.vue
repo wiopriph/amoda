@@ -304,7 +304,7 @@ const getPaginationTo = (pageNumber: number) => ({
           :ui="{ tr: 'data-[expanded=true]:bg-elevated/50' }"
         >
           <template #expanded="{ row }">
-            <div class="p-3 border-t border-gray-200">
+            <div class="p-3 border-t border-neutral-200">
               <div
                 class="rounded-lg p-3"
                 :class="row.original.missingMsCodeSizesCount ? 'bg-warning/10 ring-1 ring-warning/30' : 'bg-transparent'"
@@ -315,7 +315,7 @@ const getPaginationTo = (pageNumber: number) => ({
                       #{{ row.original.id }} — {{ row.original.title }}
                     </h3>
 
-                    <p class="text-xs text-gray-500">
+                    <p class="text-xs text-neutral-500">
                       {{ row.original.brand?.name || '—' }} · {{ row.original.slug }}
                     </p>
                   </div>
@@ -346,10 +346,10 @@ const getPaginationTo = (pageNumber: number) => ({
                   <div
                     v-for="variant in row.original.variants"
                     :key="variant.id"
-                    class="flex items-start gap-4 rounded-lg border border-gray-200 bg-gray-50 p-3"
+                    class="flex items-start gap-4 rounded-lg border border-neutral-200 bg-neutral-50 p-3"
                   >
                     <div class="shrink-0">
-                      <p class="text-[11px] text-gray-500 mb-1">
+                      <p class="text-[11px] text-neutral-500 mb-1">
                         Imagens
                       </p>
 
@@ -358,12 +358,12 @@ const getPaginationTo = (pageNumber: number) => ({
                           v-for="(variantImage, variantImageIndex) in variant.images || []"
                           :key="variantImageIndex"
                           :src="variantImage.url"
-                          class="w-16 h-20 object-cover rounded border border-gray-200"
+                          class="w-16 h-20 object-cover rounded border border-neutral-200"
                         />
 
                         <div
                           v-if="!variant.images?.length"
-                          class="w-16 h-20 flex items-center justify-center rounded border border-gray-200 text-xs text-gray-400"
+                          class="w-16 h-20 flex items-center justify-center rounded border border-neutral-200 text-xs text-neutral-400"
                         >
                           —
                         </div>
@@ -384,11 +384,11 @@ const getPaginationTo = (pageNumber: number) => ({
                       </div>
 
                       <div
-                        class="text-sm text-gray-500 mb-2"
+                        class="text-sm text-neutral-500 mb-2"
                         v-text="formatPrice(variant.price)"
                       />
 
-                      <p class="text-[11px] text-gray-500 mb-1">
+                      <p class="text-[11px] text-neutral-500 mb-1">
                         Tamanhos
                       </p>
 
@@ -404,7 +404,7 @@ const getPaginationTo = (pageNumber: number) => ({
 
                         <span
                           v-if="!variant.sizes?.length"
-                          class="text-xs text-gray-400"
+                          class="text-xs text-neutral-400"
                         >—</span>
                       </div>
                     </div>
@@ -413,7 +413,7 @@ const getPaginationTo = (pageNumber: number) => ({
 
                 <p
                   v-else
-                  class="text-sm text-gray-500"
+                  class="text-sm text-neutral-500"
                 >
                   Nenhum produto encontrado
                 </p>

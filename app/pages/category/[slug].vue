@@ -254,7 +254,7 @@ useHead(() => ({
   <UPage>
     <UPageBody class="mx-auto mt-4 max-w-6xl space-y-5 sm:mt-8 sm:space-y-12 sm:px-6 lg:px-8">
       <section
-        class="overflow-hidden rounded-3xl border border-pink-100 bg-gradient-to-br from-pink-50 via-white to-fuchsia-50 p-4 shadow-sm sm:p-8"
+        class="overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50 p-4 shadow-sm sm:p-8"
       >
         <!-- Крошки видны и на мобиле: направление «вверх» по дереву, чипы ниже — «вглубь» -->
         <nav
@@ -284,7 +284,7 @@ useHead(() => ({
             <UIcon
               v-if="breadcrumbIndex < breadcrumbItems.length - 1"
               name="i-lucide-chevron-right"
-              class="size-3.5 shrink-0 text-gray-300"
+              class="size-3.5 shrink-0 text-neutral-300"
             />
           </template>
         </nav>
@@ -335,7 +335,6 @@ useHead(() => ({
         <template #actions>
           <UButton
             v-if="activeFilterCount"
-            color="primary"
             variant="soft"
             @click="clearAllFilters"
           >
@@ -364,7 +363,7 @@ useHead(() => ({
             v-for="skeletonIndex in productSkeletons"
             :key="skeletonIndex"
             :ui="{ body: 'sm:p-3' }"
-            class="overflow-hidden border border-gray-100"
+            class="overflow-hidden border border-neutral-100"
           >
             <USkeleton class="aspect-[4/5] w-full rounded-t-lg" />
 
@@ -406,7 +405,7 @@ useHead(() => ({
 
       <section
         v-if="category?.seo_content"
-        class="mt-10 rounded-2xl border border-gray-100 bg-gray-50 px-6 py-8 text-sm leading-7 text-muted prose prose-sm max-w-none"
+        class="mt-10 rounded-2xl border border-neutral-100 bg-neutral-50 px-6 py-8 text-sm leading-7 text-muted prose prose-sm max-w-none"
         v-html="sanitizeHtml(category.seo_content)"
       />
     </UPageBody>

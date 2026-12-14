@@ -155,7 +155,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Quero falar com a Amoda sobre
   <UPage>
     <UPageBody class="mx-auto max-w-4xl sm:px-6 lg:px-8">
       <section
-        class="overflow-hidden rounded-3xl border border-pink-100 bg-gradient-to-br from-pink-50 via-white to-fuchsia-50 p-5 shadow-sm sm:p-8"
+        class="overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50 p-5 shadow-sm sm:p-8"
       >
         <div class="flex flex-wrap gap-2">
           <UBadge
@@ -203,7 +203,6 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Quero falar com a Amoda sobre
           <UButton
             :to="returnPolicyTo"
             size="xl"
-            color="primary"
             variant="soft"
             icon="i-lucide-refresh-ccw"
             class="justify-center"
@@ -229,7 +228,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Quero falar com a Amoda sobre
             <div
               v-for="valueCard in valueCards"
               :key="valueCard.title"
-              class="rounded-2xl border border-gray-100 bg-gray-50/60 p-4"
+              class="rounded-2xl border border-neutral-100 bg-neutral-50/60 p-4"
             >
               <div class="flex items-center gap-2">
                 <UIcon
@@ -262,7 +261,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Quero falar com a Amoda sobre
             <div
               v-for="(purchaseStep, stepIndex) in purchaseSteps"
               :key="purchaseStep.title"
-              class="flex gap-3 rounded-2xl border border-gray-100 bg-white p-4"
+              class="flex gap-3 rounded-2xl border border-neutral-100 bg-white p-4"
             >
               <div
                 class="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-white"
@@ -327,7 +326,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Quero falar com a Amoda sobre
             Informações importantes
           </h2>
 
-          <div class="mt-5 divide-y divide-gray-100">
+          <div class="mt-5 divide-y divide-neutral-100">
             <div
               v-for="infoCard in infoCards"
               :key="infoCard.title"

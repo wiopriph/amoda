@@ -148,7 +148,7 @@ const isOpen = computed({
                 :key="size"
                 :class="staged.size === size
                   ? 'border-primary bg-primary text-white'
-                  : 'border-gray-200 bg-white text-toned hover:border-primary/50'"
+                  : 'border-neutral-200 bg-white text-toned hover:border-primary/50'"
                 type="button"
                 class="min-w-11 rounded-xl border px-4 py-2.5 text-sm font-semibold transition"
                 @click="toggle('size', size)"
@@ -199,7 +199,7 @@ const isOpen = computed({
                 :key="preset.value"
                 :class="staged.preco === preset.value
                   ? 'border-primary bg-primary text-white'
-                  : 'border-gray-200 bg-white text-toned hover:border-primary/50'"
+                  : 'border-neutral-200 bg-white text-toned hover:border-primary/50'"
                 type="button"
                 class="rounded-xl border px-4 py-2.5 text-sm font-medium transition"
                 @click="toggle('preco', preset.value)"
@@ -220,7 +220,7 @@ const isOpen = computed({
                 :key="option.value"
                 :class="(staged.sort || 'new') === option.value
                   ? 'border-primary bg-primary/5 text-primary'
-                  : 'border-gray-200 text-toned hover:border-primary/50'"
+                  : 'border-neutral-200 text-toned hover:border-primary/50'"
                 type="button"
                 class="flex items-center justify-between rounded-xl border px-4 py-3 text-sm font-medium transition"
                 @click="staged.sort = option.value === 'new' ? undefined : option.value"
@@ -237,7 +237,7 @@ const isOpen = computed({
           </div>
         </div>
 
-        <div class="border-t border-gray-100 px-1 pt-3">
+        <div class="border-t border-neutral-100 px-1 pt-3">
           <UButton
             :loading="isCounting"
             size="xl"

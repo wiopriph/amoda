@@ -17,9 +17,9 @@ defineProps<{
 <template>
   <NuxtLink
     :to="article.path"
-    class="group flex h-full flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white transition hover:shadow-md"
+    class="group flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-100 bg-white transition hover:shadow-md"
   >
-    <div class="relative aspect-[4/3] overflow-hidden bg-gray-50">
+    <div class="relative aspect-[4/3] overflow-hidden bg-neutral-50">
       <NuxtImg
         :src="article.cover || BLOG_COVER_FALLBACK"
         :alt="article.title || ''"

@@ -72,7 +72,7 @@ function onFanCardClick(slotIndex: number, event: MouseEvent) {
 
 <template>
   <section
-    class="relative overflow-hidden rounded-3xl border border-pink-100 bg-gradient-to-br from-pink-50 via-white to-fuchsia-50 p-5 sm:p-8 lg:p-10"
+    class="relative overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50 p-5 sm:p-8 lg:p-10"
   >
     <div class="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-12">
       <div>
@@ -133,10 +133,10 @@ function onFanCardClick(slotIndex: number, event: MouseEvent) {
           :key="fanSlot.product.id"
           :to="{ name: 'product-slug', params: { slug: fanSlot.product.slug } }"
           :class="FAN_SLOTS[fanSlot.slotIndex]"
-          class="block overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-xl shadow-gray-900/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
+          class="block overflow-hidden rounded-2xl border border-neutral-100 bg-white shadow-xl shadow-neutral-900/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
           @click.capture="onFanCardClick(fanSlot.slotIndex, $event)"
         >
-          <div class="relative aspect-[4/5] overflow-hidden bg-gray-50">
+          <div class="relative aspect-[4/5] overflow-hidden bg-neutral-50">
             <img
               :src="smallImageUrl(fanSlot.product.image) || '/placeholder.webp'"
               :alt="fanSlot.product.title"

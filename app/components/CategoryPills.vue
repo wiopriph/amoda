@@ -22,7 +22,7 @@ defineProps<{
         <span
           v-if="item.active"
           aria-current="page"
-          class="relative w-24 shrink-0 overflow-hidden rounded-2xl bg-gray-100 ring-2 ring-primary sm:w-28"
+          class="relative w-24 shrink-0 overflow-hidden rounded-2xl bg-neutral-100 ring-2 ring-primary sm:w-28"
         >
           <span class="block aspect-[3/4] overflow-hidden">
             <img
@@ -43,7 +43,7 @@ defineProps<{
         <NuxtLink
           v-else
           :to="{ name: 'category-slug', params: { slug: item.slug } }"
-          class="group relative w-24 shrink-0 overflow-hidden rounded-2xl bg-gray-100 transition hover:shadow-md sm:w-28"
+          class="group relative w-24 shrink-0 overflow-hidden rounded-2xl bg-neutral-100 transition hover:shadow-md sm:w-28"
         >
           <span class="block aspect-[3/4] overflow-hidden">
             <img

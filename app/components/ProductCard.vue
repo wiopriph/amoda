@@ -23,10 +23,10 @@ defineEmits<{
 <template>
   <NuxtLink
     :to="{ name: 'product-slug', params: { slug: product.slug } }"
-    class="group block overflow-hidden rounded-2xl border border-gray-100 bg-white transition hover:shadow-md"
+    class="group block overflow-hidden rounded-2xl border border-neutral-100 bg-white transition hover:shadow-md"
     @click="$emit('select')"
   >
-    <div class="relative aspect-[4/5] overflow-hidden bg-gray-50">
+    <div class="relative aspect-[4/5] overflow-hidden bg-neutral-50">
       <NuxtImg
         :src="smallImageUrl(product.image) || '/placeholder.webp'"
         :alt="product.title"

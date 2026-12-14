@@ -43,7 +43,7 @@ const showBorder = computed(() => !entry.value || entry.value.needsBorder || ent
     :style="style"
     :class="[
       'inline-block shrink-0 rounded-full',
-      showBorder ? 'border border-gray-300' : '',
+      showBorder ? 'border border-neutral-300' : '',
       selected ? 'ring-2 ring-primary ring-offset-2' : '',
     ]"
   />

@@ -189,7 +189,6 @@ useHead({
                       :to="pickupMapUrl"
                       target="_blank"
                       icon="i-lucide-map-pin"
-                      color="primary"
                       variant="soft"
                       size="md"
                       class="justify-center"
@@ -213,7 +212,7 @@ useHead({
                 Itens reservados
               </h2>
 
-              <div class="mt-4 divide-y divide-gray-100">
+              <div class="mt-4 divide-y divide-neutral-100">
                 <div
                   v-for="orderItem in orderItems"
                   :key="orderItem.id"

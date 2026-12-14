@@ -81,7 +81,7 @@ if (import.meta.client) {
 <template>
   <div class="sticky top-0 z-50">
     <!-- h-7 is part of --app-header-offset in main.css — keep them in sync -->
-    <div class="relative h-7 overflow-hidden bg-primary text-xs font-semibold text-white">
+    <div class="relative h-7 overflow-hidden bg-inverted text-xs font-medium text-white">
       <Transition
         name="banner"
         mode="out-in"
@@ -113,7 +113,7 @@ if (import.meta.client) {
     <UHeader
       :toggle="false"
       :ui="{ container: 'mx-auto max-w-6xl sm:px-6 lg:px-8' }"
-      class="border-b border-gray-100 bg-white/85 backdrop-blur supports-[backdrop-filter]:bg-white/75"
+      class="border-b border-neutral-100 bg-white/85 backdrop-blur supports-[backdrop-filter]:bg-white/75"
     >
       <template #left>
         <div class="flex items-center gap-2">
@@ -132,7 +132,7 @@ if (import.meta.client) {
 
             <template #content>
               <div class="flex h-full flex-col bg-white">
-                <div class="border-b border-gray-100 px-4 py-4">
+                <div class="border-b border-neutral-100 px-4 py-4">
                   <div class="flex items-center justify-between gap-3">
                     <div>
                       <div class="heading-block">
@@ -161,11 +161,11 @@ if (import.meta.client) {
                       v-for="category in mobileCategories"
                       :key="category.slug"
                       :to="{ name: 'category-slug', params: { slug: category.slug } }"
-                      class="group flex items-center gap-3 rounded-2xl border border-gray-100 bg-white p-3 transition hover:border-primary/30 hover:bg-primary/5"
+                      class="group flex items-center gap-3 rounded-2xl border border-neutral-100 bg-white p-3 transition hover:border-primary/30 hover:bg-primary/5"
                       @click="closeCategories"
                     >
                       <div
-                        class="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-gray-100"
+                        class="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-neutral-100"
                       >
                         <img
                           v-if="category.image"

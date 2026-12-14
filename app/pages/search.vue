@@ -133,7 +133,7 @@ const whatsappHref = makeWhatsappHref(() => `Olá! Estou à procura de: ${submit
   <UPage>
     <UPageBody class="mx-auto max-w-6xl sm:px-6 lg:px-8">
       <section
-        class="overflow-hidden rounded-3xl border border-pink-100 bg-gradient-to-br from-pink-50 via-white to-fuchsia-50 p-5 shadow-sm sm:p-8"
+        class="overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50 p-5 shadow-sm sm:p-8"
       >
         <h1 class="heading-page">
           Pesquisar
@@ -208,7 +208,7 @@ const whatsappHref = makeWhatsappHref(() => `Olá! Estou à procura de: ${submit
           v-for="skeletonIndex in productSkeletons"
           :key="skeletonIndex"
           :ui="{ body: 'sm:p-3' }"
-          class="overflow-hidden border border-gray-100"
+          class="overflow-hidden border border-neutral-100"
         >
           <USkeleton class="aspect-[4/5] w-full rounded-t-lg" />
 
@@ -230,7 +230,6 @@ const whatsappHref = makeWhatsappHref(() => `Olá! Estou à procura de: ${submit
         <template #actions>
           <UButton
             v-if="activeFilterCount"
-            color="primary"
             variant="soft"
             @click="clearAllFilters"
           >

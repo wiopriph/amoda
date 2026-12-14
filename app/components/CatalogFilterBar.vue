@@ -64,7 +64,7 @@ onBeforeUnmount(() => {
   <div
     ref="bar"
     :class="isBarHidden ? '-translate-y-[150%] opacity-0' : ''"
-    class="sticky top-(--app-header-offset) z-30 -mx-2 mt-5 border-b border-gray-100 bg-white/85 px-4 py-2.5 backdrop-blur transition-[transform,opacity] duration-200 ease-out supports-[backdrop-filter]:bg-white/75 sm:mx-0 sm:rounded-2xl sm:border"
+    class="sticky top-(--app-header-offset) z-30 -mx-2 mt-5 border-b border-neutral-100 bg-white/85 px-4 py-2.5 backdrop-blur transition-[transform,opacity] duration-200 ease-out supports-[backdrop-filter]:bg-white/75 sm:mx-0 sm:rounded-2xl sm:border"
   >
     <div class="flex items-center gap-2">
       <UButton

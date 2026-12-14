@@ -55,8 +55,8 @@ const conditions = (coupon: AccountCoupon) => {
 
 <template>
   <div class="space-y-5">
-    <section class="overflow-hidden rounded-3xl border border-pink-100 bg-gradient-to-br from-pink-50 via-white to-fuchsia-50 p-5 shadow-sm sm:p-8">
-      <h1 class="text-2xl font-black tracking-tight text-highlighted sm:text-4xl">
+    <section class="overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50 p-5 shadow-sm sm:p-8">
+      <h1 class="heading-page">
         Os meus cupões
       </h1>
 
@@ -81,7 +81,7 @@ const conditions = (coupon: AccountCoupon) => {
         v-for="coupon in coupons"
         :key="coupon.code"
         :class="coupon.status === 'available' ? 'border-primary/30' : 'opacity-70'"
-        class="flex items-center gap-4 rounded-2xl border border-gray-100 bg-white p-4"
+        class="flex items-center gap-4 rounded-2xl border border-neutral-100 bg-white p-4"
       >
         <div class="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
           <UIcon

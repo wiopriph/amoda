@@ -33,7 +33,7 @@ export const PRODUCT_BADGE_DOT_CLASSES: Record<ProductBadge, string> = {
 };
 
 export const getProductBadgeDotClass = (badge: string): string =>
-  isProductBadge(badge) ? PRODUCT_BADGE_DOT_CLASSES[badge] : 'bg-gray-300';
+  isProductBadge(badge) ? PRODUCT_BADGE_DOT_CLASSES[badge] : 'bg-neutral-300';
 
 export const isProductBadge = (badge: string): badge is ProductBadge =>
   PRODUCT_BADGES.includes(badge as ProductBadge);

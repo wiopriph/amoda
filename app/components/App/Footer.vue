@@ -76,7 +76,7 @@ const socialLinks = computed(() => [
 </script>
 
 <template>
-  <footer class="border-t border-gray-100 bg-white">
+  <footer class="border-t border-neutral-100 bg-white">
     <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
       <div class="grid gap-6 md:grid-cols-[1fr_auto] md:items-start">
         <div>
@@ -106,7 +106,7 @@ const socialLinks = computed(() => [
           <nav
             v-if="footerCategories.length"
             aria-label="Categorias"
-            class="mt-4 border-t border-gray-100 pt-4"
+            class="mt-4 border-t border-neutral-100 pt-4"
           >
             <h2 class="text-sm font-bold text-highlighted">
               Categorias
@@ -148,7 +148,7 @@ const socialLinks = computed(() => [
         </div>
       </div>
 
-      <div class="mt-8 border-t border-gray-100 pt-4">
+      <div class="mt-8 border-t border-neutral-100 pt-4">
         <p class="text-xs text-muted">
           © {{ currentYear }} Amoda. Todos os direitos reservados.
         </p>

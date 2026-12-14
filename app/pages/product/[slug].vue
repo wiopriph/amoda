@@ -612,7 +612,7 @@ useHead(() => ({
     <UPageBody class="mx-auto max-w-6xl pb-32 sm:px-6 sm:pb-0 lg:px-8">
       <div class="grid lg:grid-cols-2 gap-3">
         <section class="w-full min-w-0">
-          <div class="relative overflow-hidden rounded-3xl bg-gray-50">
+          <div class="relative overflow-hidden rounded-3xl bg-neutral-50">
             <UCarousel
               v-if="hasGalleryImages"
               v-slot="{ item: slide }"
@@ -631,7 +631,7 @@ useHead(() => ({
               @select="setActiveImage"
             >
               <div
-                class="aspect-[4/5] w-full cursor-zoom-in overflow-hidden bg-gray-50"
+                class="aspect-[4/5] w-full cursor-zoom-in overflow-hidden bg-neutral-50"
                 @click="openLightbox"
               >
                 <NuxtImg
@@ -644,7 +644,7 @@ useHead(() => ({
 
             <div
               v-else
-              class="aspect-[4/5] w-full overflow-hidden bg-gray-50"
+              class="aspect-[4/5] w-full overflow-hidden bg-neutral-50"
             >
               <NuxtImg
                 :alt="`${productName} - imagem`"
@@ -719,7 +719,7 @@ useHead(() => ({
               :key="thumbnail.index"
               :class="activeImageIndex === thumbnailIndex
                 ? 'border-primary opacity-100 ring-1 ring-primary'
-                : 'border-gray-200 opacity-50 hover:opacity-100'"
+                : 'border-neutral-200 opacity-50 hover:opacity-100'"
               type="button"
               class="size-14 flex-none overflow-hidden rounded-xl border transition"
               @click="selectImage(thumbnailIndex)"
@@ -764,7 +764,7 @@ useHead(() => ({
                 <UIcon
                   v-if="breadcrumbIndex < breadcrumbs.length - 1"
                   name="i-lucide-chevron-right"
-                  class="size-3.5 shrink-0 text-gray-300"
+                  class="size-3.5 shrink-0 text-neutral-300"
                 />
               </template>
             </nav>
@@ -811,7 +811,7 @@ useHead(() => ({
 
             <div
               v-if="!isProductAvailable"
-              class="mt-4 inline-flex items-center gap-2 rounded-full bg-gray-100 px-4 py-2 text-sm font-bold text-toned"
+              class="mt-4 inline-flex items-center gap-2 rounded-full bg-neutral-100 px-4 py-2 text-sm font-bold text-toned"
             >
               <UIcon
                 name="i-lucide-package-x"
@@ -850,7 +850,7 @@ useHead(() => ({
                     :key="variantOption.id"
                     :class="selectedVariantId === variantOption.id
                       ? 'border-primary ring-2 ring-primary/30'
-                      : 'border-gray-200 hover:border-primary/50'"
+                      : 'border-neutral-200 hover:border-primary/50'"
                     type="button"
                     class="relative h-[72px] w-14 overflow-hidden rounded-xl border transition"
                     @click="selectedVariantId = variantOption.id"
@@ -897,7 +897,7 @@ useHead(() => ({
 
                   <span
                     v-if="areAllSizesOutOfStock"
-                    class="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-semibold text-muted"
+                    class="rounded-full bg-neutral-100 px-2.5 py-1 text-xs font-semibold text-muted"
                   >
                     {{ variantOptions.length > 1 && !areAllVariantsOutOfStock ? 'Esgotado nesta cor' : 'Esgotado' }}
                   </span>
@@ -928,10 +928,10 @@ useHead(() => ({
                     :key="sizeOption.id"
                     :disabled="sizeOption.isOutOfStock"
                     :class="sizeOption.isOutOfStock
-                      ? 'cursor-not-allowed border-dashed border-gray-200 bg-transparent font-normal text-gray-300'
+                      ? 'cursor-not-allowed border-dashed border-neutral-200 bg-transparent font-normal text-neutral-300'
                       : selectedSizeId === sizeOption.id
                         ? 'border-primary bg-primary/10 text-primary'
-                        : 'border-gray-200 bg-white hover:border-primary/50'"
+                        : 'border-neutral-200 bg-white hover:border-primary/50'"
                     type="button"
                     class="inline-flex min-w-12 items-center justify-center gap-2 rounded-2xl border px-4 py-3 text-sm font-semibold transition"
                     @click="selectedSizeId = sizeOption.id"
@@ -972,7 +972,7 @@ useHead(() => ({
                   v-if="selectedSkuQuantity > 0"
                   class="space-y-3"
                 >
-                  <div class="flex items-center gap-3 rounded-2xl bg-gray-50 p-3">
+                  <div class="flex items-center gap-3 rounded-2xl bg-neutral-50 p-3">
                     <UButton
                       :disabled="!selectedSkuKey"
                       variant="outline"
@@ -1039,7 +1039,7 @@ useHead(() => ({
 
           <UCard
             v-else
-            class="border-gray-200 bg-gray-50"
+            class="border-neutral-200 bg-neutral-50"
           >
             <div>
               <h2 class="heading-item">
@@ -1086,9 +1086,9 @@ useHead(() => ({
 
           <div
             v-if="isProductAvailable"
-            class="rounded-2xl border border-gray-100"
+            class="rounded-2xl border border-neutral-100"
           >
-            <div class="divide-y divide-gray-100">
+            <div class="divide-y divide-neutral-100">
               <div
                 v-if="mainOffice"
                 class="flex items-start gap-3 p-3.5"
@@ -1150,7 +1150,7 @@ useHead(() => ({
               </div>
             </div>
 
-            <div class="border-t border-gray-100 p-3">
+            <div class="border-t border-neutral-100 p-3">
               <UButton
                 :to="deliveryWhatsappHref"
                 target="_blank"
@@ -1272,7 +1272,7 @@ useHead(() => ({
         <template #body>
           <div>
             <div class="flex gap-3">
-              <div class="size-16 shrink-0 overflow-hidden rounded-xl bg-gray-50">
+              <div class="size-16 shrink-0 overflow-hidden rounded-xl bg-neutral-50">
                 <NuxtImg
                   :src="galleryImages[0]?.url || fallbackImage"
                   :alt="productName"
@@ -1326,7 +1326,7 @@ useHead(() => ({
 
       <div
         v-if="isProductAvailable"
-        class="fixed bottom-0 left-0 right-0 z-40 border-t border-gray-200 bg-white p-3 shadow-[0_-8px_24px_rgba(0,0,0,0.06)] sm:hidden"
+        class="fixed bottom-0 left-0 right-0 z-40 border-t border-neutral-200 bg-white p-3 shadow-[0_-8px_24px_rgba(0,0,0,0.06)] sm:hidden"
       >
         <div class="mx-auto max-w-(--ui-container) px-1">
           <div class="mb-2 flex items-baseline justify-between gap-3">

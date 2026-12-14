@@ -239,7 +239,7 @@ const saveOrder = async () => {
     <UPageBody class="max-w-5xl mx-auto">
       <UCard
         v-if="isOrderPending"
-        class="p-6 text-center text-gray-500"
+        class="p-6 text-center text-neutral-500"
       >
         A carregar...
       </UCard>
@@ -256,7 +256,7 @@ const saveOrder = async () => {
         <UCard class="mb-6">
           <div class="grid gap-6 md:grid-cols-2">
             <div class="space-y-1">
-              <p class="text-xs font-semibold tracking-wide text-gray-500 uppercase">
+              <p class="text-xs font-semibold tracking-wide text-neutral-500 uppercase">
                 Contacto
               </p>
 
@@ -267,7 +267,7 @@ const saveOrder = async () => {
 
               <p
                 v-if="order.guestContact?.email"
-                class="text-sm text-gray-500 break-all"
+                class="text-sm text-neutral-500 break-all"
                 v-text="order.guestContact?.email"
               />
 
@@ -301,7 +301,7 @@ const saveOrder = async () => {
             </div>
 
             <div class="space-y-1">
-              <p class="text-xs font-semibold tracking-wide text-gray-500 uppercase">
+              <p class="text-xs font-semibold tracking-wide text-neutral-500 uppercase">
                 Ponto de levantamento
               </p>
 
@@ -312,7 +312,7 @@ const saveOrder = async () => {
                 />
 
                 <p
-                  class="text-sm text-gray-500"
+                  class="text-sm text-neutral-500"
                   v-text="pickupOffice.address"
                 />
 
@@ -327,7 +327,7 @@ const saveOrder = async () => {
               </template>
 
               <template v-else>
-                <p class="text-sm text-gray-500 italic">
+                <p class="text-sm text-neutral-500 italic">
                   Ponto de levantamento não selecionado
                 </p>
               </template>
@@ -340,7 +340,7 @@ const saveOrder = async () => {
             Itens
           </h2>
 
-          <div class="divide-y divide-gray-200">
+          <div class="divide-y divide-neutral-200">
             <div
               v-for="orderItem in orderItems"
               :key="orderItem.id"
@@ -355,7 +355,7 @@ const saveOrder = async () => {
 
                 <div
                   v-else
-                  class="w-16 h-16 rounded border flex items-center justify-center text-xs text-gray-400 flex-none"
+                  class="w-16 h-16 rounded border flex items-center justify-center text-xs text-neutral-400 flex-none"
                 >
                   —
                 </div>
@@ -366,18 +366,18 @@ const saveOrder = async () => {
                     v-text="orderItem.title"
                   />
 
-                  <div class="mt-1 text-xs text-gray-500">
+                  <div class="mt-1 text-xs text-neutral-500">
                     size: {{ orderItem.variant?.size || '—' }} · color: {{ orderItem.variant?.color || '—' }}
                   </div>
                 </div>
               </div>
 
               <div class="text-right md:min-w-[160px]">
-                <div class="text-xs uppercase tracking-wide text-gray-400 mb-0.5">
+                <div class="text-xs uppercase tracking-wide text-neutral-400 mb-0.5">
                   qtd / unid
                 </div>
 
-                <div class="text-sm text-gray-600">
+                <div class="text-sm text-neutral-600">
                   {{ orderItem.qty }} × {{ formatPrice(orderItem.unitPrice) }}
                 </div>
 

@@ -33,8 +33,8 @@ const benefits = [
 <template>
   <UPage>
     <UPageBody class="mx-auto max-w-lg sm:px-6 lg:px-8">
-      <section class="overflow-hidden rounded-3xl border border-pink-100 bg-gradient-to-br from-pink-50 via-white to-fuchsia-50 p-5 shadow-sm sm:p-8">
-        <h1 class="text-2xl font-black tracking-tight text-highlighted sm:text-4xl">
+      <section class="overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50 p-5 shadow-sm sm:p-8">
+        <h1 class="heading-page">
           Entra na Amoda
         </h1>
 

@@ -26,16 +26,16 @@ const emitRemove = (category: Category) => emit('remove', category);
     <li
       v-for="category in items"
       :key="category.id"
-      class="border-l border-gray-200 pl-4"
+      class="border-l border-neutral-200 pl-4"
     >
-      <div class="flex items-center justify-between rounded-md py-1.5 transition-colors hover:bg-gray-50">
+      <div class="flex items-center justify-between rounded-md py-1.5 transition-colors hover:bg-neutral-50">
         <div class="flex items-center gap-2">
           <span
-            class="font-medium text-gray-800"
+            class="font-medium text-neutral-800"
             v-text="category.name"
           />
 
-          <span class="text-xs text-gray-500">
+          <span class="text-xs text-neutral-500">
             (#{{ category.id }} / {{ category.slug }})
           </span>
 
@@ -62,7 +62,6 @@ const emitRemove = (category: Category) => emit('remove', category);
             size="xs"
             variant="ghost"
             icon="i-lucide-plus"
-            color="primary"
             @click="emitAdd(category)"
           />
 

@@ -511,7 +511,7 @@ const columns: TableColumn<Coupon>[] = [
 
         <div
           v-else
-          class="divide-y divide-gray-100"
+          class="divide-y divide-neutral-100"
         >
           <div
             v-for="redemption in redemptions"

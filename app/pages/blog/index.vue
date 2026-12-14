@@ -98,7 +98,7 @@ useHead(() => ({
 <template>
   <UPage>
     <UPageBody class="mx-auto mt-4 max-w-6xl space-y-6 sm:mt-8 sm:px-6 lg:px-8">
-      <section class="overflow-hidden rounded-3xl border border-pink-100 bg-gradient-to-br from-pink-50 via-white to-fuchsia-50 p-4 shadow-sm sm:p-8">
+      <section class="overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50 p-4 shadow-sm sm:p-8">
         <nav
           aria-label="Breadcrumb"
           class="flex items-center gap-1 text-xs text-dimmed sm:text-sm"
@@ -112,7 +112,7 @@ useHead(() => ({
 
           <UIcon
             name="i-lucide-chevron-right"
-            class="size-3.5 shrink-0 text-gray-300"
+            class="size-3.5 shrink-0 text-neutral-300"
           />
 
           <span

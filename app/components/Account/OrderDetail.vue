@@ -37,7 +37,7 @@ const variantLabel = (item: any) => [item.variant?.size, colorLabel(item.variant
 
 <template>
   <div class="space-y-5">
-    <section class="overflow-hidden rounded-3xl border border-pink-100 bg-gradient-to-br from-pink-50 via-white to-fuchsia-50 p-5 shadow-sm sm:p-8">
+    <section class="overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50 p-5 shadow-sm sm:p-8">
       <UButton
         :to="{ name: 'conta' }"
         variant="link"
@@ -87,7 +87,7 @@ const variantLabel = (item: any) => [item.variant?.size, colorLabel(item.variant
           Peças
         </h2>
 
-        <div class="mt-4 divide-y divide-gray-100">
+        <div class="mt-4 divide-y divide-neutral-100">
           <div
             v-for="item in order.items"
             :key="item.id"
@@ -178,7 +178,6 @@ const variantLabel = (item: any) => [item.variant?.size, colorLabel(item.variant
           :to="pickupMapUrl"
           target="_blank"
           icon="i-lucide-map-pin"
-          color="primary"
           variant="soft"
           size="md"
           class="mt-4 w-full justify-center"

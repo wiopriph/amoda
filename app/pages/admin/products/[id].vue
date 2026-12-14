@@ -392,7 +392,7 @@ const uploadPendingImagesForVariant = async (variantId: number, clearFiles?: () 
             <div
               v-for="variant in productVariants"
               :key="variant.id"
-              class="rounded-md border border-gray-200 bg-gray-50 p-4"
+              class="rounded-md border border-neutral-200 bg-neutral-50 p-4"
             >
               <div class="flex items-start justify-between">
                 <div>
@@ -428,7 +428,7 @@ const uploadPendingImagesForVariant = async (variantId: number, clearFiles?: () 
               </div>
 
               <div class="mt-3">
-                <p class="mb-1 text-xs text-gray-500">
+                <p class="mb-1 text-xs text-neutral-500">
                   Tamanhos
                 </p>
 
@@ -455,7 +455,7 @@ const uploadPendingImagesForVariant = async (variantId: number, clearFiles?: () 
               </div>
 
               <div class="mt-3">
-                <p class="mb-1 text-xs text-gray-500">
+                <p class="mb-1 text-xs text-neutral-500">
                   Imagens
                 </p>
 
@@ -464,7 +464,7 @@ const uploadPendingImagesForVariant = async (variantId: number, clearFiles?: () 
                     v-for="variantImage in variant.images || []"
                     :key="variantImage.url"
                     :src="variantImage.url"
-                    class="h-20 w-16 rounded border border-gray-200 object-cover"
+                    class="h-20 w-16 rounded border border-neutral-200 object-cover"
                   />
                 </div>
 
@@ -479,13 +479,13 @@ const uploadPendingImagesForVariant = async (variantId: number, clearFiles?: () 
                     <template #files-bottom="{ files, removeFile }">
                       <div
                         v-if="files?.length"
-                        class="mt-3 border border-gray-200 rounded-md p-3 bg-gray-50"
+                        class="mt-3 border border-neutral-200 rounded-md p-3 bg-neutral-50"
                       >
                         <div class="flex flex-wrap gap-2">
                           <div
                             v-for="(selectedFile, selectedFileIndex) in files"
                             :key="selectedFileIndex"
-                            class="flex items-center gap-2 rounded border border-gray-200 bg-white px-2 py-1"
+                            class="flex items-center gap-2 rounded border border-neutral-200 bg-white px-2 py-1"
                           >
                             <span
                               class="max-w-48 truncate text-xs"
@@ -529,7 +529,7 @@ const uploadPendingImagesForVariant = async (variantId: number, clearFiles?: () 
 
           <p
             v-else
-            class="text-sm text-gray-500"
+            class="text-sm text-neutral-500"
           >
             Sem variantes
           </p>
@@ -542,7 +542,7 @@ const uploadPendingImagesForVariant = async (variantId: number, clearFiles?: () 
                 Eliminar produto
               </h3>
 
-              <p class="mt-1 text-sm text-gray-600">
+              <p class="mt-1 text-sm text-neutral-600">
                 Remove o produto, variantes, tamanhos, imagens e itens pendentes no carrinho.
               </p>
             </div>

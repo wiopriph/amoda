@@ -10,4 +10,41 @@
 :root {
   /* Promo bar (h-7 in AppHeader) + UHeader height — top offset for elements that stick below the header */
   --app-header-offset: calc(var(--ui-header-height) + 1.75rem);
+
+  /* Чёрный интерфейса: кнопки и полоска над шапкой берут один и тот же цвет */
+  --ui-bg-inverted: var(--ui-color-neutral-950);
+}
+
+@layer base {
+  body {
+    letter-spacing: 0.01em;
+  }
+}
+
+/* Заголовки задаются только этими утилитами: размеры и начертание меняются в одном месте */
+@utility heading-page {
+  @apply font-display text-[1.875rem] font-normal leading-[1.1] tracking-tight text-highlighted sm:text-5xl;
+}
+
+@utility heading-section {
+  @apply font-display text-2xl font-normal leading-tight tracking-tight text-highlighted sm:text-3xl;
+}
+
+/* Название объекта или состояния: товар, статья в карточке, пустой экран */
+@utility heading-title {
+  @apply text-base font-normal leading-snug tracking-wide text-highlighted sm:text-lg;
+}
+
+/* Заголовок блока - подпись прописными с разрядкой, а не уменьшенный заголовок */
+@utility heading-block {
+  @apply text-[13px] font-semibold uppercase leading-normal tracking-[0.14em] text-highlighted;
+}
+
+@utility heading-item {
+  @apply text-base font-medium text-highlighted;
+}
+
+/* Цена и суммы: всегда тёмные, розовый остаётся за действиями */
+@utility price {
+  @apply font-semibold tabular-nums text-highlighted;
 }
