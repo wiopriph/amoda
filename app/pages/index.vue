@@ -175,9 +175,9 @@ const startShoppingTo = { name: 'products' } as const;
           title="Erro ao carregar os produtos."
         />
 
-        <UBlogPosts
+        <CatalogGrid
           v-else
-          class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 lg:gap-y-4"
+          class="mt-5"
         >
           <ProductCard
             v-for="product in gridProducts"
@@ -185,7 +185,7 @@ const startShoppingTo = { name: 'products' } as const;
             :product="product"
             @select="sendSelectProductEvent(product)"
           />
-        </UBlogPosts>
+        </CatalogGrid>
       </section>
 
       <section

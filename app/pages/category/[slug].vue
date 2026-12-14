@@ -72,7 +72,6 @@ if (catalogError.value || !catalogResponse.value) {
 
 const totalProducts = computed(() => catalogResponse.value!.total || 0);
 const pageCount = computed(() => Math.max(1, Math.ceil(totalProducts.value / PRODUCTS_PER_PAGE)));
-const productSkeletons = Array.from({ length: PRODUCTS_PER_PAGE }, (_, index) => index);
 
 const getPaginationTo = (pageNumber: number) => ({
   query: {
@@ -251,9 +250,7 @@ useHead(() => ({
 <template>
   <UPage>
     <UPageBody class="mx-auto mt-4 max-w-6xl space-y-5 sm:mt-8 sm:space-y-12 sm:px-6 lg:px-8">
-      <section
-        class="overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50 p-4 shadow-sm sm:p-8"
-      >
+      <section class="px-2 sm:px-0">
         <!-- Крошки видны и на мобиле: направление «вверх» по дереву, чипы ниже — «вглубь» -->
         <nav
           v-if="breadcrumbItems.length > 1"
@@ -294,7 +291,7 @@ useHead(() => ({
           />
 
           <p
-            class="mt-2 line-clamp-2 text-sm leading-6 text-muted sm:mt-4 sm:line-clamp-none sm:text-lg sm:leading-7"
+            class="mt-2 line-clamp-2 max-w-3xl text-sm leading-6 text-muted sm:mt-3 sm:line-clamp-none sm:text-base"
             v-text="description"
           />
         </div>
@@ -353,39 +350,20 @@ useHead(() => ({
         ref="productsSection"
         class="mt-6 scroll-mt-40"
       >
-        <div
+        <CatalogGrid
           v-if="isCatalogPending"
-          class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 lg:gap-y-4"
-        >
-          <UCard
-            v-for="skeletonIndex in productSkeletons"
-            :key="skeletonIndex"
-            :ui="{ body: 'sm:p-3' }"
-            class="overflow-hidden border border-neutral-100"
-          >
-            <USkeleton class="aspect-[4/5] w-full rounded-t-lg" />
+          :skeletonCount="PRODUCTS_PER_PAGE"
+          isPending
+        />
 
-            <div class="space-y-3 pt-3">
-              <USkeleton class="h-4 w-full" />
-
-              <USkeleton class="h-4 w-4/5" />
-
-              <USkeleton class="h-5 w-24" />
-            </div>
-          </UCard>
-        </div>
-
-        <UBlogPosts
-          v-else
-          class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 lg:gap-y-4"
-        >
+        <CatalogGrid v-else>
           <ProductCard
             v-for="categoryProduct in categoryProducts"
             :key="categoryProduct.id"
             :product="categoryProduct"
             @select="trackProductSelect(categoryProduct)"
           />
-        </UBlogPosts>
+        </CatalogGrid>
 
         <div
           v-if="pageCount > 1"

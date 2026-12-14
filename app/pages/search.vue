@@ -79,7 +79,6 @@ const { data: facets } = useFetch('/api/catalog/facets', {
 
 const searchResults = computed(() => submittedQuery.value ? searchResponse.value?.items || [] : []);
 const totalResults = computed(() => submittedQuery.value ? searchResponse.value?.total || 0 : 0);
-const productSkeletons = Array.from({ length: 10 }, (_, index) => index);
 
 const getPaginationTo = (pageNumber: number) => ({
   query: {
@@ -200,25 +199,11 @@ const whatsappHref = makeWhatsappHref(() => `Olá! Estou à procura de: ${submit
         </UCard>
       </section>
 
-      <section
+      <CatalogGrid
         v-else-if="isSearchPending"
-        class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 lg:gap-y-4"
-      >
-        <UCard
-          v-for="skeletonIndex in productSkeletons"
-          :key="skeletonIndex"
-          :ui="{ body: 'sm:p-3' }"
-          class="overflow-hidden border border-neutral-100"
-        >
-          <USkeleton class="aspect-[4/5] w-full rounded-t-lg" />
-
-          <div class="space-y-3 pt-3">
-            <USkeleton class="h-4 w-full" />
-
-            <USkeleton class="h-5 w-24" />
-          </div>
-        </UCard>
-      </section>
+        isPending
+        class="mt-6"
+      />
 
       <UEmpty
         v-else-if="!searchResults.length"
@@ -258,14 +243,14 @@ const whatsappHref = makeWhatsappHref(() => `Olá! Estou à procura de: ${submit
         v-else
         class="mt-6"
       >
-        <UBlogPosts class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 lg:gap-y-4">
+        <CatalogGrid>
           <ProductCard
             v-for="searchProduct in searchResults"
             :key="searchProduct.id"
             :product="searchProduct"
             @select="trackResultSelect(searchProduct)"
           />
-        </UBlogPosts>
+        </CatalogGrid>
 
         <div
           v-if="totalResults > PRODUCTS_PER_PAGE"

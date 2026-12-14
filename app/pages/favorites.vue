@@ -87,15 +87,12 @@ const favoriteCards = computed(() => items.value.map(item => ({
       </template>
     </UEmpty>
 
-    <UBlogPosts
-      v-else
-      class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 lg:gap-y-4"
-    >
+    <CatalogGrid v-else>
       <ProductCard
         v-for="favoriteCard in favoriteCards"
         :key="favoriteCard.id"
         :product="favoriteCard"
       />
-    </UBlogPosts>
+    </CatalogGrid>
   </div>
 </template>

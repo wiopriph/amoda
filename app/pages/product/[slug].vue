@@ -1217,9 +1217,7 @@ useHead(() => ({
           Também podes gostar
         </h2>
 
-        <UBlogPosts
-          class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 lg:gap-y-4"
-        >
+        <CatalogGrid class="mt-5">
           <ProductCard
             v-for="recommendedProduct in recommendedProducts"
             :key="recommendedProduct.id"
@@ -1234,7 +1232,7 @@ useHead(() => ({
             }"
             @select="trackRecommendationSelect(recommendedProduct)"
           />
-        </UBlogPosts>
+        </CatalogGrid>
       </section>
 
       <UDrawer

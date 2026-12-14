@@ -53,7 +53,6 @@ const categoriesNavigation = computed(() => ({
 
 const products = computed(() => catalogResponse.value?.items || []);
 const totalProducts = computed(() => catalogResponse.value?.total || 0);
-const productSkeletons = Array.from({ length: 10 }, (_, index) => index);
 
 const getPaginationTo = (pageNumber: number) => ({
   query: {
@@ -124,29 +123,23 @@ useHead(() => ({
 
 <template>
   <UPage>
-    <UPageBody class="mx-auto mt-4 max-w-6xl sm:mt-8 sm:px-6 lg:px-8">
-      <section
-        class="overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50 p-5 shadow-sm sm:p-8"
-      >
+    <UPageBody class="mx-auto mt-4 max-w-6xl space-y-5 sm:mt-8 sm:space-y-12 sm:px-6 lg:px-8">
+      <section class="px-2 sm:px-0">
         <h1 class="heading-page">
           Todos os produtos
         </h1>
 
-        <p class="mt-3 text-sm leading-6 text-muted sm:text-base">
-          Todas as peças disponíveis para experimentar. Escolhe sem pagar agora e leva só o que gostares.
-        </p>
-
         <CategoryPills
           v-if="categoriesNavigation.items.length"
           :navigation="categoriesNavigation"
-          class="mt-4 sm:mt-5"
+          class="mt-4 sm:mt-6"
         />
       </section>
 
       <CatalogFilterBar
         :activeFilterCount="activeFilterCount"
         :activeChips="activeChips"
-        class="mt-5"
+        :total="isCatalogPending ? null : totalProducts"
         @open="isFilterOpen = true"
         @remove-chip="removeChip"
         @clear-all="clearAllFilters"
@@ -159,25 +152,11 @@ useHead(() => ({
         @apply="applyFilters"
       />
 
-      <section
+      <CatalogGrid
         v-if="isCatalogPending"
-        class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 lg:gap-y-4"
-      >
-        <UCard
-          v-for="skeletonIndex in productSkeletons"
-          :key="skeletonIndex"
-          :ui="{ body: 'sm:p-3' }"
-          class="overflow-hidden border border-neutral-100"
-        >
-          <USkeleton class="aspect-[4/5] w-full rounded-t-lg" />
-
-          <div class="space-y-3 pt-3">
-            <USkeleton class="h-4 w-full" />
-
-            <USkeleton class="h-5 w-24" />
-          </div>
-        </UCard>
-      </section>
+        isPending
+        class="mt-6"
+      />
 
       <UEmpty
         v-else-if="!products.length"
@@ -208,20 +187,14 @@ useHead(() => ({
         v-else
         class="mt-6"
       >
-        <p class="text-sm text-muted">
-          {{ totalProducts }} {{ totalProducts === 1 ? 'produto' : 'produtos' }}
-        </p>
-
-        <UBlogPosts
-          class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 lg:gap-y-4"
-        >
+        <CatalogGrid>
           <ProductCard
             v-for="product in products"
             :key="product.id"
             :product="product"
             @select="trackProductSelect(product)"
           />
-        </UBlogPosts>
+        </CatalogGrid>
 
         <div
           v-if="totalProducts > PRODUCTS_PER_PAGE"
