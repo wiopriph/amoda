@@ -45,35 +45,33 @@ const priceRangeLabel = computed(() => {
 <template>
   <div
     v-if="isVisible"
-    class="not-prose my-8 overflow-hidden rounded-2xl bg-neutral-50 p-4 sm:p-6"
+    class="not-prose my-10 border-y border-neutral-100 py-5"
   >
-    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-wide text-primary">
-          Categoria
-        </p>
-
-        <h3 class="mt-1 heading-block sm:text-xl">
+    <div class="flex items-end justify-between gap-4">
+      <div class="min-w-0">
+        <h3 class="heading-title">
           {{ preview!.category.name }}
         </h3>
 
         <p
           v-if="priceRangeLabel"
-          class="mt-1 text-sm text-muted"
+          class="mt-0.5 text-sm text-muted"
         >
           {{ priceRangeLabel }}
         </p>
       </div>
 
-      <UButton
+      <NuxtLink
         :to="`/category/${preview!.category.slug}`"
-        color="primary"
-        size="lg"
-        trailingIcon="i-lucide-arrow-right"
-        class="shrink-0 self-start rounded-full sm:self-center"
+        class="group inline-flex shrink-0 items-center gap-1 text-sm font-medium text-highlighted underline-offset-4 hover:underline"
       >
         Ver todos
-      </UButton>
+
+        <UIcon
+          name="i-lucide-arrow-right"
+          class="size-4 transition group-hover:translate-x-0.5"
+        />
+      </NuxtLink>
     </div>
 
     <div
@@ -84,13 +82,13 @@ const priceRangeLabel = computed(() => {
         v-for="previewImage in previewImages"
         :key="previewImage.slug"
         :to="{ name: 'product-slug', params: { slug: previewImage.slug } }"
-        class="group block overflow-hidden rounded-xl bg-neutral-50"
+        class="group block overflow-hidden rounded-lg bg-neutral-100"
       >
         <NuxtImg
           :src="previewImage.image!"
           :alt="previewImage.title"
           loading="lazy"
-          class="aspect-[4/5] w-full object-cover transition duration-300 group-hover:scale-105"
+          class="aspect-[3/4] w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
         />
       </NuxtLink>
     </div>

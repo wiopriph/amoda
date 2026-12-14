@@ -25,9 +25,9 @@ const products = computed(() => preview.value?.items || []);
 <template>
   <div
     v-if="products.length"
-    class="not-prose my-8"
+    class="not-prose my-10"
   >
-    <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+    <div class="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-4">
       <ProductCard
         v-for="product in products"
         :key="product.id"
@@ -35,15 +35,13 @@ const products = computed(() => preview.value?.items || []);
       />
     </div>
 
-    <div class="mt-4 text-center">
-      <UButton
-        :to="`/category/${preview!.category.slug}`"
-        variant="soft"
-        trailingIcon="i-lucide-arrow-right"
-        class="rounded-full"
-      >
-        Ver todos em {{ preview!.category.name }}
-      </UButton>
-    </div>
+    <UButton
+      :to="`/category/${preview!.category.slug}`"
+      variant="outline"
+      trailingIcon="i-lucide-arrow-right"
+      class="mt-5 w-full justify-center sm:w-fit"
+    >
+      Ver todos em {{ preview!.category.name }}
+    </UButton>
   </div>
 </template>

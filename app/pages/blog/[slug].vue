@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { BLOG_AUTHOR, BLOG_OG_IMAGE } from '~/constants/blog';
+import { formatDate } from '~/utils/formatDate';
 
 
 definePageMeta({ name: 'blog-slug' });
@@ -176,101 +177,81 @@ const faqAccordionItems = computed(() =>
 
 <template>
   <UPage v-if="article">
-    <UPageBody class="mx-auto mt-4 max-w-6xl sm:mt-8 sm:px-6 lg:px-8">
-      <header class="px-2 sm:px-0">
-        <nav
-          aria-label="Breadcrumb"
-          class="-mx-1 flex items-center gap-1 overflow-x-auto whitespace-nowrap px-1 text-xs text-dimmed [-ms-overflow-style:none] [scrollbar-width:none] sm:text-sm [&::-webkit-scrollbar]:hidden"
-        >
-          <NuxtLink
-            :to="{ name: 'index' }"
-            class="transition hover:text-primary"
-          >
-            Página inicial
-          </NuxtLink>
+    <UPageBody class="mx-auto mt-4 max-w-6xl px-2 pb-10 sm:mt-8 sm:px-6 lg:px-8">
+      <div class="grid gap-8 lg:grid-cols-[minmax(0,44rem)_15rem] lg:items-start lg:justify-between">
+        <article class="min-w-0">
+          <header>
+            <NuxtLink
+              :to="{ name: 'blog' }"
+              class="inline-flex items-center gap-1.5 text-sm text-muted transition hover:text-highlighted"
+            >
+              <UIcon
+                name="i-lucide-arrow-left"
+                class="size-4"
+              />
 
-          <UIcon
-            name="i-lucide-chevron-right"
-            class="size-3.5 shrink-0 text-neutral-300"
-          />
+              Blog
+            </NuxtLink>
 
-          <NuxtLink
-            :to="{ name: 'blog' }"
-            class="transition hover:text-primary"
-          >
-            Blog
-          </NuxtLink>
+            <UBadge
+              v-if="article.draft"
+              color="warning"
+              variant="subtle"
+              size="sm"
+              class="ml-3"
+            >
+              Rascunho
+            </UBadge>
 
-          <UIcon
-            name="i-lucide-chevron-right"
-            class="size-3.5 shrink-0 text-neutral-300"
-          />
+            <h1 class="mt-3 heading-page">
+              {{ article.title }}
+            </h1>
 
-          <span
-            aria-current="page"
-            class="truncate font-semibold text-highlighted"
-          >
-            {{ article.title }}
-          </span>
-        </nav>
+            <p
+              v-if="article.description"
+              class="mt-3 text-base leading-7 text-muted sm:text-lg"
+            >
+              {{ article.description }}
+            </p>
 
-        <UBadge
-          v-if="article.draft"
-          color="warning"
-          variant="solid"
-          size="sm"
-          class="mt-3 rounded-full sm:mt-4"
-        >
-          Rascunho
-        </UBadge>
+            <p class="mt-4 text-xs text-dimmed">
+              {{ BLOG_AUTHOR.name }} · {{ BLOG_AUTHOR.role }} · Atualizado em {{ formatDate(article.updatedAt) }}
+            </p>
+          </header>
 
-        <h1 class="mt-2 heading-page sm:mt-3">
-          {{ article.title }}
-        </h1>
-      </header>
-
-      <div class="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_16rem] lg:items-start">
-        <div class="min-w-0">
-          <!-- TOC на мобиле: сворачиваемый блок над статьёй -->
+          <!-- На телефоне оглавление сворачивается, с lg оно в правой колонке -->
           <UCollapsible
             v-if="tocLinks.length"
-            class="mb-6 rounded-2xl border border-neutral-100 bg-neutral-50 lg:hidden"
+            class="mt-6 border-y border-neutral-100 lg:hidden"
           >
-            <UButton
-              label="Neste artigo"
-              color="neutral"
-              variant="ghost"
-              trailingIcon="i-lucide-chevron-down"
-              block
-              class="justify-between px-4 py-3 font-semibold"
-            />
+            <button
+              type="button"
+              class="group flex w-full items-center justify-between gap-3 py-3 text-sm font-medium text-highlighted"
+            >
+              Neste artigo
+
+              <UIcon
+                name="i-lucide-chevron-down"
+                class="size-4 text-dimmed transition group-data-[state=open]:rotate-180"
+              />
+            </button>
 
             <template #content>
-              <ul class="space-y-2 px-4 pb-4 text-sm">
-                <li
-                  v-for="tocLink in tocLinks"
-                  :key="tocLink.id"
-                >
-                  <a
-                    :href="`#${tocLink.id}`"
-                    class="text-muted transition hover:text-primary"
-                  >
-                    {{ tocLink.text }}
-                  </a>
-                </li>
-              </ul>
+              <BlogToc
+                :links="tocLinks"
+                class="pb-4"
+              />
             </template>
           </UCollapsible>
 
           <ContentRenderer
             :value="article"
-            class="prose prose-pink max-w-none"
+            class="mt-6"
           />
 
-          <!-- Perguntas frequentes -->
           <section
             v-if="faqAccordionItems.length"
-            class="mt-10"
+            class="mt-12"
           >
             <h2 class="heading-section">
               Perguntas frequentes
@@ -278,16 +259,15 @@ const faqAccordionItems = computed(() =>
 
             <UAccordion
               :items="faqAccordionItems"
-              class="mt-4"
+              class="mt-3"
             />
           </section>
 
-          <!-- Перелинковка на категории магазина -->
           <section
             v-if="categoryLinks.length"
-            class="mt-10 rounded-2xl bg-neutral-50 p-5"
+            class="mt-10"
           >
-            <h2 class="heading-item">
+            <h2 class="heading-block">
               Ver na loja
             </h2>
 
@@ -296,78 +276,47 @@ const faqAccordionItems = computed(() =>
                 v-for="categoryLink in categoryLinks"
                 :key="categoryLink.to"
                 :to="categoryLink.to"
-                variant="soft"
+                variant="outline"
                 size="sm"
                 trailingIcon="i-lucide-arrow-right"
-                class="rounded-full"
               >
                 {{ categoryLink.label }}
               </UButton>
             </div>
           </section>
+        </article>
 
-          <!-- Автор -->
-          <section class="mt-10 flex items-center gap-4 rounded-2xl border border-neutral-100 bg-neutral-50 p-5">
-            <UAvatar
-              :src="BLOG_AUTHOR.photo"
-              :alt="BLOG_AUTHOR.name"
-              size="3xl"
-            />
-
-            <div>
-              <p class="font-semibold text-highlighted">
-                {{ BLOG_AUTHOR.name }}
-              </p>
-
-              <p class="text-sm text-muted">
-                {{ BLOG_AUTHOR.role }}
-              </p>
-            </div>
-          </section>
-
-          <!-- Artigos relacionados -->
-          <section
-            v-if="relatedArticles?.length"
-            class="mt-10"
-          >
-            <h2 class="heading-section">
-              Artigos relacionados
-            </h2>
-
-            <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              <BlogArticleCard
-                v-for="relatedArticle in relatedArticles"
-                :key="relatedArticle.path"
-                :article="relatedArticle"
-              />
-            </div>
-          </section>
-        </div>
-
-        <!-- TOC на десктопе: sticky-сайдбар -->
         <aside
           v-if="tocLinks.length"
-          class="sticky top-(--app-header-offset) hidden max-h-[calc(100vh-var(--app-header-offset)-2rem)] overflow-y-auto rounded-2xl border border-neutral-100 bg-neutral-50 p-5 lg:block"
+          class="sticky top-(--app-header-offset) hidden max-h-[calc(100vh-var(--app-header-offset))] overflow-y-auto pb-6 pt-8 lg:-mt-8 lg:block"
         >
-          <p class="text-sm font-semibold uppercase tracking-wide text-highlighted">
+          <p class="heading-block">
             Neste artigo
           </p>
 
-          <ul class="mt-3 space-y-2 text-sm">
-            <li
-              v-for="tocLink in tocLinks"
-              :key="tocLink.id"
-            >
-              <a
-                :href="`#${tocLink.id}`"
-                class="block text-muted transition hover:text-primary"
-              >
-                {{ tocLink.text }}
-              </a>
-            </li>
-          </ul>
+          <BlogToc
+            :links="tocLinks"
+            class="mt-3"
+          />
         </aside>
       </div>
+
+      <section
+        v-if="relatedArticles?.length"
+        class="mt-14 border-t border-neutral-100 pt-8"
+      >
+        <h2 class="heading-section">
+          Artigos relacionados
+        </h2>
+
+        <div class="mt-5 grid gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+          <BlogArticleCard
+            v-for="relatedArticle in relatedArticles"
+            :key="relatedArticle.path"
+            :article="relatedArticle"
+          />
+        </div>
+      </section>
     </UPageBody>
   </UPage>
 </template>

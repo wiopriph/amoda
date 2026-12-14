@@ -27,15 +27,9 @@ const href = computed(() => {
 </script>
 
 <template>
-  <div class="not-prose my-8 flex justify-center">
-    <UButton
-      :to="href"
-      target="_blank"
-      size="xl"
-      icon="i-simple-icons-whatsapp"
-      class="rounded-full bg-[#25D366] px-6 text-white shadow-lg transition hover:scale-105 hover:bg-[#1ebe5d] hover:shadow-xl"
-    >
-      {{ text }}
-    </UButton>
-  </div>
+  <WhatsappRow
+    :href="href"
+    :label="text"
+    class="not-prose my-8 border-y border-neutral-100"
+  />
 </template>

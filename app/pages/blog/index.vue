@@ -105,7 +105,7 @@ useHead(() => ({
         >
           <NuxtLink
             :to="{ name: 'index' }"
-            class="transition hover:text-primary"
+            class="transition hover:text-highlighted"
           >
             Página inicial
           </NuxtLink>
@@ -142,7 +142,7 @@ useHead(() => ({
 
       <section
         v-else
-        class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+        class="grid gap-x-4 gap-y-8 px-2 sm:grid-cols-2 sm:px-0 lg:grid-cols-3"
       >
         <article
           v-for="article in articles"
@@ -154,9 +154,9 @@ useHead(() => ({
           <UBadge
             v-if="article.draft"
             color="warning"
-            variant="solid"
+            variant="subtle"
             size="sm"
-            class="absolute right-3 top-3 rounded-full"
+            class="absolute right-2 top-2"
           >
             Rascunho
           </UBadge>
