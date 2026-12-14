@@ -1,6 +1,7 @@
 /* eslint-disable camelcase */
 import { serverSupabaseClient } from '#supabase/server';
 import { withAutoBadges } from '~~/app/utils/productBadges';
+import { collectVariantColors } from '~~/app/utils/productColors';
 import type { CatalogBreadcrumb as Breadcrumb, CatalogCategory as Category, CatalogListResponse } from '#shared/types/catalog';
 
 
@@ -279,6 +280,8 @@ export default defineEventHandler(async (event): Promise<CatalogListResponse> =>
       default_size_id: defaultSize?.id ?? null,
       default_variant_color: defaultVariant?.color ?? null,
       default_size_label: defaultSize?.size ?? null,
+
+      colors: collectVariantColors(variants),
 
       // чтоб карточка была самодостаточной
       image: imageUrl,

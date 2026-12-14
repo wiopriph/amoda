@@ -28,6 +28,7 @@ export type CatalogProductCard = {
   default_size_id: number | null
   default_variant_color: string | null
   default_size_label: string | null
+  colors: string[]
   image: string | null
 };
 
