@@ -38,6 +38,18 @@ const STATUS_COLORS: Record<AccountCoupon['status'], 'success' | 'neutral' | 'er
   inactive: 'neutral',
 };
 
+const validityText = (coupon: AccountCoupon) => {
+  if (coupon.status === 'used') {
+    return coupon.usedInOrder ? `Usado no pedido #${coupon.usedInOrder}` : '';
+  }
+
+  if (!coupon.expiresAt) {
+    return coupon.status === 'available' ? 'Sem data de validade' : '';
+  }
+
+  return coupon.status === 'expired' ? `Expirou em ${formatDate(coupon.expiresAt)}` : `Válido até ${formatDate(coupon.expiresAt)}`;
+};
+
 const conditions = (coupon: AccountCoupon) => {
   const parts: string[] = [];
 
@@ -55,7 +67,7 @@ const conditions = (coupon: AccountCoupon) => {
 
 <template>
   <div class="space-y-5">
-    <section class="overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50 p-5 shadow-sm sm:p-8">
+    <section class="px-2 sm:px-0">
       <h1 class="heading-page">
         Os meus cupões
       </h1>
@@ -73,32 +85,27 @@ const conditions = (coupon: AccountCoupon) => {
       description="Não foi possível carregar os cupões. Atualiza a página."
     />
 
-    <div
+    <ul
       v-else-if="coupons?.length"
-      class="grid gap-3"
+      class="divide-y divide-neutral-100 border-y border-neutral-100"
     >
-      <div
+      <li
         v-for="coupon in coupons"
         :key="coupon.code"
-        :class="coupon.status === 'available' ? 'border-primary/30' : 'opacity-70'"
-        class="flex items-center gap-4 rounded-2xl border border-neutral-100 bg-white p-4"
+        :class="coupon.status === 'available' ? '' : 'opacity-60'"
+        class="flex items-center gap-4 px-2 py-4 sm:px-0"
       >
-        <div class="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-          <UIcon
-            name="i-lucide-ticket"
-            class="size-6"
-          />
-        </div>
+        <div
+          class="w-16 shrink-0 text-2xl price"
+          v-text="couponLabel(coupon)"
+        />
 
         <div class="min-w-0 flex-1">
           <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span class="heading-block">
-              {{ couponLabel(coupon) }}
-            </span>
-
-            <span class="text-sm font-semibold text-muted">
-              {{ coupon.code }}
-            </span>
+            <span
+              class="text-sm font-medium tracking-wide text-highlighted"
+              v-text="coupon.code"
+            />
 
             <UBadge
               :color="STATUS_COLORS[coupon.status]"
@@ -110,24 +117,15 @@ const conditions = (coupon: AccountCoupon) => {
           </div>
 
           <div class="mt-1 text-xs text-muted">
-            <span v-if="coupon.status === 'used' && coupon.usedInOrder">
-              Usado no pedido #{{ coupon.usedInOrder }}
-            </span>
-
-            <span v-else-if="coupon.expiresAt">
-              Válido até {{ formatDate(coupon.expiresAt) }}
-            </span>
-
-            <span v-if="conditions(coupon)">
-              · {{ conditions(coupon) }}
-            </span>
+            {{ [validityText(coupon), conditions(coupon)].filter(Boolean).join(' · ') }}
           </div>
         </div>
-      </div>
-    </div>
+      </li>
+    </ul>
 
     <UEmpty
       v-else
+      variant="naked"
       icon="i-lucide-ticket"
       title="Ainda não tens cupões."
       description="Quando tiveres um desconto disponível, ele aparece aqui."

@@ -18,9 +18,6 @@ const { signOut } = useAuth();
 const { data: profile } = await useAccountProfile();
 const toast = useToast();
 
-const { makeWhatsappHref } = useWhatsappLink();
-const changePhoneHref = makeWhatsappHref(() => 'Olá! Quero mudar o número de telefone da minha conta Amoda.');
-
 const form = reactive({
   name: profile.value?.name || '',
 });
@@ -59,92 +56,76 @@ const logout = async () => {
 </script>
 
 <template>
-  <div class="space-y-5">
-    <section class="overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50 p-5 shadow-sm sm:p-8">
-      <h1 class="heading-page">
-        Os meus dados
-      </h1>
+  <div class="space-y-6 px-2 sm:px-0">
+    <h1 class="heading-page">
+      Os meus dados
+    </h1>
 
-      <p class="mt-2 text-sm leading-6 text-muted sm:text-base">
-        Usamos o teu nome e número só para confirmar os pedidos.
-      </p>
-    </section>
+    <dl class="divide-y divide-neutral-100 border-y border-neutral-100 text-sm">
+      <div class="flex items-center justify-between gap-4 py-3">
+        <dt class="text-muted">
+          Telefone
+        </dt>
+
+        <dd class="text-highlighted">
+          {{ phoneLabel || '-' }}
+        </dd>
+      </div>
+
+      <div
+        v-if="profile?.email"
+        class="flex items-center justify-between gap-4 py-3"
+      >
+        <dt class="text-muted">
+          E-mail
+        </dt>
+
+        <dd class="min-w-0 truncate text-highlighted">
+          {{ profile.email }}
+        </dd>
+      </div>
+    </dl>
 
     <UForm
-      class="grid gap-5"
+      class="grid max-w-sm gap-4"
       @submit.prevent="save"
     >
-      <UCard>
-        <div class="grid gap-4">
-          <UFormField label="Nome">
-            <UInput
-              v-model="form.name"
-              name="name"
-              placeholder="Como te podemos chamar?"
-              autocomplete="name"
-              size="xl"
-              class="w-full sm:max-w-sm"
-            />
-          </UFormField>
+      <UFormField
+        label="Nome"
+        help="Usamos o teu nome para confirmar os pedidos."
+      >
+        <UInput
+          v-model="form.name"
+          name="name"
+          placeholder="Como te podemos chamar?"
+          autocomplete="name"
+          size="xl"
+          class="w-full"
+        />
+      </UFormField>
 
-          <UFormField
-            label="Número de telefone"
-            help="Para mudar o número, fala connosco no WhatsApp."
-          >
-            <div class="flex flex-wrap items-center gap-3">
-              <UInput
-                :modelValue="phoneLabel || '—'"
-                disabled
-                size="xl"
-                class="w-full sm:max-w-sm"
-              />
-
-              <UButton
-                :to="changePhoneHref"
-                target="_blank"
-                variant="soft"
-                color="neutral"
-                size="sm"
-                icon="i-simple-icons-whatsapp"
-              >
-                Mudar número
-              </UButton>
-            </div>
-          </UFormField>
-
-          <UFormField
-            v-if="profile?.email"
-            label="E-mail"
-          >
-            <UInput
-              :modelValue="profile.email"
-              disabled
-              size="xl"
-              class="w-full sm:max-w-sm"
-            />
-          </UFormField>
-
-          <UButton
-            :loading="isSaving"
-            type="submit"
-            color="primary"
-            size="xl"
-            class="w-full justify-center sm:w-fit"
-          >
-            Guardar
-          </UButton>
-        </div>
-      </UCard>
+      <UButton
+        :loading="isSaving"
+        type="submit"
+        color="primary"
+        size="xl"
+        class="w-full justify-center sm:w-fit sm:px-10"
+      >
+        Guardar
+      </UButton>
     </UForm>
 
-    <UButton
-      :loading="isSigningOut"
-      variant="ghost"
-      color="neutral"
-      icon="i-lucide-log-out"
-      @click="logout"
-    >
-      Sair da conta
-    </UButton>
+    <div class="border-t border-neutral-100 pt-3">
+      <UButton
+        :loading="isSigningOut"
+        variant="ghost"
+        color="neutral"
+        icon="i-lucide-log-out"
+        class="-ml-2.5"
+        @click="logout"
+      >
+        Sair da conta
+      </UButton>
+    </div>
   </div>
 </template>

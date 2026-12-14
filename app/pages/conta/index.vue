@@ -15,30 +15,17 @@ useHead({
 });
 
 const { isAdmin } = useAuth();
-const [{ data: profile }, { data: orders, error: ordersError }] = await Promise.all([
-  useAccountProfile(),
-  useFetch<AccountOrderSummary[]>('/api/account/orders'),
-]);
+const { data: orders, error: ordersError } = await useFetch<AccountOrderSummary[]>('/api/account/orders');
 
-const greeting = computed(() => (profile.value?.name ? `Olá, ${profile.value.name}!` : 'Olá!'));
 const hasOrders = computed(() => Boolean(orders.value?.length));
 </script>
 
 <template>
   <div class="space-y-5">
-    <section class="overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50 p-5 shadow-sm sm:p-8">
-      <p
-        class="text-sm font-semibold text-primary"
-        v-text="greeting"
-      />
-
-      <h1 class="mt-1 heading-page">
+    <section class="px-2 sm:px-0">
+      <h1 class="heading-page">
         Os meus pedidos
       </h1>
-
-      <p class="mt-2 text-sm leading-6 text-muted sm:text-base">
-        Aqui acompanhas os pedidos feitos no site e o estado de cada um.
-      </p>
     </section>
 
     <UAlert
@@ -56,6 +43,7 @@ const hasOrders = computed(() => Boolean(orders.value?.length));
 
     <UEmpty
       v-else
+      variant="naked"
       icon="i-lucide-list"
       title="Ainda não tens pedidos."
       description="Quando fizeres um pedido no site, ele aparece aqui."

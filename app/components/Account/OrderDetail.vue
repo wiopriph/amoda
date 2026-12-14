@@ -36,73 +36,67 @@ const variantLabel = (item: any) => [item.variant?.size, colorLabel(item.variant
 </script>
 
 <template>
-  <div class="space-y-5">
-    <section class="overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50 p-5 shadow-sm sm:p-8">
-      <UButton
-        :to="{ name: 'conta' }"
-        variant="link"
-        color="neutral"
-        icon="i-heroicons-arrow-left"
-        class="-ml-2 mb-3 px-2"
-        size="sm"
+  <div class="px-2 sm:px-0">
+    <UButton
+      :to="{ name: 'conta' }"
+      variant="link"
+      color="neutral"
+      icon="i-lucide-arrow-left"
+      class="mb-2 px-0"
+      size="sm"
+    >
+      Os meus pedidos
+    </UButton>
+
+    <h1 class="heading-page">
+      Pedido #{{ order.number }}
+    </h1>
+
+    <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
+      <UBadge
+        :color="orderStatusColor(order.status)"
+        variant="subtle"
       >
-        Os meus pedidos
-      </UButton>
+        {{ orderStatusLabel(order.status) }}
+      </UBadge>
 
-      <div class="flex flex-wrap items-center gap-3">
-        <h1 class="heading-page">
-          Pedido #{{ order.number }}
-        </h1>
+      <span
+        class="text-sm text-muted"
+        v-text="formatDate(order.createdAt)"
+      />
+    </div>
 
-        <UBadge
-          :color="orderStatusColor(order.status)"
-          variant="subtle"
-        >
-          {{ orderStatusLabel(order.status) }}
-        </UBadge>
-      </div>
+    <p class="mt-3 max-w-2xl text-sm leading-6 text-toned sm:text-base">
+      {{ orderStatusDescription(order.status) }}
+    </p>
 
-      <p class="mt-2 text-sm text-muted">
-        {{ formatDate(order.createdAt) }}
-      </p>
-
-      <p class="mt-3 text-sm leading-6 text-toned sm:text-base">
-        {{ orderStatusDescription(order.status) }}
-      </p>
-
-      <UButton
-        :to="whatsappHref"
-        target="_blank"
-        color="success"
-        icon="i-simple-icons-whatsapp"
-        class="mt-4 justify-center"
-      >
-        Falar sobre este pedido
-      </UButton>
-    </section>
-
-    <div class="grid gap-5 lg:grid-cols-[1fr_320px] lg:items-start">
-      <UCard>
+    <div class="mt-6 grid gap-8 lg:grid-cols-[1fr_320px] lg:items-start lg:gap-12">
+      <section>
         <h2 class="heading-block">
           Peças
         </h2>
 
-        <div class="mt-4 divide-y divide-neutral-100">
-          <div
+        <ul class="mt-3 divide-y divide-neutral-100 border-y border-neutral-100">
+          <li
             v-for="item in order.items"
             :key="item.id"
-            class="flex gap-3 py-3 first:pt-0 last:pb-0"
+            class="flex gap-3 py-4"
           >
-            <NuxtImg
-              :src="item.image || '/placeholder.webp'"
-              :alt="item.title"
-              class="h-20 w-16 shrink-0 rounded-2xl object-cover"
-            />
+            <NuxtLink
+              :to="{ name: 'product-slug', params: { slug: item.slug } }"
+              class="shrink-0"
+            >
+              <NuxtImg
+                :src="item.image || '/placeholder.webp'"
+                :alt="item.title"
+                class="h-20 w-15 rounded-lg bg-neutral-100 object-cover object-top"
+              />
+            </NuxtLink>
 
-            <div class="min-w-0 flex-1">
+            <div class="flex min-w-0 flex-1 flex-col">
               <NuxtLink
                 :to="{ name: 'product-slug', params: { slug: item.slug } }"
-                class="line-clamp-2 text-sm font-bold text-highlighted hover:text-primary"
+                class="line-clamp-2 text-sm text-highlighted"
               >
                 {{ item.title }}
               </NuxtLink>
@@ -113,7 +107,7 @@ const variantLabel = (item: any) => [item.variant?.size, colorLabel(item.variant
                 v-text="variantLabel(item)"
               />
 
-              <div class="mt-2 flex items-center justify-between gap-3">
+              <div class="mt-auto flex items-end justify-between gap-3 pt-2">
                 <div class="text-xs text-muted">
                   {{ item.qty }} × {{ formatPrice(item.unitPrice) }}
                 </div>
@@ -123,68 +117,84 @@ const variantLabel = (item: any) => [item.variant?.size, colorLabel(item.variant
                 </div>
               </div>
             </div>
-          </div>
-        </div>
+          </li>
+        </ul>
+      </section>
 
-        <div class="mt-4 space-y-1 border-t pt-4">
-          <template v-if="totals.discount > 0">
-            <div class="flex items-center justify-between gap-4 text-sm text-muted">
-              <span>Peças</span>
+      <aside class="space-y-5">
+        <div class="rounded-lg bg-neutral-50 p-5">
+          <h2 class="heading-block">
+            Resumo
+          </h2>
 
-              <span>{{ formatPrice(totals.subtotal) }}</span>
+          <div class="mt-4 space-y-3 text-sm">
+            <template v-if="totals.discount > 0">
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-muted">Peças</span>
+
+                <span class="text-highlighted">{{ formatPrice(totals.subtotal) }}</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-muted">Cupão {{ totals.coupon?.code }}</span>
+
+                <span class="text-highlighted">−{{ formatPrice(totals.discount) }}</span>
+              </div>
+            </template>
+
+            <div
+              :class="totals.discount > 0 ? 'border-t border-neutral-200 pt-3' : ''"
+              class="flex items-baseline justify-between gap-4"
+            >
+              <span class="font-medium text-highlighted">
+                Total se levares tudo
+              </span>
+
+              <span class="text-lg price">
+                {{ formatPrice(totals.total) }}
+              </span>
             </div>
-
-            <div class="flex items-center justify-between gap-4 text-sm text-primary">
-              <span>Cupão {{ totals.coupon?.code }}</span>
-
-              <span>−{{ formatPrice(totals.discount) }}</span>
-            </div>
-          </template>
-
-          <div class="flex items-center justify-between gap-4">
-            <span class="text-sm font-semibold text-highlighted">
-              Total se levares tudo
-            </span>
-
-            <span class="text-lg price">
-              {{ formatPrice(totals.total) }}
-            </span>
           </div>
+
+          <p class="mt-3 text-xs leading-5 text-muted">
+            Pagas só depois de experimentar e apenas o que decidires levar.
+          </p>
         </div>
 
-        <p class="mt-2 text-xs leading-5 text-muted">
-          Pagas só depois de experimentar e apenas o que decidires levar.
-        </p>
-      </UCard>
+        <div v-if="pickupOffice">
+          <h2 class="heading-block">
+            Ponto para experimentar
+          </h2>
 
-      <UCard v-if="pickupOffice">
-        <h2 class="heading-item">
-          Ponto para experimentar
-        </h2>
+          <div class="mt-3 text-sm font-medium text-highlighted">
+            {{ pickupOffice.name }}
+          </div>
 
-        <div class="mt-3 font-bold text-highlighted">
-          {{ pickupOffice.name }}
+          <p
+            v-if="pickupOffice.address"
+            class="mt-1 text-sm leading-6 text-muted"
+          >
+            {{ pickupOffice.address }}
+          </p>
+
+          <UButton
+            v-if="pickupMapUrl"
+            :to="pickupMapUrl"
+            target="_blank"
+            icon="i-lucide-map-pin"
+            variant="outline"
+            class="mt-3"
+          >
+            Abrir no Google Maps
+          </UButton>
         </div>
 
-        <p
-          v-if="pickupOffice.address"
-          class="mt-1 text-sm leading-6 text-muted"
-        >
-          {{ pickupOffice.address }}
-        </p>
-
-        <UButton
-          v-if="pickupMapUrl"
-          :to="pickupMapUrl"
-          target="_blank"
-          icon="i-lucide-map-pin"
-          variant="soft"
-          size="md"
-          class="mt-4 w-full justify-center"
-        >
-          Abrir no Google Maps
-        </UButton>
-      </UCard>
+        <WhatsappRow
+          :href="whatsappHref"
+          label="Falar sobre este pedido"
+          class="border-y border-neutral-100"
+        />
+      </aside>
     </div>
   </div>
 </template>
