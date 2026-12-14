@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { useAnalyticsEvent } from '~/composables/useAnalyticsEvent';
 import { formatPrice } from '~/utils/formatPrice';
-import { getProductBadgeDotClass, getProductBadgeLabel } from '~/utils/productBadges';
 import { makeGa4Item } from '~/utils/ga4';
 import { CURRENCY } from '~/constants/currency';
-import { cartCountLabel } from '~/utils/cartCountLabel';
+import { hasInternalHistory, pickBackFallback } from '~/utils/productBack';
+import { buildSizeOptions, isVariantOutOfStock, pickFirstAvailableSizeId } from '~/utils/productStock';
 import { colorLabel } from '#shared/constants/colors';
 import { couponLabel, type CouponSummary } from '#shared/constants/coupons';
 
@@ -14,16 +14,10 @@ definePageMeta({ name: 'product-slug' });
 const fallbackImage = '/placeholder.webp';
 
 const route = useRoute();
-const [
-  { data: productResponse, error: productError },
-  { data: officesResponse },
-] = await Promise.all([
-  useFetch('/api/catalog/item', {
-    query: { slug: route.params.slug },
-    watch: [() => route.fullPath],
-  }),
-  useFetch('/api/offices/list'),
-]);
+const { data: productResponse, error: productError } = await useFetch('/api/catalog/item', {
+  query: { slug: route.params.slug },
+  watch: [() => route.fullPath],
+});
 
 if (productError.value) {
   throw createError({
@@ -75,30 +69,13 @@ watch(selectedVariantId, () => {
   selectedSizeId.value = pickFirstAvailableSizeId(activeVariant.value?.sizes);
 });
 
-const selectedVariantLabel = computed(() => colorLabel(activeVariant.value?.color) || '—');
-
-// stock === null — остатки не отслеживаются, считаем доступным
-const isVariantOutOfStock = (variant: any) => {
-  const sizes = variant?.sizes || [];
-
-  if (!sizes.length) {
-    return false;
-  }
-
-  return sizes.every((size: any) => size.stock !== null && size.stock !== undefined && Number(size.stock) <= 0);
-};
-
 const variantOptions = computed(() =>
   variants.value.map((variant: any) => ({
     id: variant.id,
-    url: variant.images?.[0]?.url || product.value?.images?.[0]?.url || fallbackImage,
+    color: variant.color ?? null,
     label: colorLabel(variant.color) || '—',
-    isOutOfStock: isVariantOutOfStock(variant),
+    isOutOfStock: isVariantOutOfStock(variant.sizes),
   })),
-);
-
-const availableOtherVariants = computed(() =>
-  variantOptions.value.filter(variantOption => !variantOption.isOutOfStock && variantOption.id !== activeVariant.value?.id),
 );
 
 const areAllVariantsOutOfStock = computed(() =>
@@ -113,43 +90,21 @@ const galleryImages = computed(() => {
   return [...images].sort((firstImage: any, secondImage: any) => (firstImage.sort ?? 0) - (secondImage.sort ?? 0));
 });
 
-const hasGalleryImages = computed(() => galleryImages.value.length > 0);
-
-
-const carouselRef = useTemplateRef('carousel');
-const activeImageIndex = ref(0);
-
-const carouselSlides = computed(() => galleryImages.value.map((image: any, imageIndex: number) => ({
+const gallerySlides = computed(() => galleryImages.value.map((image: any, imageIndex: number) => ({
   url: image.url,
   alt: image.alt || `${productName.value} - foto ${imageIndex + 1}`,
   index: imageIndex,
 })));
 
-watch(
-  carouselSlides,
-  () => {
-    activeImageIndex.value = 0;
-    carouselRef.value?.emblaApi?.scrollTo(0);
-  },
-  { flush: 'post' },
-);
+const goBack = () => {
+  if (hasInternalHistory(window.history.state)) {
+    router.back();
 
-function setActiveImage(index: number) {
-  activeImageIndex.value = index;
-}
-
-function selectImage(index: number) {
-  activeImageIndex.value = index;
-  carouselRef.value?.emblaApi?.scrollTo(index);
-}
-
-const isLightboxOpen = ref(false);
-
-function openLightbox() {
-  if (hasGalleryImages.value) {
-    isLightboxOpen.value = true;
+    return;
   }
-}
+
+  router.push(pickBackFallback(breadcrumbs.value));
+};
 
 
 const unitPrice = computed(() => activeVariant.value?.price ?? product.value?.price ?? 0);
@@ -207,39 +162,15 @@ const formattedMobilePrice = computed(() => {
   return formatPrice(unitPrice.value * quantity);
 });
 
-const sizeOptions = computed(() =>
-  (activeVariant.value?.sizes || []).map((size: any) => {
-    const currentProduct = product.value;
-    const selectedVariant = activeVariant.value;
-    const inCartQty = currentProduct?.id && selectedVariant?.id ? getQty(currentProduct.id, selectedVariant.id, size.id) : 0;
+const sizeOptions = computed(() => {
+  const productId = product.value?.id;
+  const variantId = activeVariant.value?.id;
 
-    // stock === null means stock is not tracked for this size — treat as available
-    const hasStockInfo = size.stock !== null && size.stock !== undefined;
-    const stock = Number(size.stock ?? 0);
-
-    return {
-      id: size.id,
-      label: size.size,
-      stock,
-      hasStockInfo,
-      isOutOfStock: hasStockInfo && stock <= 0,
-      isLowStock: hasStockInfo && stock > 0 && stock <= 2,
-      inCartQty,
-    };
-  }),
-);
-
-function pickFirstAvailableSizeId(sizes: any[] | undefined | null) {
-  if (!sizes?.length) {
-    return null;
-  }
-
-  const available = sizes.find((size: any) => size.stock === null || size.stock === undefined || Number(size.stock) > 0);
-
-  return available?.id ?? null;
-}
-
-const lowStockText = (stock: number) => stock === 1 ? 'Só resta 1' : `Só restam ${stock}`;
+  return buildSizeOptions(
+    activeVariant.value?.sizes,
+    sizeId => (productId && variantId ? getQty(productId, variantId, sizeId) : 0),
+  );
+});
 
 const selectedSizeOption = computed(() =>
   sizeOptions.value.find((sizeOption) => sizeOption.id === selectedSizeId.value) || null,
@@ -263,27 +194,19 @@ const selectionSummary = computed(() => {
   return parts.join(' · ');
 });
 
-const sizeSectionRef = useTemplateRef('sizeSection');
-const isSizeSectionHighlighted = ref(false);
-
-let sizeHighlightTimer: ReturnType<typeof setTimeout> | null = null;
-
-function scrollToSizeSection() {
-  sizeSectionRef.value?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  isSizeSectionHighlighted.value = true;
-
-  if (sizeHighlightTimer) {
-    clearTimeout(sizeHighlightTimer);
-  }
-
-  sizeHighlightTimer = setTimeout(() => {
-    isSizeSectionHighlighted.value = false;
-  }, 1600);
-}
+const sizePickerRef = useTemplateRef('sizePicker');
 
 const areAllSizesOutOfStock = computed(() =>
   sizeOptions.value.length > 0 && sizeOptions.value.every(sizeOption => sizeOption.isOutOfStock),
 );
+
+const soldOutLabel = computed(() => {
+  if (!areAllSizesOutOfStock.value) {
+    return null;
+  }
+
+  return variantOptions.value.length > 1 && !areAllVariantsOutOfStock.value ? 'Esgotado nesta cor' : 'Esgotado';
+});
 
 const hasSelectableSizes = computed(() => sizeOptions.value.some(sizeOption => !sizeOption.isOutOfStock));
 
@@ -303,7 +226,7 @@ function onMobileCtaClick() {
   }
 
   if (hasSelectableSizes.value) {
-    scrollToSizeSection();
+    sizePickerRef.value?.highlight();
   }
 }
 
@@ -325,14 +248,6 @@ const isCartDrawerOpen = ref(false);
 
 const cartTo = { name: 'cart' } as const;
 
-const openCartDrawer = () => {
-  isCartDrawerOpen.value = true;
-};
-
-const closeCartDrawer = () => {
-  isCartDrawerOpen.value = false;
-};
-
 const addProductToCart = () => {
   if (!isProductAvailable.value || selectedSizeOption.value?.isOutOfStock) {
     return;
@@ -347,7 +262,7 @@ const addProductToCart = () => {
   }
 
   addToCart(currentProduct, selectedVariant, selectedSize, 1);
-  openCartDrawer();
+  isCartDrawerOpen.value = true;
 };
 
 
@@ -442,10 +357,6 @@ const productUrl = computed(() => {
 const { makeWhatsappHref } = useWhatsappLink();
 const whatsappHref = makeWhatsappHref(() => `Olá! Tenho uma pergunta sobre este produto: ${productUrl.value}`);
 const soldOutWhatsappHref = makeWhatsappHref(() => `Olá! O produto «${productName.value}» está esgotado. Podem avisar-me quando chegar? ${productUrl.value}`);
-const deliveryWhatsappHref = makeWhatsappHref(() => `Olá! Quero saber o custo e o prazo de entrega para: ${productUrl.value}`);
-
-// Единственный пункт примерки — для блока «Entrega e levantamento»
-const mainOffice = computed(() => officesResponse.value?.items?.[0] || null);
 
 // Тихая подсказка гостю под ценой: welcome-купон ждёт после входа (ключ общий с CouponLine)
 const { user } = useAuth();
@@ -455,53 +366,6 @@ const { data: welcomeCoupon } = await useFetch<CouponSummary | null>('/api/coupo
   immediate: !user.value,
   default: () => null,
 });
-
-const shareText = computed(() => productName.value ? `Vê ${productName.value} na Amoda` : 'Vê este produto na Amoda');
-
-const encodedProductUrl = computed(() => encodeURIComponent(productUrl.value));
-const encodedShareText = computed(() => encodeURIComponent(shareText.value));
-
-const socialShareLinks = computed(() => [
-  {
-    ariaLabel: 'Partilhar no WhatsApp',
-    icon: 'i-simple-icons-whatsapp',
-    to: `https://wa.me/?text=${encodeURIComponent(`${shareText.value} ${productUrl.value}`)}`,
-  },
-  {
-    ariaLabel: 'Partilhar no Facebook',
-    icon: 'i-simple-icons-facebook',
-    to: `https://www.facebook.com/sharer/sharer.php?u=${encodedProductUrl.value}`,
-  },
-  {
-    ariaLabel: 'Partilhar no X',
-    icon: 'i-simple-icons-x',
-    to: `https://twitter.com/intent/tweet?url=${encodedProductUrl.value}&text=${encodedShareText.value}`,
-  },
-]);
-
-const toast = useToast();
-
-const copyProductLink = async () => {
-  if (!import.meta.client) {
-    return;
-  }
-
-  try {
-    await navigator.clipboard.writeText(productUrl.value);
-
-    toast.add({
-      title: 'Link copiado',
-      color: 'success',
-    });
-  } catch {
-    toast.add({
-      title: 'Não foi possível copiar',
-      description: 'Copie o link pela barra do navegador.',
-      color: 'error',
-    });
-  }
-};
-
 
 const title = computed(() => `${product.value?.title || ''} | Amoda`);
 
@@ -609,132 +473,29 @@ useHead(() => ({
 
 <template>
   <UPage>
-    <UPageBody class="mx-auto max-w-6xl pb-32 sm:px-6 sm:pb-0 lg:px-8">
-      <div class="grid lg:grid-cols-2 gap-3">
-        <section class="w-full min-w-0">
-          <div class="relative overflow-hidden rounded-3xl bg-neutral-50">
-            <UCarousel
-              v-if="hasGalleryImages"
-              v-slot="{ item: slide }"
-              ref="carousel"
-              :items="carouselSlides"
-              :arrows="carouselSlides.length > 1"
-              :prev="{ color: 'neutral', variant: 'soft', size: 'lg' }"
-              :next="{ color: 'neutral', variant: 'soft', size: 'lg' }"
-              :ui="{
-                container: 'flex w-full ms-0',
-                item: 'basis-full shrink-0 ps-0'
-              }"
-              fade
-              loop
-              class="w-full overflow-hidden"
-              @select="setActiveImage"
-            >
-              <div
-                class="aspect-[4/5] w-full cursor-zoom-in overflow-hidden bg-neutral-50"
-                @click="openLightbox"
-              >
-                <NuxtImg
-                  :src="slide.url"
-                  :alt="slide.alt"
-                  class="h-full w-full object-cover"
-                />
-              </div>
-            </UCarousel>
+    <UPageBody class="mx-auto mt-1 max-w-6xl pb-32 sm:px-6 sm:pb-0 md:mt-8 lg:px-8">
+      <button
+        type="button"
+        class="mb-1 flex min-h-11 items-center gap-1.5 px-2 text-sm text-toned md:hidden"
+        @click="goBack"
+      >
+        <UIcon
+          name="i-lucide-arrow-left"
+          class="size-4"
+        />
 
-            <div
-              v-else
-              class="aspect-[4/5] w-full overflow-hidden bg-neutral-50"
-            >
-              <NuxtImg
-                :alt="`${productName} - imagem`"
-                :src="fallbackImage"
-                class="h-full w-full object-cover"
-              />
-            </div>
+        Voltar
+      </button>
 
-            <div
-              v-if="hasGalleryImages && carouselSlides.length > 1"
-              class="absolute bottom-3 right-3 rounded-full bg-black/40 px-2 py-1 text-xs font-semibold text-white backdrop-blur"
-            >
-              {{ activeImageIndex + 1 }} / {{ carouselSlides.length }}
-            </div>
+      <div class="grid gap-5 lg:grid-cols-2 lg:gap-10">
+        <ProductGallery
+          :slides="gallerySlides"
+          :productName="productName"
+          :badges="product?.badges"
+          :favoriteProduct="product?.id ? favoriteProduct : null"
+        />
 
-            <!-- Точки-навигация по фото на мобиле (миниатюры — только с md:) -->
-            <div
-              v-if="hasGalleryImages && carouselSlides.length > 1"
-              class="absolute inset-x-0 bottom-3 flex justify-center gap-1.5 md:hidden"
-            >
-              <button
-                v-for="dotSlide in carouselSlides"
-                :key="dotSlide.index"
-                :aria-label="`Foto ${dotSlide.index + 1}`"
-                :class="activeImageIndex === dotSlide.index ? 'w-5 bg-primary' : 'w-1.5 bg-white/70 ring-1 ring-black/10'"
-                type="button"
-                class="h-1.5 rounded-full transition-all"
-                @click.stop="selectImage(dotSlide.index)"
-              />
-            </div>
-
-            <div
-              v-if="product?.badges?.length"
-              class="absolute left-3 top-3 z-10 flex flex-wrap gap-1"
-            >
-              <span
-                v-for="badge in product.badges"
-                :key="badge"
-                class="flex items-center gap-1 rounded-full bg-black/40 px-2 py-1 backdrop-blur"
-              >
-                <span
-                  :class="getProductBadgeDotClass(badge)"
-                  class="size-1.5 rounded-full"
-                />
-
-                <span class="text-[9px] font-bold tracking-wide text-white">
-                  {{ getProductBadgeLabel(badge) }}
-                </span>
-              </span>
-            </div>
-
-            <FavoriteToggle
-              v-if="product?.id"
-              :product="favoriteProduct"
-              class="absolute right-3 top-3 z-10"
-            />
-          </div>
-
-          <ProductGalleryLightbox
-            v-model:open="isLightboxOpen"
-            :images="carouselSlides"
-            :startIndex="activeImageIndex"
-            @select="selectImage"
-          />
-
-          <div
-            v-if="hasGalleryImages && carouselSlides.length > 1"
-            class="mt-3 hidden gap-2 overflow-x-auto md:flex"
-          >
-            <button
-              v-for="(thumbnail, thumbnailIndex) in carouselSlides"
-              :key="thumbnail.index"
-              :class="activeImageIndex === thumbnailIndex
-                ? 'border-primary opacity-100 ring-1 ring-primary'
-                : 'border-neutral-200 opacity-50 hover:opacity-100'"
-              type="button"
-              class="size-14 flex-none overflow-hidden rounded-xl border transition"
-              @click="selectImage(thumbnailIndex)"
-            >
-              <NuxtImg
-                :src="thumbnail.url"
-                :alt="thumbnail.alt"
-                class="h-full w-full object-cover"
-                loading="lazy"
-              />
-            </button>
-          </div>
-        </section>
-
-        <section class="flex min-w-0 flex-col gap-5 px-2">
+        <section class="flex min-w-0 flex-col gap-6 px-2 sm:px-0">
           <div>
             <!-- Крошки как на категории: компактные, видны и на мобиле -->
             <nav
@@ -749,14 +510,14 @@ useHead(() => ({
                 <span
                   v-if="breadcrumbIndex === breadcrumbs.length - 1"
                   aria-current="page"
-                  class="truncate font-semibold text-highlighted"
+                  class="truncate text-toned"
                   v-text="breadcrumbItem.label"
                 />
 
                 <NuxtLink
                   v-else
                   :to="breadcrumbItem.to"
-                  class="transition hover:text-primary"
+                  class="transition hover:text-highlighted"
                 >
                   {{ breadcrumbItem.label }}
                 </NuxtLink>
@@ -782,24 +543,14 @@ useHead(() => ({
 
             <div
               v-if="isProductAvailable"
-              class="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1"
-            >
-              <span
-                class="text-2xl font-extrabold text-highlighted"
-                v-text="formattedPrice"
-              />
-
-              <span
-                v-if="selectionSummary"
-                class="text-sm text-muted"
-                v-text="selectionSummary"
-              />
-            </div>
+              class="mt-3 text-2xl price"
+              v-text="formattedPrice"
+            />
 
             <NuxtLink
               v-if="isProductAvailable && !user && welcomeCoupon"
               :to="{ name: 'entrar', query: { redirected_from: route.fullPath } }"
-              class="mt-1.5 inline-flex items-center gap-1.5 text-xs text-muted transition hover:text-primary"
+              class="mt-2 flex items-center gap-1.5 text-xs text-muted transition hover:text-highlighted"
             >
               <UIcon
                 name="i-lucide-ticket"
@@ -808,412 +559,117 @@ useHead(() => ({
 
               <span>−{{ couponLabel(welcomeCoupon) }} no primeiro pedido com conta</span>
             </NuxtLink>
-
-            <div
-              v-if="!isProductAvailable"
-              class="mt-4 inline-flex items-center gap-2 rounded-full bg-neutral-100 px-4 py-2 text-sm font-bold text-toned"
-            >
-              <UIcon
-                name="i-lucide-package-x"
-                class="size-4 text-muted"
-              />
-
-              <span>Não está à venda</span>
-            </div>
           </div>
 
-          <UCard v-if="isProductAvailable">
-            <div>
-              <div
-                v-if="variantOptions.length > 1"
-                class="mb-3"
-              >
-                <div class="mb-2 flex items-center justify-between gap-3">
-                  <div class="text-sm font-semibold text-highlighted">
-                    Cor
-                  </div>
+          <template v-if="isProductAvailable">
+            <ProductColorPicker
+              v-if="variantOptions.length > 1"
+              v-model="selectedVariantId"
+              :options="variantOptions"
+              :isSelectedSoldOut="areAllSizesOutOfStock"
+            />
 
-                  <div class="flex items-center gap-1.5 text-sm text-muted">
-                    <ColorSwatch
-                      v-if="activeVariant?.color"
-                      :color="activeVariant.color"
-                      :size="16"
-                    />
+            <ProductSizePicker
+              v-if="sizeOptions.length"
+              ref="sizePicker"
+              v-model="selectedSizeId"
+              :options="sizeOptions"
+              :soldOutLabel="soldOutLabel"
+              :color="variantOptions.length === 1 ? activeVariant?.color : null"
+              :isProductSoldOut="areAllVariantsOutOfStock"
+            />
 
-                    <span v-text="selectedVariantLabel" />
-                  </div>
-                </div>
-
-                <div class="flex flex-wrap gap-2">
-                  <button
-                    v-for="variantOption in variantOptions"
-                    :key="variantOption.id"
-                    :class="selectedVariantId === variantOption.id
-                      ? 'border-primary ring-2 ring-primary/30'
-                      : 'border-neutral-200 hover:border-primary/50'"
-                    type="button"
-                    class="relative h-[72px] w-14 overflow-hidden rounded-xl border transition"
-                    @click="selectedVariantId = variantOption.id"
-                  >
-                    <NuxtImg
-                      :src="variantOption.url"
-                      :alt="`${productName} - cor ${variantOption.label}`"
-                      :class="variantOption.isOutOfStock ? 'opacity-50 grayscale-[35%]' : ''"
-                      class="h-full w-full object-cover"
-                      loading="lazy"
-                    />
-
-                    <span
-                      v-if="variantOption.isOutOfStock && selectedVariantId === variantOption.id"
-                      class="absolute inset-0 flex items-center justify-center"
-                    >
-                      <span class="rounded-full bg-black/55 px-1.5 py-0.5 text-[8px] font-bold tracking-wide text-white">
-                        ESGOTADO
-                      </span>
-                    </span>
-                  </button>
-                </div>
-
-                <p
-                  v-if="areAllSizesOutOfStock && availableOtherVariants.length"
-                  class="mt-2 text-xs leading-5 text-muted"
-                >
-                  Disponível em
-                  <span class="font-semibold text-highlighted">{{ availableOtherVariants.map(variantOption => variantOption.label).join(', ') }}</span>
-                  — toca na cor
-                </p>
-              </div>
-
-              <div
-                v-if="sizeOptions.length"
-                ref="sizeSection"
-                :class="isSizeSectionHighlighted ? 'ring-2 ring-primary ring-offset-4 ring-offset-white' : ''"
-                class="rounded-xl transition-shadow duration-300"
-              >
-                <div class="mb-2 flex items-center justify-between gap-3">
-                  <div class="text-sm font-semibold text-highlighted">
-                    Tamanho
-                  </div>
-
-                  <span
-                    v-if="areAllSizesOutOfStock"
-                    class="rounded-full bg-neutral-100 px-2.5 py-1 text-xs font-semibold text-muted"
-                  >
-                    {{ variantOptions.length > 1 && !areAllVariantsOutOfStock ? 'Esgotado nesta cor' : 'Esgotado' }}
-                  </span>
-
-                  <div
-                    v-else-if="variantOptions.length === 1 && activeVariant?.color"
-                    class="flex items-center gap-1.5 text-sm text-muted"
-                  >
-                    <ColorSwatch
-                      :color="activeVariant.color"
-                      :size="16"
-                    />
-
-                    <span v-text="selectedVariantLabel" />
-                  </div>
-
-                  <span
-                    v-else-if="sizeOptions.length === 1"
-                    class="text-sm text-muted"
-                  >
-                    Tamanho único
-                  </span>
-                </div>
-
-                <div class="flex flex-wrap gap-2">
-                  <button
-                    v-for="sizeOption in sizeOptions"
-                    :key="sizeOption.id"
-                    :disabled="sizeOption.isOutOfStock"
-                    :class="sizeOption.isOutOfStock
-                      ? 'cursor-not-allowed border-dashed border-neutral-200 bg-transparent font-normal text-neutral-300'
-                      : selectedSizeId === sizeOption.id
-                        ? 'border-primary bg-primary/10 text-primary'
-                        : 'border-neutral-200 bg-white hover:border-primary/50'"
-                    type="button"
-                    class="inline-flex min-w-12 items-center justify-center gap-2 rounded-2xl border px-4 py-3 text-sm font-semibold transition"
-                    @click="selectedSizeId = sizeOption.id"
-                  >
-                    {{ sizeOption.label }}
-
-                    <UBadge
-                      v-if="sizeOption.inCartQty > 0"
-                      :label="String(sizeOption.inCartQty)"
-                      size="xs"
-                      variant="solid"
-                    />
-                  </button>
-                </div>
-
-                <p
-                  v-if="selectedSizeOption?.isLowStock"
-                  class="mt-2 inline-flex items-center gap-1.5 rounded-full bg-primary-50 px-3 py-1.5 text-xs font-bold text-primary-600"
-                >
-                  <UIcon
-                    name="i-lucide-flame"
-                    class="size-3.5"
+            <div class="hidden space-y-3 sm:block">
+              <template v-if="selectedSkuQuantity > 0">
+                <div class="flex items-center gap-3">
+                  <QuantityStepper
+                    :quantity="selectedSkuQuantity"
+                    :canIncrement="Boolean(selectedSkuKey) && !isIncrementDisabled"
+                    :canDecrement="Boolean(selectedSkuKey)"
+                    @increment="increment(selectedSkuKey)"
+                    @decrement="decrement(selectedSkuKey)"
                   />
 
-                  {{ lowStockText(selectedSizeOption.stock) }}
-                </p>
-
-                <p
-                  v-if="areAllVariantsOutOfStock"
-                  class="mt-3 text-xs leading-5 text-muted"
-                >
-                  Este produto esgotou. Deixa o teu contacto — avisamos quando voltar.
-                </p>
-              </div>
-
-              <div class="hidden space-y-3 sm:block mt-3">
-                <div
-                  v-if="selectedSkuQuantity > 0"
-                  class="space-y-3"
-                >
-                  <div class="flex items-center gap-3 rounded-2xl bg-neutral-50 p-3">
-                    <UButton
-                      :disabled="!selectedSkuKey"
-                      variant="outline"
-                      @click="decrement(selectedSkuKey)"
-                    >
-                      −
-                    </UButton>
-
-                    <div class="flex-1 text-center">
-                      <div class="text-xs text-muted">
-                        Na escolha
-                      </div>
-
-                      <div
-                        class="text-xl font-bold text-highlighted"
-                        v-text="selectedSkuQuantity"
-                      />
-                    </div>
-
-                    <UButton
-                      :disabled="!selectedSkuKey || isIncrementDisabled"
-                      variant="outline"
-                      @click="increment(selectedSkuKey)"
-                    >
-                      +
-                    </UButton>
-                  </div>
-
-                  <UButton
-                    :to="cartTo"
-                    size="xl"
-                    color="primary"
-                    class="w-full justify-center"
-                  >
-                    Ver a escolha
-                  </UButton>
+                  <span class="text-sm text-muted">
+                    Na escolha
+                  </span>
                 </div>
 
                 <UButton
-                  v-else-if="areAllSizesOutOfStock"
-                  :to="soldOutWhatsappHref"
-                  target="_blank"
-                  size="xl"
-                  color="success"
-                  icon="i-simple-icons-whatsapp"
-                  class="w-full justify-center"
-                >
-                  Avise-me quando chegar
-                </UButton>
-
-                <UButton
-                  v-else
-                  :disabled="!selectedSizeId"
+                  :to="cartTo"
                   size="xl"
                   color="primary"
                   class="w-full justify-center"
-                  @click="addProductToCart"
                 >
-                  {{ selectedSizeId ? "Escolher" : "Escolhe um tamanho" }}
+                  Ver a escolha
                 </UButton>
-              </div>
-            </div>
-          </UCard>
+              </template>
 
-          <UCard
-            v-else
-            class="border-neutral-200 bg-neutral-50"
-          >
-            <div>
-              <h2 class="heading-item">
-                Produto indisponível
-              </h2>
-
-              <p class="mt-1 text-sm leading-6 text-muted">
-                Este produto não está à venda no momento.
-              </p>
-            </div>
-          </UCard>
-
-          <div
-            v-if="isProductAvailable"
-            class="flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium text-toned"
-          >
-            <div class="flex items-center gap-2">
-              <UIcon
-                name="i-lucide-wallet"
-                class="size-4 text-primary"
-              />
-
-              <span>Sem pagamento online</span>
-            </div>
-
-            <div class="flex items-center gap-2">
-              <UIcon
-                name="i-lucide-shirt"
-                class="size-4 text-primary"
-              />
-
-              <span>Experimenta primeiro</span>
-            </div>
-
-            <div class="flex items-center gap-2">
-              <UIcon
-                name="i-simple-icons-whatsapp"
-                class="size-4 text-primary"
-              />
-
-              <span>Decides na hora</span>
-            </div>
-          </div>
-
-          <div
-            v-if="isProductAvailable"
-            class="rounded-2xl border border-neutral-100"
-          >
-            <div class="divide-y divide-neutral-100">
-              <div
-                v-if="mainOffice"
-                class="flex items-start gap-3 p-3.5"
-              >
-                <div class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                  <UIcon
-                    name="i-lucide-map-pin"
-                    class="size-4.5"
-                  />
-                </div>
-
-                <div class="min-w-0">
-                  <div class="text-sm font-semibold text-highlighted">
-                    Showroom Amoda
-                  </div>
-
-                  <div class="mt-0.5 text-xs leading-5 text-muted">
-                    {{ mainOffice.address || mainOffice.name }} · levantamento grátis
-                  </div>
-                </div>
-              </div>
-
-              <div class="flex items-start gap-3 p-3.5">
-                <div class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                  <UIcon
-                    name="i-lucide-truck"
-                    class="size-4.5"
-                  />
-                </div>
-
-                <div class="min-w-0">
-                  <div class="text-sm font-semibold text-highlighted">
-                    Entrega em Luanda
-                  </div>
-
-                  <div class="mt-0.5 text-xs leading-5 text-muted">
-                    Taxa conforme a localização, no horário combinado
-                  </div>
-                </div>
-              </div>
-
-              <div class="flex items-start gap-3 p-3.5">
-                <div class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                  <UIcon
-                    name="i-lucide-package"
-                    class="size-4.5"
-                  />
-                </div>
-
-                <div class="min-w-0">
-                  <div class="text-sm font-semibold text-highlighted">
-                    Envios para as províncias
-                  </div>
-
-                  <div class="mt-0.5 text-xs leading-5 text-muted">
-                    Com comprovativo de envio
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="border-t border-neutral-100 p-3">
               <UButton
-                :to="deliveryWhatsappHref"
+                v-else-if="areAllSizesOutOfStock"
+                :to="soldOutWhatsappHref"
                 target="_blank"
+                size="xl"
                 color="success"
-                variant="soft"
                 icon="i-simple-icons-whatsapp"
                 class="w-full justify-center"
               >
-                Pergunta o custo e o prazo
+                Avise-me quando chegar
+              </UButton>
+
+              <UButton
+                v-else
+                :disabled="!selectedSizeId"
+                size="xl"
+                color="primary"
+                class="w-full justify-center"
+                @click="addProductToCart"
+              >
+                {{ selectedSizeId ? "Escolher" : "Escolhe um tamanho" }}
               </UButton>
             </div>
+
+            <ProductPromise />
+
+            <ProductDelivery :whatsappHref="whatsappHref" />
+          </template>
+
+          <div
+            v-else
+            class="rounded-lg bg-neutral-50 p-4"
+          >
+            <h2 class="heading-item">
+              Produto indisponível
+            </h2>
+
+            <p class="mt-1 text-sm leading-6 text-muted">
+              Este produto não está à venda no momento.
+            </p>
           </div>
 
           <div v-if="product?.description">
-            <h2 class="heading-item">
+            <h2 class="heading-block">
               Descrição
             </h2>
 
             <p
-              class="mt-2 text-sm leading-7 text-toned"
+              class="mt-3 text-sm leading-7 text-toned"
               v-text="product.description"
             />
           </div>
 
-          <div>
-            <h2 class="heading-item">
-              Partilhar
-            </h2>
-
-            <div class="mt-3 flex items-center gap-2">
-              <UButton
-                v-for="shareLink in socialShareLinks"
-                :key="shareLink.icon"
-                :to="shareLink.to"
-                :aria-label="shareLink.ariaLabel"
-                :icon="shareLink.icon"
-                color="neutral"
-                variant="outline"
-                size="sm"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="size-10 justify-center rounded-full text-toned hover:border-primary/40 hover:text-primary"
-              />
-
-              <UButton
-                aria-label="Copiar link do produto"
-                icon="i-lucide-copy"
-                color="neutral"
-                variant="outline"
-                size="sm"
-                class="size-10 justify-center rounded-full text-toned hover:border-primary/40 hover:text-primary"
-                @click="copyProductLink"
-              />
-            </div>
-          </div>
+          <ProductShare
+            :url="productUrl"
+            :productName="productName"
+          />
         </section>
       </div>
 
       <section
         v-if="recommendedProducts.length"
-        class="mt-10"
+        class="mt-12"
       >
-        <h2 class="heading-section">
+        <h2 class="heading-section px-2 sm:px-0">
           Também podes gostar
         </h2>
 
@@ -1235,187 +691,30 @@ useHead(() => ({
         </CatalogGrid>
       </section>
 
-      <UDrawer
+      <ProductAddedDrawer
         v-model:open="isCartDrawerOpen"
-        :ui="{
-          container: 'mx-auto max-w-6xl gap-3 sm:px-6 lg:px-8',
-          body: 'p-0'
-        }"
-        title=" "
-      >
-        <span class="hidden" />
+        :image="galleryImages[0]?.url || fallbackImage"
+        :productName="productName"
+        :summary="selectionSummary"
+        :price="formattedPrice"
+        :quantity="selectedSkuQuantity"
+      />
 
-        <template #header>
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <div class="text-sm font-semibold">
-                Adicionado à escolha
-              </div>
-
-              <div
-                class="text-xs text-muted"
-                v-text="cartCountLabel(selectedSkuQuantity)"
-              />
-            </div>
-
-            <UButton
-              color="neutral"
-              variant="ghost"
-              icon="i-lucide-x"
-              @click="closeCartDrawer"
-            />
-          </div>
-        </template>
-
-        <template #body>
-          <div>
-            <div class="flex gap-3">
-              <div class="size-16 shrink-0 overflow-hidden rounded-xl bg-neutral-50">
-                <NuxtImg
-                  :src="galleryImages[0]?.url || fallbackImage"
-                  :alt="productName"
-                  class="h-full w-full object-cover"
-                />
-              </div>
-
-              <div class="min-w-0 flex-1">
-                <div
-                  class="line-clamp-2 text-sm font-semibold"
-                  v-text="productName"
-                />
-
-                <div
-                  v-if="selectionSummary"
-                  class="mt-0.5 truncate text-xs text-muted"
-                  v-text="selectionSummary"
-                />
-
-                <div
-                  class="mt-1 text-sm price"
-                  v-text="formattedPrice"
-                />
-              </div>
-            </div>
-
-            <div class="mt-4 grid gap-2">
-              <UButton
-                :to="cartTo"
-                size="xl"
-                color="primary"
-                class="w-full justify-center"
-                @click="closeCartDrawer"
-              >
-                Ver a escolha
-              </UButton>
-
-              <UButton
-                size="xl"
-                color="neutral"
-                variant="outline"
-                class="w-full justify-center"
-                @click="closeCartDrawer"
-              >
-                Continuar
-              </UButton>
-            </div>
-          </div>
-        </template>
-      </UDrawer>
-
-      <div
+      <ProductMobileBar
         v-if="isProductAvailable"
-        class="fixed bottom-0 left-0 right-0 z-40 border-t border-neutral-200 bg-white p-3 shadow-[0_-8px_24px_rgba(0,0,0,0.06)] sm:hidden"
-      >
-        <div class="mx-auto max-w-(--ui-container) px-1">
-          <div class="mb-2 flex items-baseline justify-between gap-3">
-            <div
-              class="text-lg font-extrabold text-highlighted"
-              v-text="formattedMobilePrice"
-            />
-
-            <div
-              v-if="selectionSummary"
-              class="truncate text-xs text-muted"
-              v-text="selectionSummary"
-            />
-          </div>
-
-          <div class="flex items-center gap-2">
-            <template v-if="selectedSkuQuantity > 0">
-              <UButton
-                :disabled="!selectedSkuKey"
-                size="xl"
-                variant="outline"
-                @click="decrement(selectedSkuKey)"
-              >
-                −
-              </UButton>
-
-              <div
-                class="min-w-0 flex-1 text-center text-base font-bold"
-                v-text="selectedSkuQuantity"
-              />
-
-              <UButton
-                :disabled="!selectedSkuKey || isIncrementDisabled"
-                size="xl"
-                variant="outline"
-                @click="increment(selectedSkuKey)"
-              >
-                +
-              </UButton>
-
-              <UButton
-                :to="cartTo"
-                size="xl"
-                color="primary"
-              >
-                Ver a escolha
-              </UButton>
-            </template>
-
-            <template v-else>
-              <UButton
-                v-if="areAllSizesOutOfStock"
-                :to="soldOutWhatsappHref"
-                target="_blank"
-                size="xl"
-                color="success"
-                icon="i-simple-icons-whatsapp"
-                class="flex-1 justify-center"
-              >
-                Avise-me quando chegar
-              </UButton>
-
-              <UButton
-                v-else
-                :disabled="!selectedSizeId && !hasSelectableSizes"
-                size="xl"
-                color="primary"
-                class="flex-1 justify-center"
-                @click="onMobileCtaClick"
-              >
-                {{ mobileCtaLabel }}
-              </UButton>
-
-              <UButton
-                v-if="!isEmptyCart"
-                :to="cartTo"
-                size="xl"
-                variant="outline"
-              >
-                Ver a escolha
-              </UButton>
-            </template>
-          </div>
-        </div>
-      </div>
+        :price="formattedMobilePrice"
+        :summary="selectionSummary"
+        :quantity="selectedSkuQuantity"
+        :canIncrement="Boolean(selectedSkuKey) && !isIncrementDisabled"
+        :isSoldOut="areAllSizesOutOfStock"
+        :ctaLabel="mobileCtaLabel"
+        :isCtaDisabled="!selectedSizeId && !hasSelectableSizes"
+        :hasCartItems="!isEmptyCart"
+        :soldOutWhatsappHref="soldOutWhatsappHref"
+        @add="onMobileCtaClick"
+        @increment="increment(selectedSkuKey)"
+        @decrement="decrement(selectedSkuKey)"
+      />
     </UPageBody>
-
-    <WhatsappButton
-      :to="whatsappHref"
-      :raised="isProductAvailable"
-      aria-label="Perguntar sobre este produto no WhatsApp"
-    />
   </UPage>
 </template>

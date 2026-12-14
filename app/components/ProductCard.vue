@@ -2,7 +2,6 @@
 import type { FavoriteProduct } from '~/composables/useFavorites';
 import { colorLabel } from '#shared/constants/colors';
 import { formatPrice } from '~/utils/formatPrice';
-import { getProductBadgeDotClass, getProductBadgeLabel } from '~/utils/productBadges';
 import { splitCardColors } from '~/utils/productColors';
 import { smallImageUrl } from '~/utils/productImages';
 
@@ -41,25 +40,10 @@ const colorsLabel = computed(() => `Cores: ${(props.product.colors ?? []).map(co
         class="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
       />
 
-      <div
-        v-if="product.badges?.length"
-        class="absolute left-2 top-2 flex flex-wrap gap-1"
-      >
-        <span
-          v-for="badge in product.badges"
-          :key="badge"
-          class="flex items-center gap-1 rounded-full bg-black/40 px-2 py-1 backdrop-blur"
-        >
-          <span
-            :class="getProductBadgeDotClass(badge)"
-            class="size-1.5 rounded-full"
-          />
-
-          <span class="text-[9px] font-bold tracking-wide text-white">
-            {{ getProductBadgeLabel(badge) }}
-          </span>
-        </span>
-      </div>
+      <ProductBadges
+        :badges="product.badges"
+        class="absolute left-2 top-2"
+      />
 
       <FavoriteToggle
         :product="product"
