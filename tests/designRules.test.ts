@@ -87,6 +87,13 @@ describe('правила дизайна витрины', () => {
     expect(findOffenders(/\b[a-z-]+-(?:gray|slate|zinc)-\d{2,3}\b/)).toEqual([]);
   });
 
+  it('нижние панели страниц не ложатся под таб-бар', () => {
+    // На товаре и в оформлении таб-бара нет, сам таб-бар прижат к низу по определению
+    const pagesWithoutTabBar = ['pages/product/[slug].vue', 'pages/checkout.vue', 'components/App/TabBar.vue'];
+
+    expect(findOffenders(/class="[^"]*\bfixed\b[^"]*\b(?:bottom-0|inset-0)\b/, pagesWithoutTabBar)).toEqual([]);
+  });
+
   it('корзина называется только "escolha"', () => {
     // Юридический текст и сообщение для менеджера в WhatsApp остаются как есть
     const allowedPaths = ['pages/terms-of-use.vue', 'composables/useWhatsappLink.ts'];
