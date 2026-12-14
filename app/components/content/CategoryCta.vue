@@ -45,7 +45,7 @@ const priceRangeLabel = computed(() => {
 <template>
   <div
     v-if="isVisible"
-    class="not-prose my-8 overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50 p-4 shadow-sm sm:p-6"
+    class="not-prose my-8 overflow-hidden rounded-2xl bg-neutral-50 p-4 sm:p-6"
   >
     <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div>

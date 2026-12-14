@@ -112,15 +112,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Preciso de ajuda com privacid
 <template>
   <UPage>
     <UPageBody class="mx-auto max-w-4xl sm:px-6 lg:px-8">
-      <section class="overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50 p-5 shadow-sm sm:p-8">
-        <UBadge
-          color="primary"
-          variant="soft"
-          class="mb-4"
-        >
-          Privacidade simples
-        </UBadge>
-
+      <section class="px-2 sm:px-0">
         <h1 class="heading-page">
           Política de Privacidade
         </h1>
@@ -150,7 +142,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Preciso de ajuda com privacid
       </section>
 
       <section class="mt-5 sm:mt-6">
-        <UCard class="border-primary/20 bg-primary/5">
+        <UCard class="border-neutral-200 bg-neutral-50">
           <h2 class="heading-block">
             O mais importante
           </h2>
@@ -195,7 +187,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Preciso de ajuda com privacid
                   :key="item"
                   class="flex gap-2"
                 >
-                  <span class="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />
+                  <span class="mt-2 size-1.5 shrink-0 rounded-full bg-neutral-400" />
 
                   <span v-text="item" />
                 </li>

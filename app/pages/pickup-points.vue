@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { getOpeningStatus } from '#shared/utils/openingHours';
+
+
 definePageMeta({ name: 'pickup-points' });
 
 const title = 'Showroom da Amoda em Luanda | Horário e mapa';
@@ -72,12 +75,6 @@ const toTel = (phone?: string | null) => {
   return phone.replace(/[^\d+]/g, '');
 };
 
-const toMinutes = (time: string) => {
-  const [hours = 0, minutes = 0] = time.split(':').map(Number);
-
-  return hours * 60 + minutes;
-};
-
 const formatTimeRanges = (timeRanges?: [string, string][]) => {
   if (!timeRanges?.length) {
     return '';
@@ -88,32 +85,6 @@ const formatTimeRanges = (timeRanges?: [string, string][]) => {
     .map(([startTime, endTime]) => `${startTime}–${endTime}`)
     .join(', ');
 };
-
-const getTodayKey = () => {
-  const dayIndex = new Date().getDay();
-
-  return weekDays[dayIndex === 0 ? 6 : dayIndex - 1];
-};
-
-const isOpenNow = (hours?: OpeningHours | null) => {
-  const todayHours = hours?.[todayKey];
-
-  if (!todayHours?.length) {
-    return false;
-  }
-
-  const now = new Date();
-  const currentTime = now.getHours() * 60 + now.getMinutes();
-
-  return todayHours.some(([startTime, endTime]) => {
-    const opensAt = toMinutes(startTime);
-    const closesAt = toMinutes(endTime);
-
-    return currentTime >= opensAt && currentTime <= closesAt;
-  });
-};
-
-const todayKey = getTodayKey();
 
 const getCompactSchedule = (hours?: OpeningHours | null) => weekDays.reduce<ScheduleGroup[]>((groups, day) => {
   const value = formatTimeRanges(hours?.[day]) || closedLabel;
@@ -148,7 +119,7 @@ const toPickupPoint = (office: Office): PickupPoint => {
 
   return {
     ...office,
-    isOpen: isOpenNow(office.opening_hours),
+    isOpen: getOpeningStatus(office.opening_hours).isOpen,
     mapUrl: resolveMapUrl(office),
     phoneHref: phoneNumber ? `tel:${phoneNumber}` : null,
     schedule: getCompactSchedule(office.opening_hours),
@@ -156,7 +127,6 @@ const toPickupPoint = (office: Office): PickupPoint => {
 };
 
 const pickupPoints = computed(() => (officesResponse.value?.items ?? []).map(toPickupPoint));
-const firstPickupPoint = computed(() => pickupPoints.value[0] ?? null);
 
 const { makeWhatsappHref } = useWhatsappLink();
 const whatsappHref = makeWhatsappHref(() => 'Olá! Quero ajuda com o showroom da Amoda.');
@@ -166,17 +136,8 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Quero ajuda com o showroom da
   <UPage>
     <UPageBody class="mx-auto max-w-4xl sm:px-6 lg:px-8">
       <section
-        class="overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50 p-5 shadow-sm sm:p-8"
+        class="px-2 sm:px-0"
       >
-        <UBadge
-          v-if="firstPickupPoint"
-          :color="firstPickupPoint.isOpen ? 'success' : 'error'"
-          variant="soft"
-          class="mb-4"
-        >
-          {{ firstPickupPoint.isOpen ? openNowLabel : closedLabel }}
-        </UBadge>
-
         <h1 class="heading-page">
           Showroom
         </h1>

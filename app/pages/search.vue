@@ -132,7 +132,7 @@ const whatsappHref = makeWhatsappHref(() => `Olá! Estou à procura de: ${submit
   <UPage>
     <UPageBody class="mx-auto max-w-6xl sm:px-6 lg:px-8">
       <section
-        class="overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50 p-5 shadow-sm sm:p-8"
+        class="px-2 sm:px-0"
       >
         <h1 class="heading-page">
           Pesquisar
@@ -181,7 +181,7 @@ const whatsappHref = makeWhatsappHref(() => `Olá! Estou à procura de: ${submit
       >
         <UCard>
           <div class="flex flex-col items-center py-10 text-center">
-            <div class="flex size-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+            <div class="flex size-14 items-center justify-center rounded-2xl bg-neutral-100 text-highlighted">
               <UIcon
                 name="i-lucide-search"
                 class="size-7"

@@ -35,16 +35,8 @@ const waLink = makeWhatsappHref(() => 'Olá! Preciso de ajuda com uma escolha na
   <UPage>
     <UPageBody class="mx-auto max-w-4xl sm:px-6 lg:px-8">
       <section
-        class="overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50 p-5 shadow-sm sm:p-8"
+        class="px-2 sm:px-0"
       >
-        <UBadge
-          color="primary"
-          variant="soft"
-          class="mb-4"
-        >
-          Atendimento rápido
-        </UBadge>
-
         <h1 class="heading-page">
           Como podemos ajudar?
         </h1>
@@ -66,12 +58,12 @@ const waLink = makeWhatsappHref(() => 'Olá! Preciso de ajuda com uma escolha na
       </section>
 
       <section class="mt-5 grid gap-4 sm:mt-6 md:grid-cols-2">
-        <UCard class="border-green-200 bg-green-50/60">
+        <UCard class="border-neutral-200 bg-neutral-50">
           <div class="flex h-full flex-col gap-4">
             <div class="flex items-center gap-2">
               <UIcon
                 name="i-simple-icons-whatsapp"
-                class="size-4 text-green-600"
+                class="size-4 text-success"
               />
 
               <h2 class="heading-block">
@@ -95,12 +87,12 @@ const waLink = makeWhatsappHref(() => 'Olá! Preciso de ajuda com uma escolha na
           </div>
         </UCard>
 
-        <UCard class="border-pink-200 bg-pink-50/60">
+        <UCard class="border-neutral-200 bg-neutral-50">
           <div class="flex h-full flex-col gap-4">
             <div class="flex items-center gap-2">
               <UIcon
                 name="i-simple-icons-tiktok"
-                class="size-4 text-pink-600"
+                class="size-4 text-highlighted"
               />
 
               <h2 class="heading-block">
@@ -115,7 +107,7 @@ const waLink = makeWhatsappHref(() => 'Olá! Preciso de ajuda com uma escolha na
             <UButton
               :to="TIKTOK_LINK"
               target="_blank"
-              color="primary"
+              variant="outline"
               size="lg"
               class="mt-auto w-full justify-center sm:w-fit"
             >
@@ -124,12 +116,12 @@ const waLink = makeWhatsappHref(() => 'Olá! Preciso de ajuda com uma escolha na
           </div>
         </UCard>
 
-        <UCard class="border-blue-200 bg-blue-50/60">
+        <UCard class="border-neutral-200 bg-neutral-50">
           <div class="flex h-full flex-col gap-4">
             <div class="flex items-center gap-2">
               <UIcon
                 name="i-simple-icons-facebook"
-                class="size-4 text-blue-600"
+                class="size-4 text-highlighted"
               />
 
               <h2 class="heading-block">
@@ -144,7 +136,7 @@ const waLink = makeWhatsappHref(() => 'Olá! Preciso de ajuda com uma escolha na
             <UButton
               :to="FACEBOOK_LINK"
               target="_blank"
-              color="info"
+              variant="outline"
               size="lg"
               class="mt-auto w-full justify-center sm:w-fit"
             >
@@ -211,8 +203,7 @@ const waLink = makeWhatsappHref(() => 'Olá! Preciso de ajuda com uma escolha na
             <UButton
               :to="COMPANY_ADDRESS_MAP_LINK"
               target="_blank"
-              color="primary"
-              variant="solid"
+              variant="outline"
               size="lg"
               class="w-full justify-center sm:w-auto"
             >

@@ -92,7 +92,7 @@ useHead({
       />
 
       <template v-else>
-        <section class="mb-2 overflow-hidden rounded-3xl border border-green-100 bg-gradient-to-br from-green-50 via-white to-primary/5 p-5 text-center shadow-sm sm:p-8">
+        <section class="mb-2 rounded-2xl bg-neutral-50 p-5 text-center sm:p-8">
           <div class="mx-auto flex size-14 items-center justify-center rounded-full bg-green-100 text-green-700">
             <UIcon
               name="i-lucide-check"
@@ -104,7 +104,7 @@ useHead({
             Reserva criada com sucesso
           </h1>
 
-          <div class="mt-5 rounded-2xl bg-white/80 px-4 py-3">
+          <div class="mt-5 rounded-lg bg-white px-4 py-3">
             <div class="text-sm text-muted">
               Número da reserva
             </div>
@@ -159,7 +159,7 @@ useHead({
               </h2>
 
               <template v-if="pickupOffice">
-                <div class="mt-4 rounded-2xl border border-primary/15 bg-primary/5 p-4">
+                <div class="mt-4 rounded-2xl bg-neutral-50 p-4">
                   <div class="font-bold text-highlighted">
                     {{ pickupOffice.name }}
                   </div>
@@ -258,7 +258,7 @@ useHead({
                     <span>{{ formatPrice(orderTotals.subtotal) }}</span>
                   </div>
 
-                  <div class="mb-1 flex items-center justify-between gap-4 text-sm text-primary">
+                  <div class="mb-1 flex items-center justify-between gap-4 text-sm text-muted">
                     <span>Cupão {{ orderTotals.coupon?.code }}</span>
 
                     <span>−{{ formatPrice(orderTotals.discount) }}</span>
@@ -294,7 +294,7 @@ useHead({
                   :key="nextStep"
                   class="flex gap-3"
                 >
-                  <div class="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-white">
+                  <div class="flex size-7 shrink-0 items-center justify-center rounded-full bg-inverted text-xs font-medium text-inverted">
                     {{ nextStepIndex + 1 }}
                   </div>
 

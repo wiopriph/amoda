@@ -177,7 +177,7 @@ const faqAccordionItems = computed(() =>
 <template>
   <UPage v-if="article">
     <UPageBody class="mx-auto mt-4 max-w-6xl sm:mt-8 sm:px-6 lg:px-8">
-      <header class="overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50 p-4 shadow-sm sm:p-8">
+      <header class="px-2 sm:px-0">
         <nav
           aria-label="Breadcrumb"
           class="-mx-1 flex items-center gap-1 overflow-x-auto whitespace-nowrap px-1 text-xs text-dimmed [-ms-overflow-style:none] [scrollbar-width:none] sm:text-sm [&::-webkit-scrollbar]:hidden"
@@ -285,7 +285,7 @@ const faqAccordionItems = computed(() =>
           <!-- Перелинковка на категории магазина -->
           <section
             v-if="categoryLinks.length"
-            class="mt-10 rounded-2xl border border-pink-100 bg-pink-50/50 p-5"
+            class="mt-10 rounded-2xl bg-neutral-50 p-5"
           >
             <h2 class="heading-item">
               Ver na loja
@@ -315,7 +315,7 @@ const faqAccordionItems = computed(() =>
             />
 
             <div>
-              <p class="font-extrabold text-highlighted">
+              <p class="font-semibold text-highlighted">
                 {{ BLOG_AUTHOR.name }}
               </p>
 
@@ -349,7 +349,7 @@ const faqAccordionItems = computed(() =>
           v-if="tocLinks.length"
           class="sticky top-(--app-header-offset) hidden max-h-[calc(100vh-var(--app-header-offset)-2rem)] overflow-y-auto rounded-2xl border border-neutral-100 bg-neutral-50 p-5 lg:block"
         >
-          <p class="text-sm font-extrabold uppercase tracking-wide text-highlighted">
+          <p class="text-sm font-semibold uppercase tracking-wide text-highlighted">
             Neste artigo
           </p>
 

@@ -142,7 +142,7 @@ const socialLinks = computed(() => [
               size="sm"
               target="_blank"
               rel="noopener noreferrer"
-              class="size-10 justify-center rounded-xl text-toned hover:border-primary/40 hover:text-primary"
+              class="size-10 justify-center rounded-xl text-toned hover:border-neutral-400 hover:text-highlighted"
             />
           </div>
         </div>

@@ -93,15 +93,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Tenho uma dúvida sobre os te
 <template>
   <UPage>
     <UPageBody class="mx-auto max-w-4xl sm:px-6 lg:px-8">
-      <section class="rounded-3xl border border-neutral-200 bg-neutral-50 p-6 sm:p-8">
-        <UBadge
-          color="primary"
-          variant="soft"
-          class="mb-4"
-        >
-          Sem complicação
-        </UBadge>
-
+      <section class="px-2 sm:px-0">
         <h1 class="heading-page">
           Termos de Uso
         </h1>
@@ -126,7 +118,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Tenho uma dúvida sobre os te
       </section>
 
       <section class="mt-6">
-        <UCard class="border-primary/20 bg-primary/5">
+        <UCard class="border-neutral-200 bg-neutral-50">
           <h2 class="heading-block">
             Resumo rápido
           </h2>
@@ -168,7 +160,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Tenho uma dúvida sobre os te
               :key="item"
               class="flex gap-2"
             >
-              <span class="mt-2 size-1.5 rounded-full bg-primary" />
+              <span class="mt-2 size-1.5 rounded-full bg-neutral-400" />
               {{ item }}
             </li>
           </ul>

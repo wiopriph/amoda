@@ -44,7 +44,7 @@ const favoriteCards = computed(() => items.value.map(item => ({
 
 <template>
   <div :class="isAccountLayout ? 'space-y-5' : 'mx-auto mt-4 max-w-6xl space-y-5 pb-24 sm:mt-8 sm:px-6 lg:px-8'">
-    <section class="overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50 p-4 shadow-sm sm:p-8">
+    <section class="px-2 sm:px-0">
       <h1 class="heading-page">
         Favoritos
       </h1>
@@ -73,6 +73,7 @@ const favoriteCards = computed(() => items.value.map(item => ({
 
     <UEmpty
       v-if="isEmpty"
+      variant="naked"
       icon="i-heroicons-heart"
       title="Ainda não guardaste nada."
       description="Toca no coração de um artigo para o guardar aqui."

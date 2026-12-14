@@ -155,32 +155,9 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Quero falar com a Amoda sobre
   <UPage>
     <UPageBody class="mx-auto max-w-4xl sm:px-6 lg:px-8">
       <section
-        class="overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50 p-5 shadow-sm sm:p-8"
+        class="px-2 sm:px-0"
       >
-        <div class="flex flex-wrap gap-2">
-          <UBadge
-            color="primary"
-            variant="soft"
-          >
-            Sem pagamento online
-          </UBadge>
-
-          <UBadge
-            color="primary"
-            variant="soft"
-          >
-            Experimenta antes
-          </UBadge>
-
-          <UBadge
-            color="primary"
-            variant="soft"
-          >
-            Fácil pelo WhatsApp
-          </UBadge>
-        </div>
-
-        <h1 class="mt-5 heading-page">
+        <h1 class="heading-page">
           Escolhe online. Experimenta antes de pagar.
         </h1>
 
@@ -264,7 +241,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Quero falar com a Amoda sobre
               class="flex gap-3 rounded-2xl border border-neutral-100 bg-white p-4"
             >
               <div
-                class="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-white"
+                class="flex size-8 shrink-0 items-center justify-center rounded-full bg-inverted text-sm font-medium text-inverted"
                 v-text="stepIndex + 1"
               />
 
@@ -296,7 +273,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Quero falar com a Amoda sobre
       </section>
 
       <section class="mt-5 sm:mt-6">
-        <UCard class="border-primary/20 bg-primary/5">
+        <UCard class="border-neutral-200 bg-neutral-50">
           <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 class="heading-block">
@@ -310,7 +287,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Quero falar com a Amoda sobre
 
             <UButton
               :to="pickupPointsTo"
-              color="primary"
+              variant="outline"
               size="lg"
               class="w-full justify-center sm:w-auto"
             >

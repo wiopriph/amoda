@@ -98,7 +98,7 @@ useHead(() => ({
 <template>
   <UPage>
     <UPageBody class="mx-auto mt-4 max-w-6xl space-y-6 sm:mt-8 sm:px-6 lg:px-8">
-      <section class="overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50 p-4 shadow-sm sm:p-8">
+      <section class="px-2 sm:px-0">
         <nav
           aria-label="Breadcrumb"
           class="flex items-center gap-1 text-xs text-dimmed sm:text-sm"

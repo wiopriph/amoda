@@ -101,7 +101,7 @@ const goTo = (path: string) => clearError({ redirect: path });
             </div>
 
             <!-- На мобилке фото первым — компактный широкий кадр вместо квадрата внизу -->
-            <div class="order-first overflow-hidden rounded-3xl bg-pink-50 lg:order-none">
+            <div class="order-first overflow-hidden rounded-2xl bg-neutral-100 lg:order-none">
               <img
                 src="/404-look.webp"
                 alt="Cabide amoda com um vestido desenhado a tracejado e uma etiqueta 404"
