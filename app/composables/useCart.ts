@@ -183,13 +183,13 @@ export function useCart() {
       return;
     }
 
-    if (initPromise) {
+    if (import.meta.client && initPromise) {
       return initPromise;
     }
 
     sessionId.value = sid || currentSessionId();
 
-    initPromise = (async () => {
+    const pendingInit = (async () => {
       if (!sessionId.value) {
         isLoading.value = false;
         initialized.value = true;
@@ -210,7 +210,12 @@ export function useCart() {
       }
     })();
 
-    return initPromise;
+    // На сервере модуль общий для всех запросов: чужой промис оставил бы корзину этого запроса пустой
+    if (import.meta.client) {
+      initPromise = pendingInit;
+    }
+
+    return pendingInit;
   };
 
   const toCartGa4Item = (item: CartItem, quantity: number) =>
