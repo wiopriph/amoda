@@ -21,7 +21,7 @@ const CART_ROUTE = { name: 'cart' } as const;
 </script>
 
 <template>
-  <div class="fixed bottom-0 left-0 right-0 z-40 border-t border-neutral-200 bg-white px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-2.5 shadow-[0_-8px_24px_rgba(0,0,0,0.06)] sm:hidden">
+  <div class="page-action-bar-phone fixed bottom-0 left-0 right-0 z-40 border-t border-neutral-200 bg-white px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-2.5 shadow-[0_-8px_24px_rgba(0,0,0,0.06)] sm:hidden">
     <div class="mb-2 flex items-baseline justify-between gap-3 px-1">
       <div
         class="text-lg price"

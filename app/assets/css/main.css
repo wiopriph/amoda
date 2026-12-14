@@ -33,6 +33,19 @@
   }
 }
 
+/* Нижняя панель страницы закрывала бы конец подвала: запас получает подвал, а не страница */
+@media (width < 64rem) {
+  body:has(.page-action-bar) footer {
+    padding-bottom: 4.5rem;
+  }
+}
+
+@media (width < 40rem) {
+  body:has(.page-action-bar-phone) footer {
+    padding-bottom: 8rem;
+  }
+}
+
 @layer base {
   body {
     letter-spacing: 0.01em;

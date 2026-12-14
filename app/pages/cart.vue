@@ -170,7 +170,7 @@ watchCartCoupon();
       </UEmpty>
 
       <template v-else>
-        <div class="mt-4 grid gap-8 pb-24 lg:grid-cols-[1fr_360px] lg:items-start lg:gap-12 lg:pb-0">
+        <div class="mt-4 grid gap-8 lg:grid-cols-[1fr_360px] lg:items-start lg:gap-12">
           <ul class="divide-y divide-neutral-100 border-y border-neutral-100">
             <li
               v-for="cartItem in cartItems"
@@ -343,7 +343,7 @@ watchCartCoupon();
           </aside>
         </div>
 
-        <div class="fixed bottom-(--app-tabbar-height) left-0 right-0 z-40 border-t border-neutral-200 bg-white px-3 py-2.5 shadow-[0_-8px_24px_rgba(0,0,0,0.06)] lg:hidden">
+        <div class="page-action-bar fixed bottom-(--app-tabbar-height) left-0 right-0 z-40 border-t border-neutral-200 bg-white px-3 py-2.5 shadow-[0_-8px_24px_rgba(0,0,0,0.06)] lg:hidden">
           <div class="flex items-center gap-3">
             <div class="min-w-0">
               <div class="text-xs text-muted">

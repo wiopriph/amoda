@@ -62,12 +62,12 @@ const welcomeText = computed(() => {
 <template>
   <div
     v-if="isAccountUser && applied"
-    class="flex items-center justify-between gap-3 text-sm text-primary"
+    class="flex items-center justify-between gap-3 text-sm"
   >
-    <span class="flex min-w-0 items-center gap-2">
+    <span class="flex min-w-0 items-center gap-2 text-muted">
       <UIcon
         name="i-lucide-ticket"
-        class="size-4 shrink-0"
+        class="size-4 shrink-0 text-primary"
       />
 
       <span class="truncate">{{ applied.code }} · −{{ couponLabel(applied) }}</span>
@@ -75,7 +75,7 @@ const welcomeText = computed(() => {
 
     <span class="flex shrink-0 items-center gap-1">
       <span
-        class="font-semibold"
+        class="text-highlighted"
         v-text="`−${formatPrice(discount)}`"
       />
 
@@ -120,7 +120,7 @@ const welcomeText = computed(() => {
         <UButton
           :loading="isChecking"
           :disabled="!input.trim()"
-          variant="soft"
+          variant="outline"
           size="lg"
           @click="apply"
         >

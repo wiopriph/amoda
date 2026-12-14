@@ -6,6 +6,7 @@ import { formatPrice } from '~/utils/formatPrice';
 import { makeGa4Item } from '~/utils/ga4';
 import { colorLabel } from '#shared/constants/colors';
 import { formatAoPhone } from '#shared/utils/phone';
+import { smallImageUrl } from '~/utils/productImages';
 import { formatOpeningStatus, getOpeningStatus, resolveOfficeMapUrl, toTelHref } from '#shared/utils/openingHours';
 
 
@@ -351,7 +352,7 @@ const submitCheckout = async () => {
   <UPage>
     <UPageBody
       :ui="{ base: 'space-y-0' }"
-      class="mx-auto max-w-6xl px-2 pb-28 sm:px-6 lg:px-8 lg:pb-16"
+      class="mx-auto max-w-6xl px-2 pb-10 sm:px-6 lg:px-8 lg:pb-16"
     >
       <div>
         <h1 class="heading-page">
@@ -562,9 +563,17 @@ const submitCheckout = async () => {
               <li
                 v-for="cartItem in items"
                 :key="cartItem.key"
-                class="flex items-start justify-between gap-4 py-3"
+                class="flex items-start gap-3 py-3"
               >
-                <div class="min-w-0">
+                <NuxtImg
+                  :src="smallImageUrl(cartItem.image) || '/placeholder.webp'"
+                  :alt="cartItem.productName"
+                  width="48"
+                  height="64"
+                  class="h-16 w-12 shrink-0 rounded-md bg-neutral-100 object-cover object-top"
+                />
+
+                <div class="min-w-0 flex-1">
                   <div
                     class="text-sm leading-snug text-highlighted"
                     v-text="cartItem.productName"
@@ -631,10 +640,6 @@ const submitCheckout = async () => {
                 v-text="formatPrice(discountedTotal)"
               />
             </div>
-
-            <p class="mt-2 text-xs leading-5 text-muted">
-              Experimenta primeiro. Paga apenas o que decidires levar.
-            </p>
           </div>
 
           <div class="hidden lg:block">
@@ -651,7 +656,7 @@ const submitCheckout = async () => {
             </UButton>
 
             <p class="mt-2 text-center text-xs text-muted">
-              Sem pagamento agora
+              Sem pagamento agora. Pagas só o que decidires levar.
             </p>
           </div>
 
@@ -662,7 +667,7 @@ const submitCheckout = async () => {
         </aside>
       </UForm>
 
-      <div class="fixed inset-x-0 bottom-0 z-40 border-t border-neutral-200 bg-white px-3 pb-[calc(0.625rem+env(safe-area-inset-bottom))] pt-2.5 shadow-[0_-8px_24px_rgba(0,0,0,0.06)] lg:hidden">
+      <div class="page-action-bar fixed inset-x-0 bottom-0 z-40 border-t border-neutral-200 bg-white px-3 pb-[calc(0.625rem+env(safe-area-inset-bottom))] pt-2.5 shadow-[0_-8px_24px_rgba(0,0,0,0.06)] lg:hidden">
         <div class="mx-auto flex max-w-6xl items-center gap-3">
           <div class="min-w-0">
             <div class="text-xs text-muted">

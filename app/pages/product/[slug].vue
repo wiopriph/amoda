@@ -473,7 +473,7 @@ useHead(() => ({
 
 <template>
   <UPage>
-    <UPageBody class="mx-auto mt-1 max-w-6xl pb-32 sm:px-6 sm:pb-0 md:mt-8 lg:px-8">
+    <UPageBody class="mx-auto mt-1 max-w-6xl sm:px-6 md:mt-8 lg:px-8">
       <button
         type="button"
         class="mb-1 flex min-h-11 items-center gap-1.5 px-2 text-sm text-toned md:hidden"
