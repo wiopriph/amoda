@@ -132,7 +132,7 @@ const welcomeText = computed(() => {
 
   <div
     v-else-if="!isAccountUser"
-    class="rounded-xl border border-primary/15 bg-white/80 p-3"
+    class="rounded-lg border border-neutral-200 bg-white p-3"
   >
     <div class="flex items-start gap-2">
       <UIcon
@@ -142,7 +142,7 @@ const welcomeText = computed(() => {
 
       <div class="min-w-0 text-sm leading-5">
         <div
-          class="font-semibold text-highlighted"
+          class="font-medium text-highlighted"
           v-text="welcomeText"
         />
 
@@ -154,7 +154,7 @@ const welcomeText = computed(() => {
 
     <UButton
       :to="{ name: 'entrar', query: { redirected_from: props.redirectTo } }"
-      variant="soft"
+      variant="outline"
       size="sm"
       class="mt-3 w-full justify-center"
     >

@@ -38,12 +38,12 @@ const { trackBeginCheckout } = useAnalyticsEvent();
 
 const totalCount = computed(() => cartItems.value.reduce((total, cartItem) => total + cartItem.qty, 0));
 
-const isHowItWorksOpen = ref(false);
-
 const getProductTo = (cartItem: any) => ({
   name: 'product-slug',
   params: { slug: cartItem.slug },
 });
+
+const stockLimitText = (cartItem: any) => (cartItem.stock === 1 ? 'Última unidade disponível' : `Só restam ${cartItem.stock} unidades`);
 
 const isAtStockLimit = (cartItem: any) => cartItem.stock !== null && cartItem.qty >= cartItem.stock;
 
@@ -123,8 +123,7 @@ const removeWithUndo = async (cartItem: any) => {
     color: 'neutral',
     actions: [{
       label: 'Anular',
-      color: 'primary',
-      variant: 'soft',
+      variant: 'outline',
       onClick: () => {
         addToCart(
           { id: snapshot.productId, slug: snapshot.slug, title: snapshot.productName, images: snapshot.image ? [{ url: snapshot.image }] : [] },
@@ -146,327 +145,224 @@ watchCartCoupon();
   <UPage>
     <UPageBody
       :ui="{ base: 'space-y-0' }"
-      class="mx-auto max-w-6xl sm:px-6 lg:px-8"
+      class="mx-auto max-w-6xl px-2 sm:px-6 lg:px-8"
     >
-      <div>
-        <h1 class="heading-page">
-          A tua escolha
-        </h1>
+      <h1 class="heading-page">
+        A tua escolha
+      </h1>
 
-        <p class="mt-1 text-sm text-muted sm:text-base">
-          Experimenta primeiro. Paga só o que levares.
-        </p>
-      </div>
-
-      <section
+      <UEmpty
         v-if="!cartItems.length"
-        class="mt-5"
+        class="mt-6"
+        icon="i-heroicons-shopping-bag"
+        title="A tua escolha está vazia"
+        description="Escolhe algumas peças para experimentar. Não precisas de pagar agora."
       >
-        <UCard>
-          <div class="flex flex-col items-center py-10 text-center">
-            <div class="flex size-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-              <UIcon
-                name="i-lucide-shopping-bag"
-                class="size-7"
-              />
-            </div>
-
-            <h2 class="mt-4 heading-title">
-              A tua escolha está vazia
-            </h2>
-
-            <p class="mt-2 max-w-sm text-sm leading-6 text-muted">
-              Escolhe algumas peças para experimentar. Não precisas de pagar agora.
-            </p>
-
-            <UButton
-              :to="{ name: 'index' }"
-              color="primary"
-              size="lg"
-              class="mt-5 justify-center"
-            >
-              Ver produtos
-            </UButton>
-          </div>
-        </UCard>
-      </section>
+        <template #actions>
+          <UButton
+            :to="{ name: 'products' }"
+            color="primary"
+            size="lg"
+          >
+            Ver produtos
+          </UButton>
+        </template>
+      </UEmpty>
 
       <template v-else>
-        <div class="mt-5 grid gap-5 lg:grid-cols-[1fr_360px] lg:items-start">
-          <section class="space-y-3">
-            <UCard
+        <div class="mt-4 grid gap-8 pb-24 lg:grid-cols-[1fr_360px] lg:items-start lg:gap-12 lg:pb-0">
+          <ul class="divide-y divide-neutral-100 border-y border-neutral-100">
+            <li
               v-for="cartItem in cartItems"
               :key="cartItem.key"
+              class="flex gap-3 py-4 sm:gap-4"
             >
-              <div class="flex gap-3 sm:gap-4">
-                <NuxtLink
-                  :to="getProductTo(cartItem)"
-                  class="shrink-0"
-                >
-                  <NuxtImg
-                    :src="smallImageUrl(cartItem.image) || '/placeholder.webp'"
-                    :alt="cartItem.productName"
-                    width="96"
-                    height="120"
-                    class="h-24 w-20 rounded-2xl object-cover sm:h-28 sm:w-24"
-                  />
-                </NuxtLink>
+              <NuxtLink
+                :to="getProductTo(cartItem)"
+                class="shrink-0"
+              >
+                <NuxtImg
+                  :src="smallImageUrl(cartItem.image) || '/placeholder.webp'"
+                  :alt="cartItem.productName"
+                  width="96"
+                  height="128"
+                  class="h-28 w-21 rounded-lg bg-neutral-100 object-cover object-top sm:h-32 sm:w-24"
+                />
+              </NuxtLink>
 
-                <div class="min-w-0 flex-1">
+              <div class="flex min-w-0 flex-1 flex-col">
+                <div class="flex items-start justify-between gap-3">
                   <NuxtLink
                     :to="getProductTo(cartItem)"
-                    class="line-clamp-2 text-sm font-bold text-highlighted hover:text-primary sm:text-base"
+                    class="line-clamp-2 text-sm text-highlighted sm:text-base"
                   >
                     {{ cartItem.productName }}
                   </NuxtLink>
 
-                  <div class="mt-2 flex items-center gap-1.5 text-xs text-muted sm:text-sm">
-                    <ColorSwatch
-                      v-if="cartItem.variantLabel"
-                      :color="cartItem.variantLabel"
-                      :size="14"
+                  <button
+                    type="button"
+                    :aria-label="`Remover ${cartItem.productName}`"
+                    class="-mr-2 -mt-2 flex size-9 shrink-0 items-center justify-center rounded-full text-dimmed transition hover:text-highlighted"
+                    @click="removeWithUndo(cartItem)"
+                  >
+                    <UIcon
+                      name="i-lucide-x"
+                      class="size-4"
                     />
-
-                    <span v-text="variantLine(cartItem) || '—'" />
-                  </div>
-
-                  <div class="mt-3 flex min-w-0 flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-                    <div>
-                      <div
-                        class="flex items-center gap-2"
-                        role="group"
-                        aria-label="Quantidade"
-                      >
-                        <UButton
-                          :disabled="cartItem.qty <= 1"
-                          size="lg"
-                          variant="outline"
-                          aria-label="Diminuir quantidade"
-                          @click="decrement(cartItem.key)"
-                        >
-                          −
-                        </UButton>
-
-                        <div
-                          class="w-10 text-center text-base font-bold text-highlighted sm:w-12"
-                          aria-live="polite"
-                          v-text="cartItem.qty"
-                        />
-
-                        <UButton
-                          :disabled="isAtStockLimit(cartItem)"
-                          size="lg"
-                          variant="outline"
-                          aria-label="Aumentar quantidade"
-                          @click="increment(cartItem.key)"
-                        >
-                          +
-                        </UButton>
-                      </div>
-
-                      <p
-                        class="mt-1 min-h-4 text-xs text-amber-600"
-                        aria-live="polite"
-                      >
-                        <template v-if="isAtStockLimit(cartItem)">
-                          {{ cartItem.stock === 1 ? 'Última unidade disponível' : `Só restam ${cartItem.stock} unidades` }}
-                        </template>
-                      </p>
-                    </div>
-
-                    <div class="flex min-w-0 items-center justify-between gap-3 sm:block sm:text-right">
-                      <div
-                        class="text-base price sm:text-lg"
-                        v-text="formatPrice(cartItem.price * cartItem.qty)"
-                      />
-
-                      <UButton
-                        variant="ghost"
-                        size="xs"
-                        color="neutral"
-                        class="mt-0 shrink-0 px-0 text-muted hover:text-red-600 sm:mt-1"
-                        @click="removeWithUndo(cartItem)"
-                      >
-                        Remover
-                      </UButton>
-                    </div>
-                  </div>
+                  </button>
                 </div>
-              </div>
-            </UCard>
-          </section>
 
-          <aside>
-            <div class="sticky top-24 space-y-4">
-              <UCard class="border-primary/20 bg-primary/5 hidden lg:block">
-                <h2 class="heading-block">
-                  Resumo do pedido
-                </h2>
-
-                <div class="mt-4 space-y-3">
-                  <div class="flex justify-between text-sm">
-                    <span
-                      class="text-muted"
-                      v-text="`Artigos (${totalCount})`"
-                    />
-
-                    <span
-                      class="text-highlighted"
-                      v-text="formatPrice(totalKz)"
-                    />
-                  </div>
-
-                  <CheckoutCouponLine
-                    redirectTo="/cart"
-                    :total="totalKz"
+                <div class="mt-1 flex items-center gap-1.5 text-xs text-muted sm:text-sm">
+                  <ColorSwatch
+                    v-if="cartItem.variantLabel"
+                    :color="cartItem.variantLabel"
+                    :size="12"
                   />
 
-                  <div class="flex justify-between gap-4 border-t border-primary/10 pt-3">
-                    <span class="text-sm font-semibold text-highlighted">
-                      Total se levares tudo
-                    </span>
+                  <span v-text="variantLine(cartItem) || '—'" />
+                </div>
 
-                    <span
-                      class="text-lg price"
-                      v-text="formatPrice(totalWithCoupon)"
-                    />
-                  </div>
-
-                  <p class="text-xs leading-5 text-muted">
-                    No próximo passo, escolhes entrega ou recolha.
-                  </p>
-
-                  <UAlert
-                    v-if="cartError"
-                    color="warning"
-                    variant="soft"
-                    icon="i-lucide-cloud-off"
-                    description="Não foi possível atualizar a escolha. Tente novamente."
+                <div class="mt-auto flex items-end justify-between gap-3 pt-3">
+                  <QuantityStepper
+                    :quantity="cartItem.qty"
+                    :canIncrement="!isAtStockLimit(cartItem)"
+                    :canDecrement="cartItem.qty > 1"
+                    @increment="increment(cartItem.key)"
+                    @decrement="decrement(cartItem.key)"
                   />
 
                   <div
-                    v-else-if="isCartPending"
-                    class="flex items-center gap-2 text-xs text-muted"
-                  >
-                    <UIcon
-                      name="i-lucide-loader-2"
-                      class="size-4 animate-spin"
-                    />
-
-                    <span>A guardar escolha...</span>
-                  </div>
+                    class="text-base price"
+                    v-text="formatPrice(cartItem.price * cartItem.qty)"
+                  />
                 </div>
 
-                <UButton
-                  :disabled="!cartItems.length"
-                  size="xl"
-                  color="primary"
-                  icon="i-lucide-shopping-bag"
-                  class="mt-5 w-full justify-center"
-                  @click="openCheckout"
-                >
-                  Continuar para o pedido
-                </UButton>
-
-                <p class="mt-2 text-center text-xs text-muted">
-                  Sem pagamento agora
-                </p>
-
-                <UButton
-                  :to="whatsappHref"
-                  :disabled="!cartItems.length"
-                  variant="link"
-                  color="neutral"
-                  size="sm"
-                  icon="i-simple-icons-whatsapp"
-                  class="mt-2 w-full justify-center"
-                  target="_blank"
-                  @click="trackCheckoutIntent"
-                >
-                  Prefiro enviar pelo WhatsApp
-                </UButton>
-              </UCard>
-
-              <UCard :ui="{ body: 'py-4 sm:py-4' }">
-                <button
-                  type="button"
-                  class="flex w-full items-center justify-between gap-3 text-left text-sm font-semibold text-highlighted"
-                  :aria-expanded="isHowItWorksOpen"
-                  @click="isHowItWorksOpen = !isHowItWorksOpen"
-                >
-                  Como funciona a prova?
-
-                  <UIcon
-                    :name="isHowItWorksOpen ? 'i-lucide-chevron-up' : 'i-lucide-chevron-down'"
-                    class="size-4 shrink-0 text-muted"
-                  />
-                </button>
-
                 <p
-                  v-if="isHowItWorksOpen"
-                  class="mt-2 text-sm leading-6 text-muted"
+                  v-if="isAtStockLimit(cartItem)"
+                  class="mt-1.5 text-xs text-muted"
+                  aria-live="polite"
+                  v-text="stockLimitText(cartItem)"
+                />
+              </div>
+            </li>
+          </ul>
+
+          <aside class="space-y-5 lg:sticky lg:top-(--app-header-offset) lg:pt-4">
+            <div>
+              <h2 class="heading-block">
+                Resumo do pedido
+              </h2>
+
+              <div class="mt-4 space-y-3">
+                <div class="flex justify-between text-sm">
+                  <span
+                    class="text-muted"
+                    v-text="`Artigos (${totalCount})`"
+                  />
+
+                  <span
+                    class="text-highlighted"
+                    v-text="formatPrice(totalKz)"
+                  />
+                </div>
+
+                <CheckoutCouponLine
+                  redirectTo="/cart"
+                  :total="totalKz"
+                />
+
+                <div class="flex items-baseline justify-between gap-4 border-t border-neutral-100 pt-3">
+                  <span class="text-sm font-medium text-highlighted">
+                    Total se levares tudo
+                  </span>
+
+                  <span
+                    class="text-lg price"
+                    v-text="formatPrice(totalWithCoupon)"
+                  />
+                </div>
+
+                <UAlert
+                  v-if="cartError"
+                  color="warning"
+                  variant="soft"
+                  icon="i-lucide-cloud-off"
+                  description="Não foi possível atualizar a escolha. Tenta novamente."
+                />
+
+                <div
+                  v-else-if="isCartPending"
+                  class="flex items-center gap-2 text-xs text-muted"
                 >
-                  Experimenta em casa ou no showroom e paga apenas pelas peças que decidires levar.
-                </p>
-              </UCard>
+                  <UIcon
+                    name="i-lucide-loader-2"
+                    class="size-4 animate-spin"
+                  />
+
+                  <span>A guardar escolha...</span>
+                </div>
+              </div>
+
+              <UButton
+                size="xl"
+                color="primary"
+                class="mt-5 hidden w-full justify-center lg:flex"
+                @click="openCheckout"
+              >
+                Continuar para o pedido
+              </UButton>
+
+              <p class="mt-2 hidden text-center text-xs text-muted lg:block">
+                Sem pagamento agora. No próximo passo escolhes entrega ou recolha.
+              </p>
             </div>
+
+            <ProductPromise />
+
+            <a
+              :href="whatsappHref"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex items-center gap-3 border-y border-neutral-100 py-3"
+              @click="trackCheckoutIntent"
+            >
+              <UIcon
+                name="i-simple-icons-whatsapp"
+                class="size-5 shrink-0 text-success"
+              />
+
+              <span class="min-w-0 flex-1 text-sm text-highlighted">
+                Prefiro enviar pelo WhatsApp
+              </span>
+
+              <UIcon
+                name="i-lucide-chevron-right"
+                class="size-4 shrink-0 text-dimmed transition group-hover:translate-x-0.5 group-hover:text-highlighted"
+              />
+            </a>
           </aside>
         </div>
 
-        <div class="fixed bottom-(--app-tabbar-height) left-0 right-0 z-40 border-t border-neutral-200 bg-white p-3 shadow-[0_-8px_24px_rgba(0,0,0,0.06)] lg:hidden">
-          <div class="mx-auto max-w-5xl">
-            <div class="mb-2 flex items-center justify-between gap-3">
-              <div>
-                <div class="text-xs text-muted">
-                  Total se levares tudo
-                </div>
-
-                <div
-                  class="text-lg price"
-                  v-text="formatPrice(totalWithCoupon)"
-                />
+        <div class="fixed bottom-(--app-tabbar-height) left-0 right-0 z-40 border-t border-neutral-200 bg-white px-3 py-2.5 shadow-[0_-8px_24px_rgba(0,0,0,0.06)] lg:hidden">
+          <div class="flex items-center gap-3">
+            <div class="min-w-0">
+              <div class="text-xs text-muted">
+                Total · sem pagamento agora
               </div>
 
               <div
-                class="text-right text-xs leading-5 text-muted"
-                v-text="`Artigos (${totalCount})`"
-              />
-            </div>
-
-            <div class="mb-2">
-              <CheckoutCouponLine
-                redirectTo="/cart"
-                :total="totalKz"
+                class="text-lg price"
+                v-text="formatPrice(totalWithCoupon)"
               />
             </div>
 
             <UButton
-              :disabled="!cartItems.length"
               size="xl"
               color="primary"
-              icon="i-lucide-shopping-bag"
-              class="w-full justify-center"
+              class="ml-auto shrink-0 justify-center"
               @click="openCheckout"
             >
-              Continuar para o pedido
-            </UButton>
-
-            <p class="mt-1 text-center text-xs text-muted">
-              Sem pagamento agora
-            </p>
-
-            <UButton
-              :to="whatsappHref"
-              :disabled="!cartItems.length"
-              variant="link"
-              color="neutral"
-              size="sm"
-              icon="i-simple-icons-whatsapp"
-              class="mt-1 w-full justify-center"
-              target="_blank"
-              @click="trackCheckoutIntent"
-            >
-              Prefiro enviar pelo WhatsApp
+              Continuar
             </UButton>
           </div>
         </div>

@@ -227,6 +227,9 @@ watch(() => checkoutForm.phone, () => {
 
 const isSubmitting = ref(false);
 
+// Пока гостья не вошла по SMS, розовой остаётся кнопка входа, а не отправка заказа
+const isAwaitingLogin = computed(() => !isAccountUser.value && contactMode.value === 'login');
+
 const totalCount = computed(() => items.value.reduce((total, cartItem) => total + cartItem.qty, 0));
 
 const itemVariantLabel = (cartItem: any) =>
@@ -348,7 +351,7 @@ const submitCheckout = async () => {
   <UPage>
     <UPageBody
       :ui="{ base: 'space-y-0' }"
-      class="mx-auto max-w-6xl pb-28 sm:px-6 lg:px-8 lg:pb-16"
+      class="mx-auto max-w-6xl px-2 pb-28 sm:px-6 lg:px-8 lg:pb-16"
     >
       <div>
         <h1 class="heading-page">
@@ -362,11 +365,11 @@ const submitCheckout = async () => {
 
       <UForm
         id="checkout-form"
-        class="mt-5 grid gap-5 lg:grid-cols-[1fr_360px] lg:items-start"
+        class="mt-6 grid gap-8 lg:grid-cols-[1fr_360px] lg:items-start lg:gap-12"
         @submit.prevent="submitCheckout"
       >
-        <div class="grid gap-5">
-          <UCard>
+        <div class="grid gap-8">
+          <section>
             <h2 class="heading-block">
               O teu contacto
             </h2>
@@ -375,7 +378,7 @@ const submitCheckout = async () => {
               v-if="isAccountUser && verifiedPhone"
               class="mt-4 flex items-center gap-3"
             >
-              <div class="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+              <div class="flex size-12 shrink-0 items-center justify-center rounded-full bg-neutral-100 text-highlighted">
                 <UIcon
                   name="i-lucide-user-round"
                   class="size-5"
@@ -385,7 +388,7 @@ const submitCheckout = async () => {
               <div class="min-w-0">
                 <div
                   v-if="checkoutForm.name"
-                  class="font-semibold text-highlighted"
+                  class="font-medium text-highlighted"
                   v-text="checkoutForm.name"
                 />
 
@@ -397,47 +400,16 @@ const submitCheckout = async () => {
             </div>
 
             <template v-else>
-              <div
-                role="radiogroup"
-                class="mt-4 grid gap-3 sm:grid-cols-2"
-              >
-                <button
-                  v-for="option in contactOptions"
-                  :key="option.value"
-                  :aria-checked="contactMode === option.value"
-                  :class="contactMode === option.value ? 'border-primary/40 bg-primary/5' : 'border-neutral-100 hover:border-primary/30 hover:bg-primary/5'"
-                  type="button"
-                  role="radio"
-                  class="flex items-start gap-3 rounded-2xl border bg-white p-4 text-left transition"
-                  @click="contactMode = option.value"
-                >
-                  <span
-                    :class="contactMode === option.value ? 'border-primary' : 'border-neutral-300'"
-                    class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border-2"
-                  >
-                    <span
-                      v-if="contactMode === option.value"
-                      class="size-2.5 rounded-full bg-primary"
-                    />
-                  </span>
-
-                  <span class="min-w-0">
-                    <span
-                      class="block font-bold text-highlighted"
-                      v-text="option.label"
-                    />
-
-                    <span
-                      class="mt-0.5 block text-sm text-muted"
-                      v-text="option.hint"
-                    />
-                  </span>
-                </button>
-              </div>
+              <CheckoutOptionGroup
+                v-model="contactMode"
+                :options="contactOptions"
+                ariaLabel="Como queres continuar"
+                class="mt-4"
+              />
 
               <div
                 v-if="contactMode === 'login'"
-                class="mt-4 rounded-2xl border border-primary/15 bg-primary/5 p-4"
+                class="mt-4 rounded-lg bg-neutral-50 p-4"
               >
                 <AuthPhoneLogin
                   compact
@@ -484,56 +456,25 @@ const submitCheckout = async () => {
                 </p>
               </div>
             </template>
-          </UCard>
+          </section>
 
-          <UCard>
+          <section>
             <h2 class="heading-block">
               Como queres receber?
             </h2>
 
-            <div
-              role="radiogroup"
-              class="mt-4 grid gap-3 sm:grid-cols-2"
-            >
-              <button
-                v-for="option in deliveryOptions"
-                :key="option.value"
-                :aria-checked="deliveryMode === option.value"
-                :class="deliveryMode === option.value ? 'border-primary/40 bg-primary/5' : 'border-neutral-100 hover:border-primary/30 hover:bg-primary/5'"
-                type="button"
-                role="radio"
-                class="flex items-start gap-3 rounded-2xl border bg-white p-4 text-left transition"
-                @click="deliveryMode = option.value"
-              >
-                <span
-                  :class="deliveryMode === option.value ? 'border-primary' : 'border-neutral-300'"
-                  class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border-2"
-                >
-                  <span
-                    v-if="deliveryMode === option.value"
-                    class="size-2.5 rounded-full bg-primary"
-                  />
-                </span>
-
-                <span class="min-w-0">
-                  <span
-                    class="block font-bold text-highlighted"
-                    v-text="option.label"
-                  />
-
-                  <span
-                    class="mt-0.5 block text-sm text-muted"
-                    v-text="option.hint"
-                  />
-                </span>
-              </button>
-            </div>
+            <CheckoutOptionGroup
+              v-model="deliveryMode"
+              :options="deliveryOptions"
+              ariaLabel="Como queres receber"
+              class="mt-4"
+            />
 
             <div
               v-if="deliveryMode === 'showroom' && showroomInfo"
-              class="mt-4 space-y-3 rounded-2xl border border-primary/15 bg-primary/5 p-4"
+              class="mt-4 space-y-3 rounded-lg bg-neutral-50 p-4"
             >
-              <div class="font-bold text-highlighted">
+              <div class="text-sm font-medium text-highlighted">
                 Showroom · {{ showroomInfo.name }}
               </div>
 
@@ -562,7 +503,7 @@ const submitCheckout = async () => {
                   v-if="showroomInfo.mapUrl"
                   :to="showroomInfo.mapUrl"
                   target="_blank"
-                  variant="soft"
+                  variant="outline"
                   icon="i-lucide-map-pin"
                 >
                   Abrir no Google Maps
@@ -571,8 +512,7 @@ const submitCheckout = async () => {
                 <UButton
                   v-if="showroomInfo.telHref"
                   :to="showroomInfo.telHref"
-                  variant="soft"
-                  color="neutral"
+                  variant="outline"
                   icon="i-lucide-phone"
                 >
                   Ligar
@@ -582,9 +522,9 @@ const submitCheckout = async () => {
 
             <div
               v-else-if="deliveryMode === 'delivery'"
-              class="mt-4 space-y-2 rounded-2xl border border-primary/15 bg-primary/5 p-4"
+              class="mt-4 space-y-2 rounded-lg bg-neutral-50 p-4"
             >
-              <div class="font-bold text-highlighted">
+              <div class="text-sm font-medium text-highlighted">
                 Entrega na tua morada
               </div>
 
@@ -592,9 +532,9 @@ const submitCheckout = async () => {
                 A morada, a data e a taxa de entrega são combinadas após o pedido. A taxa não está incluída no valor dos artigos.
               </p>
             </div>
-          </UCard>
+          </section>
 
-          <UCard :ui="{ body: isItemsOpen ? '' : 'py-4 sm:py-4' }">
+          <section class="border-y border-neutral-100 py-4">
             <button
               type="button"
               class="flex w-full items-center justify-between gap-3 text-left"
@@ -605,7 +545,7 @@ const submitCheckout = async () => {
                 Artigos do pedido · {{ totalCount }}
               </span>
 
-              <span class="flex items-center gap-1 text-sm font-medium text-primary">
+              <span class="flex items-center gap-1 text-sm text-muted">
                 {{ isItemsOpen ? 'Ocultar' : 'Ver artigos' }}
 
                 <UIcon
@@ -626,7 +566,7 @@ const submitCheckout = async () => {
               >
                 <div class="min-w-0">
                   <div
-                    class="font-medium leading-snug text-highlighted"
+                    class="text-sm leading-snug text-highlighted"
                     v-text="cartItem.productName"
                   />
 
@@ -636,15 +576,15 @@ const submitCheckout = async () => {
                 </div>
 
                 <span
-                  class="shrink-0 font-semibold text-highlighted"
+                  class="shrink-0 text-sm price"
                   v-text="formatPrice(cartItem.price * cartItem.qty)"
                 />
               </li>
             </ul>
-          </UCard>
+          </section>
         </div>
 
-        <UCard class="border-primary/20 bg-primary/5 lg:sticky lg:top-24">
+        <aside class="rounded-lg bg-neutral-50 p-5 lg:sticky lg:top-(--app-header-offset)">
           <h2 class="heading-block">
             Resumo do pedido
           </h2>
@@ -680,9 +620,9 @@ const submitCheckout = async () => {
             />
           </div>
 
-          <div class="mt-4 border-t border-primary/10 pt-4">
+          <div class="mt-4 border-t border-neutral-200 pt-4">
             <div class="flex items-baseline justify-between gap-4">
-              <span class="text-sm font-semibold text-highlighted">
+              <span class="text-sm font-medium text-highlighted">
                 Total se ficares com tudo
               </span>
 
@@ -702,7 +642,8 @@ const submitCheckout = async () => {
               :loading="isSubmitting"
               :disabled="!items.length"
               type="submit"
-              color="primary"
+              :color="isAwaitingLogin ? 'neutral' : 'primary'"
+              :variant="isAwaitingLogin ? 'outline' : 'solid'"
               size="xl"
               class="mt-4 w-full justify-center"
             >
@@ -714,18 +655,18 @@ const submitCheckout = async () => {
             </p>
           </div>
 
-          <p class="mt-4 border-t border-primary/10 pt-4 text-xs leading-5 text-muted">
+          <p class="mt-4 border-t border-neutral-200 pt-4 text-xs leading-5 text-muted">
             <strong class="text-highlighted">E depois?</strong>
             Recebes a confirmação por SMS e acompanhas o pedido na tua conta. Se precisares, falamos pelo WhatsApp.
           </p>
-        </UCard>
+        </aside>
       </UForm>
 
-      <div class="fixed inset-x-0 bottom-0 z-40 border-t border-neutral-100 bg-white/95 p-3 backdrop-blur lg:hidden">
+      <div class="fixed inset-x-0 bottom-0 z-40 border-t border-neutral-200 bg-white px-3 pb-[calc(0.625rem+env(safe-area-inset-bottom))] pt-2.5 shadow-[0_-8px_24px_rgba(0,0,0,0.06)] lg:hidden">
         <div class="mx-auto flex max-w-6xl items-center gap-3">
           <div class="min-w-0">
             <div class="text-xs text-muted">
-              Total dos artigos
+              Total · sem pagamento agora
             </div>
 
             <div
@@ -739,7 +680,8 @@ const submitCheckout = async () => {
             :disabled="!items.length"
             type="submit"
             form="checkout-form"
-            color="primary"
+            :color="isAwaitingLogin ? 'neutral' : 'primary'"
+            :variant="isAwaitingLogin ? 'outline' : 'solid'"
             size="xl"
             class="ml-auto justify-center"
           >
