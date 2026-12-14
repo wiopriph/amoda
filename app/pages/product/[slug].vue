@@ -580,30 +580,28 @@ useHead(() => ({
             />
 
             <div class="hidden space-y-3 sm:block">
-              <template v-if="selectedSkuQuantity > 0">
-                <div class="flex items-center gap-3">
-                  <QuantityStepper
-                    :quantity="selectedSkuQuantity"
-                    :canIncrement="Boolean(selectedSkuKey) && !isIncrementDisabled"
-                    :canDecrement="Boolean(selectedSkuKey)"
-                    @increment="increment(selectedSkuKey)"
-                    @decrement="decrement(selectedSkuKey)"
-                  />
-
-                  <span class="text-sm text-muted">
-                    Na escolha
-                  </span>
-                </div>
+              <div
+                v-if="selectedSkuQuantity > 0"
+                class="flex items-center gap-2"
+              >
+                <QuantityStepper
+                  :quantity="selectedSkuQuantity"
+                  :canIncrement="Boolean(selectedSkuKey) && !isIncrementDisabled"
+                  :canDecrement="Boolean(selectedSkuKey)"
+                  class="shrink-0"
+                  @increment="increment(selectedSkuKey)"
+                  @decrement="decrement(selectedSkuKey)"
+                />
 
                 <UButton
                   :to="cartTo"
                   size="xl"
                   color="primary"
-                  class="w-full justify-center"
+                  class="flex-1 justify-center"
                 >
                   Ver a escolha
                 </UButton>
-              </template>
+              </div>
 
               <UButton
                 v-else-if="areAllSizesOutOfStock"

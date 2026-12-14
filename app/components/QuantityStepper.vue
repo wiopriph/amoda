@@ -13,11 +13,16 @@ defineEmits<{
   decrement: []
 }>();
 
-const STEP_BUTTON_CLASS = 'flex h-full w-11 items-center justify-center text-highlighted transition hover:bg-neutral-50 disabled:cursor-not-allowed disabled:text-neutral-300 disabled:hover:bg-transparent';
+// Высота h-10 равна кнопке UButton size="xl": счётчик стоит с ней в одну строку
+const STEP_BUTTON_CLASS = 'flex h-full w-10 items-center justify-center text-highlighted transition hover:bg-neutral-50 disabled:cursor-not-allowed disabled:text-neutral-300 disabled:hover:bg-transparent';
 </script>
 
 <template>
-  <div class="inline-flex h-12 items-stretch overflow-hidden rounded-lg border border-neutral-200">
+  <div
+    class="inline-flex h-10 items-stretch overflow-hidden rounded-lg border border-neutral-200"
+    role="group"
+    aria-label="Quantidade"
+  >
     <button
       :class="STEP_BUTTON_CLASS"
       :disabled="!canDecrement"
