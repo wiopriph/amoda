@@ -12,7 +12,9 @@
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "lint": "eslint .",
-    "lint:fix": "eslint . --fix"
+    "lint:fix": "eslint . --fix",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "dependencies": {
     "@nuxt/content": "3.16.2",
@@ -31,7 +33,8 @@
     "@iconify-json/lucide": "1.2.146",
     "@iconify-json/simple-icons": "1.2.100",
     "@types/node": "26.6.5",
-    "@wiopriph/eslint-config": "github:wiopriph/nuxt4-eslint-config#80d7405d6462d6c2d46bb412610b878564f69060"
+    "@wiopriph/eslint-config": "github:wiopriph/nuxt4-eslint-config#80d7405d6462d6c2d46bb412610b878564f69060",
+    "vitest": "5.1.2"
   },
   "optionalDependencies": {
     "@oxc-parser/binding-darwin-arm64": "0.153.0",
