@@ -28,10 +28,25 @@ const toMinutes = (time: string) => {
   return hours * 60 + minutes;
 };
 
-const dayKeyAt = (date: Date) => {
-  const dayIndex = date.getDay();
+// Расписание задано по времени магазина, а не по часам покупательницы или сервера
+const SHOP_TIME_ZONE = 'Africa/Luanda';
 
-  return WEEKDAY_KEYS[dayIndex === 0 ? 6 : dayIndex - 1];
+const SHORT_WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+const shopTimeAt = (date: Date) => {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: SHOP_TIME_ZONE,
+    weekday: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(date);
+  const partValue = (type: string) => parts.find(part => part.type === type)?.value || '';
+
+  return {
+    dayIndex: Math.max(SHORT_WEEKDAYS.indexOf(partValue('weekday')), 0),
+    minutes: Number(partValue('hour')) * 60 + Number(partValue('minute')),
+  };
 };
 
 export type OpeningStatus =
@@ -40,9 +55,9 @@ export type OpeningStatus =
 
 // Статус "открыто до 22:00" / "открывается завтра в 06:00" по расписанию офиса
 export const getOpeningStatus = (hours?: OpeningHours | null, now = new Date()): OpeningStatus => {
-  const todayKey = dayKeyAt(now);
-  const currentTime = now.getHours() * 60 + now.getMinutes();
-  const todayRanges = (hours?.[todayKey] || []).filter(([start, end]) => start && end);
+  const { dayIndex, minutes: currentTime } = shopTimeAt(now);
+  const rangesAt = (index: number) => (hours?.[WEEKDAY_KEYS[index % 7]!] || []).filter(([start, end]) => start && end);
+  const todayRanges = rangesAt(dayIndex);
 
   for (const [start, end] of todayRanges) {
     if (currentTime >= toMinutes(start) && currentTime <= toMinutes(end)) {
@@ -57,12 +72,8 @@ export const getOpeningStatus = (hours?: OpeningHours | null, now = new Date()):
   }
 
   for (let offset = 1; offset <= 7; offset += 1) {
-    const date = new Date(now);
-
-    date.setDate(now.getDate() + offset);
-
-    const key = dayKeyAt(date);
-    const first = (hours?.[key] || []).find(([start, end]) => start && end);
+    const key = WEEKDAY_KEYS[(dayIndex + offset) % 7]!;
+    const first = rangesAt(dayIndex + offset)[0];
 
     if (first) {
       return { isOpen: false, opensAt: first[0], opensDay: offset === 1 ? 'amanhã' : WEEKDAY_FULL[key] };
