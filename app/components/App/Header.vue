@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { cartCountLabel } from '~/utils/cartCountLabel';
 import { buildCategoryMenu, flattenCategoryMenu, type MenuCategory } from '~/utils/categoryMenu';
+import { hasTabBar } from '~/utils/tabBar';
 
 
 const { data: categoryResponse } = await useFetch<MenuCategory[]>('/api/categories/list');
@@ -12,6 +13,8 @@ const route = useRoute();
 const isActiveCategory = (slug: string) => route.name === 'category-slug' && route.params.slug === slug;
 
 const { openMenu } = useAppMenu();
+
+const isTabBarVisible = computed(() => hasTabBar(route.name));
 
 const { cartCount, favoritesCount } = useNavCounters();
 
@@ -59,13 +62,13 @@ const COUNTER_CLASS = 'absolute -right-1 -top-1 rounded-full bg-primary px-1.5 p
             aria-label="Pesquisar"
           />
 
-          <!-- На телефоне избранное и кабинет живут в таб-баре и в меню -->
+          <!-- На телефоне избранное и кабинет живут в таб-баре; где его нет, избранное возвращается в шапку -->
           <UButton
             :to="{ name: 'favorites' }"
             variant="ghost"
             icon="i-heroicons-heart"
             aria-label="Favoritos"
-            class="relative hidden md:inline-flex"
+            :class="['relative', isTabBarVisible ? 'hidden md:inline-flex' : '']"
           >
             <span
               v-if="favoritesCount"
