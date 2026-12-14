@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useAnalyticsEvent } from '~/composables/useAnalyticsEvent';
 import { makeGa4Item } from '~/utils/ga4';
+import { pickHeroLook } from '~/utils/homeHero';
 import type { CatalogProductCard } from '#shared/types/catalog';
 
 
@@ -24,39 +25,33 @@ useHead({
   ],
 });
 
+// Своей съёмки пока нет: кадр hero берём у этого товара, запасной - свежая новинка
+const HERO_PRODUCT_SLUG = 'vestido-longo-jacquard-com-gola-quadrada';
+
 const route = useRoute();
 
 const [
   { data: catalogResponse, error: catalogError },
-  { data: featuredResponse },
+  { data: heroItemResponse },
   { data: categoriesResponse },
 ] = await Promise.all([
   useFetch('/api/catalog/list', {
-    // 13 = 10 в сетку + запас на исключение товаров веера hero
-    query: { limit: 13, sort: 'new' },
+    // 11 = 10 в сетку + запас на исключение товара из hero
+    query: { limit: 11, sort: 'new' },
     watch: [() => route.fullPath],
   }),
-  useFetch('/api/catalog/list', {
-    query: { featured: 1, limit: 3 },
+  useFetch('/api/catalog/item', {
+    query: { slug: HERO_PRODUCT_SLUG },
   }),
   useFetch('/api/categories/list'),
 ]);
 
 const products = computed(() => catalogResponse.value?.items || []);
 
-// Веер в hero: отмеченные «Destaque» в админке, пока их нет — свежие новинки
-const heroProducts = computed(() => {
-  const featured = featuredResponse.value?.items || [];
+const heroLook = computed(() => pickHeroLook(heroItemResponse.value as any, products.value));
 
-  return featured.length ? featured : products.value.slice(0, 3);
-});
-
-// Сетка новинок без товаров веера — иначе они дублируются на одном экране
-const gridProducts = computed(() => {
-  const heroIds = new Set(heroProducts.value.map(heroProduct => heroProduct.id));
-
-  return products.value.filter(product => !heroIds.has(product.id)).slice(0, 10);
-});
+// Сетка новинок без товара из hero - иначе он дважды на одном экране
+const gridProducts = computed(() => products.value.filter(product => product.slug !== heroLook.value?.slug).slice(0, 10));
 
 // Витрина категорий: все, кроме корневой (у корня нет parent_id)
 const showcaseCategories = computed(() =>
@@ -125,18 +120,15 @@ const sendSelectProductEvent = (product: CatalogProductCard) => {
 // выгоды вшиты в шаги, каждое сообщение звучит на странице один раз
 const shoppingSteps = [
   {
-    icon: 'i-lucide-shopping-bag',
-    title: '1 · Escolhe no site',
+    title: 'Escolhe no site',
     description: 'Adiciona as peças que queres experimentar e envia o pedido. Sem pagamento online.',
   },
   {
-    icon: 'i-lucide-shirt',
-    title: '2 · Experimenta com calma',
+    title: 'Experimenta com calma',
     description: 'Entregamos em casa ou levantas no nosso showroom. Provas tudo com calma antes de decidir.',
   },
   {
-    icon: 'i-lucide-wallet',
-    title: '3 · Pagas só o que gostar',
+    title: 'Pagas só o que gostar',
     description: 'Em dinheiro ou TPA, na entrega.',
   },
 ];
@@ -145,13 +137,22 @@ const shoppingSteps = [
 const seoDescription = 'A Amoda é uma loja online de roupa feminina em Angola. Escolhes as peças no site, recebes sem pagamento antecipado e experimentas antes de decidir. Se gostares, levas e pagas na hora — em dinheiro ou TPA. Se não gostares, devolves sem custo. Entregamos em Luanda e enviamos para as províncias.';
 
 
+// На телефоне сетка новинок короче: пять рядов карточек отодвигали отзывы слишком далеко
+const PHONE_GRID_LIMIT = 6;
+
 const startShoppingTo = { name: 'products' } as const;
 </script>
 
 <template>
   <UPage>
     <UPageBody class="mx-auto max-w-6xl sm:px-6 lg:px-8">
-      <HomeHero :products="heroProducts" />
+      <HomeHero :look="heroLook" />
+
+      <HomeCategories
+        v-if="showcaseCategories.length"
+        :categories="showcaseCategories"
+        class="mt-6 sm:mt-8"
+      />
 
       <section class="mt-6 sm:mt-10">
         <div class="flex items-baseline justify-between gap-3">
@@ -161,9 +162,9 @@ const startShoppingTo = { name: 'products' } as const;
 
           <NuxtLink
             :to="startShoppingTo"
-            class="shrink-0 text-sm font-semibold text-primary transition hover:text-primary/80"
+            class="shrink-0 text-sm text-toned underline underline-offset-4 transition hover:text-highlighted"
           >
-            Ver todos →
+            Ver todos
           </NuxtLink>
         </div>
 
@@ -180,50 +181,23 @@ const startShoppingTo = { name: 'products' } as const;
           class="mt-5"
         >
           <ProductCard
-            v-for="product in gridProducts"
+            v-for="(product, productIndex) in gridProducts"
             :key="product.id"
             :product="product"
+            :class="productIndex >= PHONE_GRID_LIMIT ? 'hidden sm:block' : ''"
             @select="sendSelectProductEvent(product)"
           />
         </CatalogGrid>
-      </section>
 
-      <section
-        v-if="showcaseCategories.length"
-        class="mt-6 sm:mt-10"
-      >
-        <h2 class="heading-section">
-          Categorias
-        </h2>
-
-        <!-- Плитка: все категории видны сразу, без горизонтального скролла -->
-        <nav
-          aria-label="Categorias da loja"
-          class="mt-5 grid grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-4 lg:grid-cols-5"
+        <UButton
+          v-if="gridProducts.length > PHONE_GRID_LIMIT"
+          :to="startShoppingTo"
+          variant="outline"
+          size="lg"
+          class="mt-6 w-full justify-center sm:hidden"
         >
-          <NuxtLink
-            v-for="showcaseCategory in showcaseCategories"
-            :key="showcaseCategory.slug"
-            :to="{ name: 'category-slug', params: { slug: showcaseCategory.slug } }"
-            class="group relative overflow-hidden rounded-2xl bg-neutral-100 transition hover:shadow-md"
-          >
-            <div class="aspect-[3/4] overflow-hidden">
-              <img
-                v-if="showcaseCategory.image"
-                :src="showcaseCategory.image"
-                :alt="showcaseCategory.name"
-                loading="lazy"
-                class="h-full w-full object-cover object-top transition duration-300 group-hover:scale-105"
-              >
-            </div>
-
-            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
-
-            <div class="absolute bottom-2 left-2.5 right-2.5 text-xs font-bold leading-tight text-white sm:text-sm">
-              {{ showcaseCategory.name }}
-            </div>
-          </NuxtLink>
-        </nav>
+          Ver todos os produtos
+        </UButton>
       </section>
 
       <section class="mt-6 sm:mt-10">
@@ -231,30 +205,30 @@ const startShoppingTo = { name: 'products' } as const;
           Como funciona
         </h2>
 
-        <div class="mt-5 grid gap-3 md:grid-cols-3 sm:gap-4">
-          <div
-            v-for="step in shoppingSteps"
+        <ol class="mt-5 grid gap-x-8 md:grid-cols-3">
+          <li
+            v-for="(step, stepIndex) in shoppingSteps"
             :key="step.title"
-            class="rounded-2xl border border-neutral-100 bg-neutral-50/60 p-4"
+            class="flex gap-4 border-t border-neutral-200 py-4 md:block md:py-5"
           >
-            <div class="flex size-10 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-              <UIcon
-                :name="step.icon"
-                class="size-5"
+            <span
+              class="w-6 shrink-0 font-display text-2xl leading-none text-dimmed md:block"
+              v-text="stepIndex + 1"
+            />
+
+            <div class="md:mt-3">
+              <h3
+                class="heading-item"
+                v-text="step.title"
+              />
+
+              <p
+                class="mt-1 text-sm leading-6 text-muted"
+                v-text="step.description"
               />
             </div>
-
-            <h3
-              class="mt-4 heading-item"
-              v-text="step.title"
-            />
-
-            <p
-              class="mt-2 text-sm leading-6 text-muted"
-              v-text="step.description"
-            />
-          </div>
-        </div>
+          </li>
+        </ol>
       </section>
 
       <TrustProofs />

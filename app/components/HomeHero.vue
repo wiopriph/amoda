@@ -1,171 +1,96 @@
 <script setup lang="ts">
 import { formatPrice } from '~/utils/formatPrice';
-import { smallImageUrl } from '~/utils/productImages';
-import { TIKTOK_LINK } from '~/constants/contacts';
-import type { CatalogProductCard } from '#shared/types/catalog';
+import { TIKTOK_FOLLOWERS_LABEL, TIKTOK_LINK } from '~/constants/contacts';
+import type { HeroLook } from '~/utils/homeHero';
 
 
-type HeroProps = {
-  // Выборочные товары для веера справа (галочка «Destaque» в админке)
-  products?: CatalogProductCard[]
-};
+defineProps<{
+  look?: HeroLook | null
+}>();
 
-const props = defineProps<HeroProps>();
-
-// Тексты hero живут в коде: правятся вместе с дизайном блока и версионируются в git
-const heroContent = {
-  title: 'Moda feminina em Luanda. Experimenta antes de pagar.',
-  subtitle: 'Recebes o teu pedido, provas com calma e pagas só o que gostar.',
-  socialProof: '+1.700 seguidoras · Segue-nos no TikTok 🤗',
-  // У каждого буллета своё сообщение — «pagas só o que gostar» уже в H1 и подзаголовке
-  bullets: [
-    'Sem pagamento online',
-    'Preço fixo — sem surpresas',
-    'Entrega no horário combinado',
-  ],
-  ctaPrimary: 'Ver os looks',
-} as const;
-
-// Веер: боковые карточки повёрнуты, центральная сверху с бейджем
-const FAN_SLOTS = [
-  'absolute left-1 top-3 z-0 w-[42%] -rotate-6 lg:left-0 lg:top-6',
-  'absolute left-1/2 top-0 z-10 w-[46%] -translate-x-1/2',
-  'absolute right-1 top-4 z-0 w-[42%] rotate-6 lg:right-0 lg:top-7',
+// Факты о магазине: подтверждают, что он настоящий. Число заказов добавим, когда его будет не стыдно показать
+const HERO_FACTS = [
+  { icon: 'i-simple-icons-tiktok', label: `${TIKTOK_FOLLOWERS_LABEL} seguidoras no TikTok`, href: TIKTOK_LINK },
+  { icon: 'i-lucide-map-pin', label: 'Showroom em Luanda', href: null },
+  { icon: 'i-lucide-wallet', label: 'Pagas só depois de provar', href: null },
 ] as const;
-
-const CENTER_SLOT = 1;
-
-const fanProducts = computed(() => (props.products || []).slice(0, 3));
-
-// Расстановка по слотам [левый, центр, правый]: тап по боковой выдвигает её в центр,
-// тап по центральной — переход на товар
-const fanArrangement = ref<number[]>([0, 1, 2]);
-
-watch(fanProducts, () => {
-  fanArrangement.value = [0, 1, 2];
-});
-
-const fanSlots = computed(() =>
-  fanArrangement.value
-    .map((productIndex, slotIndex) => ({
-      product: fanProducts.value[productIndex],
-      slotIndex,
-    }))
-    .filter((slot): slot is { product: CatalogProductCard; slotIndex: number } => Boolean(slot.product)),
-);
-
-function onFanCardClick(slotIndex: number, event: MouseEvent) {
-  if (slotIndex === CENTER_SLOT || fanProducts.value.length < 2) {
-    return;
-  }
-
-  // capture-фаза: гасим клик до обработчика NuxtLink, иначе уходит навигация
-  event.preventDefault();
-  event.stopPropagation();
-
-  const next = [...fanArrangement.value];
-
-  [next[CENTER_SLOT], next[slotIndex]] = [next[slotIndex]!, next[CENTER_SLOT]!];
-  fanArrangement.value = next;
-}
 </script>
 
 <template>
-  <section
-    class="relative overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50 p-5 sm:p-8 lg:p-10"
-  >
-    <div class="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-12">
-      <div>
-        <NuxtLink
-          :to="TIKTOK_LINK"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 rounded-full border border-pink-100 bg-white/80 px-3 py-1.5 text-xs font-semibold text-pink-600 shadow-sm backdrop-blur transition hover:bg-white"
+  <section>
+    <!-- На телефоне текст лежит поверх фото, с lg фото и текст стоят рядом -->
+    <div class="relative overflow-hidden rounded-2xl bg-neutral-100 lg:grid lg:grid-cols-2 lg:bg-neutral-50">
+      <NuxtLink
+        v-if="look"
+        :to="{ name: 'product-slug', params: { slug: look.slug } }"
+        :aria-label="look.title"
+        class="block lg:order-2"
+      >
+        <img
+          :src="look.image"
+          :alt="look.title"
+          fetchpriority="high"
+          class="aspect-4/5 max-h-[72svh] w-full object-cover object-top lg:aspect-auto lg:h-full lg:max-h-[38rem]"
         >
-          <UIcon
-            name="i-simple-icons-tiktok"
-            class="size-3.5"
-          />
+      </NuxtLink>
 
-          <span>{{ heroContent.socialProof }}</span>
-        </NuxtLink>
-
-        <h1 class="mt-4 font-display text-[1.9rem] font-normal leading-tight tracking-tight text-highlighted text-balance sm:text-4xl lg:text-5xl">
-          {{ heroContent.title }}
+      <div
+        :class="look
+          ? 'pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-black/75 via-black/45 to-transparent px-4 pb-4 pt-24 text-white lg:pointer-events-auto lg:static lg:bg-none lg:p-12 lg:text-highlighted'
+          : 'p-5 lg:p-12'"
+        class="flex flex-col justify-end lg:justify-center"
+      >
+        <h1 class="font-display text-[1.75rem] font-normal leading-[1.15] tracking-tight text-balance sm:text-4xl lg:text-5xl">
+          Moda feminina em Luanda. Experimenta antes de pagar.
         </h1>
 
-        <p class="mt-3 max-w-2xl text-sm text-muted sm:text-base lg:text-lg">
-          {{ heroContent.subtitle }}
+        <p
+          :class="look ? 'text-white/85 lg:text-muted' : 'text-muted'"
+          class="mt-2 max-w-md text-sm sm:text-base lg:mt-4 lg:text-lg"
+        >
+          Recebes o teu pedido, provas com calma e pagas só o que gostar.
         </p>
 
         <UButton
           :to="{ name: 'products' }"
           size="xl"
           color="primary"
-          class="mt-6 w-full justify-center sm:w-fit sm:px-8"
+          class="pointer-events-auto mt-4 w-full justify-center sm:w-fit sm:px-10 lg:mt-8"
         >
-          {{ heroContent.ctaPrimary }}
+          Ver os looks
         </UButton>
 
-        <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2">
-          <div
-            v-for="heroBullet in heroContent.bullets"
-            :key="heroBullet"
-            class="flex items-center gap-1.5 text-xs font-medium text-toned sm:text-sm"
-          >
-            <UIcon
-              name="i-lucide-check-circle-2"
-              class="size-4 shrink-0 text-primary"
-            />
-
-            <span>{{ heroBullet }}</span>
-          </div>
-        </div>
-      </div>
-
-      <div
-        v-if="fanProducts.length"
-        class="relative mx-auto h-[265px] w-full max-w-[420px] sm:h-[300px] lg:h-[315px]"
-      >
-        <!-- Карточки в стиле ProductCard: фото до краёв, цена чёрным главным текстом -->
         <NuxtLink
-          v-for="fanSlot in fanSlots"
-          :key="fanSlot.product.id"
-          :to="{ name: 'product-slug', params: { slug: fanSlot.product.slug } }"
-          :class="FAN_SLOTS[fanSlot.slotIndex]"
-          class="block overflow-hidden rounded-2xl border border-neutral-100 bg-white shadow-xl shadow-neutral-900/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
-          @click.capture="onFanCardClick(fanSlot.slotIndex, $event)"
+          v-if="look"
+          :to="{ name: 'product-slug', params: { slug: look.slug } }"
+          class="mt-8 hidden w-fit text-sm text-muted underline-offset-4 hover:text-highlighted hover:underline lg:block"
         >
-          <div class="relative aspect-[4/5] overflow-hidden bg-neutral-50">
-            <img
-              :src="smallImageUrl(fanSlot.product.image) || '/placeholder.webp'"
-              :alt="fanSlot.product.title"
-              fetchpriority="high"
-              class="h-full w-full object-cover"
-            >
-
-            <UBadge
-              v-if="fanSlot.slotIndex === CENTER_SLOT"
-              color="primary"
-              variant="solid"
-              size="sm"
-              class="absolute left-2 top-2"
-            >
-              Escolha Amoda
-            </UBadge>
-          </div>
-
-          <div class="px-2.5 py-1.5">
-            <div class="text-xs font-extrabold text-highlighted sm:text-sm">
-              {{ formatPrice(fanSlot.product.price) }}
-            </div>
-
-            <div class="truncate text-[10px] text-muted">
-              {{ fanSlot.product.title }}
-            </div>
-          </div>
+          Na foto: {{ look.title }} · {{ formatPrice(look.price) }}
         </NuxtLink>
       </div>
     </div>
+
+    <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-2 px-2 text-xs text-toned sm:px-0 sm:text-sm">
+      <li
+        v-for="heroFact in HERO_FACTS"
+        :key="heroFact.label"
+      >
+        <component
+          :is="heroFact.href ? 'a' : 'span'"
+          :href="heroFact.href || undefined"
+          :target="heroFact.href ? '_blank' : undefined"
+          :rel="heroFact.href ? 'noopener noreferrer' : undefined"
+          :class="heroFact.href ? 'underline-offset-4 hover:text-highlighted hover:underline' : ''"
+          class="flex items-center gap-1.5"
+        >
+          <UIcon
+            :name="heroFact.icon"
+            class="size-4 shrink-0 text-highlighted"
+          />
+
+          <span v-text="heroFact.label" />
+        </component>
+      </li>
+    </ul>
   </section>
 </template>

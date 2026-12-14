@@ -7,3 +7,6 @@ export const COMPANY_ADDRESS_MAP_LINK = 'https://maps.app.goo.gl/NY4qvKWLwzh3n2T
 export const FACEBOOK_LINK = 'https://www.facebook.com/amoda.ao';
 export const INSTAGRAM_LINK = 'https://www.instagram.com/amoda.ao/';
 export const TIKTOK_LINK = 'https://www.tiktok.com/@amoda.ao';
+
+// Обновлять вручную по профилю TikTok
+export const TIKTOK_FOLLOWERS_LABEL = '+1.700';
