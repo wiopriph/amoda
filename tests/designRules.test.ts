@@ -100,12 +100,8 @@ describe('правила дизайна витрины', () => {
         .map(() => file.path),
     );
 
-    // Подписи колонок футера и SEO-абзац главной - мелкие метки, а не заголовки шкалы
-    expect(unstyledHeadings.sort()).toEqual([
-      'components/App/Footer.vue',
-      'components/App/Footer.vue',
-      'pages/index.vue',
-    ]);
+    // SEO-абзац главной - мелкая метка, а не заголовок шкалы
+    expect(unstyledHeadings).toEqual(['pages/index.vue']);
   });
 
   it('розовой бывает только сплошная кнопка главного действия', () => {
