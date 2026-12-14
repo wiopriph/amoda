@@ -66,12 +66,13 @@ const closeModal = () => emit('update:open', false);
           class="w-full"
         >
           <USelectMenu
-            v-model="variantForm.color"
+            :modelValue="variantForm.color ?? undefined"
             :items="colorItems"
             valueKey="value"
             placeholder="Selecionar cor..."
             :searchInput="{ placeholder: 'Pesquisar cor...' }"
             class="w-full"
+            @update:model-value="variantForm.color = $event"
           >
             <template #leading>
               <ColorSwatch
@@ -96,9 +97,10 @@ const closeModal = () => emit('update:open', false);
           class="w-full"
         >
           <UInput
-            v-model="variantForm.price"
+            :modelValue="variantForm.price ?? undefined"
             type="number"
             class="w-full"
+            @update:model-value="variantForm.price = $event"
           />
         </UFormField>
 

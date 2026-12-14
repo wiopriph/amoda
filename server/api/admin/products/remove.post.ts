@@ -59,7 +59,7 @@ export default defineEventHandler(async (event) => {
         product_variant_images ( url )
       )
     `)
-    .eq('id', body.id)
+    .eq('id', Number(body.id))
     .maybeSingle();
 
   if (productError) {

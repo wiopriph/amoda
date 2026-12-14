@@ -266,27 +266,30 @@ const formatOpeningHoursJson = () => {
 
       <UFormField label="Descrição">
         <UTextarea
-          v-model="officeForm.description"
+          :modelValue="officeForm.description ?? undefined"
           :rows="5"
           class="w-full"
           resize
+          @update:model-value="officeForm.description = $event ?? null"
         />
       </UFormField>
 
       <UFormField label="Endereço">
         <UTextarea
-          v-model="officeForm.address"
+          :modelValue="officeForm.address ?? undefined"
           :rows="5"
           class="w-full"
           resize
+          @update:model-value="officeForm.address = $event ?? null"
         />
       </UFormField>
 
       <UFormField label="Telefone">
         <UInput
-          v-model="officeForm.phone"
+          :modelValue="officeForm.phone ?? undefined"
           placeholder="+244..."
           class="w-full"
+          @update:model-value="officeForm.phone = $event ?? null"
         />
       </UFormField>
 

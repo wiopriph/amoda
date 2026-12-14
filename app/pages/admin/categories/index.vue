@@ -25,7 +25,7 @@ type Category = {
   id: number
   name: string
   slug: string
-  parent_id: number | null
+  parent_id?: number | null
   active: boolean
   children?: Category[]
 };

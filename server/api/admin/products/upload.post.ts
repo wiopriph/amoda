@@ -36,6 +36,10 @@ export default defineEventHandler(async (event) => {
   for (const [index, file] of files.entries()) {
     const small = smalls[index];
 
+    if (!small) {
+      throw createError({ statusCode: 400, statusMessage: 'Each image needs a small preview' });
+    }
+
     assertUploadedWebp(file, 3 * 1024 * 1024);
     assertUploadedWebp(small, 800 * 1024);
 

@@ -62,7 +62,10 @@ export const mapCoupon = (row: CouponRow) => ({
   createdAt: row.created_at,
 });
 
-export const couponSummary = (row: Pick<CouponRow, 'code' | 'discount_type' | 'value'>) => ({
+// В базе discount_type - текст; допустимые значения ограничены самой таблицей
+export type CouponSummaryRow = Pick<CouponRow, 'code' | 'discount_type' | 'value'>;
+
+export const couponSummary = (row: CouponSummaryRow) => ({
   code: row.code,
   discountType: row.discount_type,
   value: row.value,

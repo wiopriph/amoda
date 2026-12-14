@@ -1,6 +1,6 @@
 import { serverSupabaseServiceRole } from '#supabase/server';
 import { assertAccount } from '~~/server/utils/assertAccount';
-import { checkCoupon, couponSummary, listGrantedCoupons, normalizeCouponCode } from '~~/server/utils/coupons';
+import { checkCoupon, couponSummary, listGrantedCoupons, normalizeCouponCode, type CouponSummaryRow } from '~~/server/utils/coupons';
 
 
 type Body = { code?: unknown; subtotal?: unknown };
@@ -23,7 +23,7 @@ export default defineEventHandler(async (event) => {
 
     const result = await checkCoupon(client, user.id, code, subtotal);
 
-    if (!result.ok) {
+    if (!result.ok || result.couponId === null) {
       return { ok: false, reason: result.reason, coupon: null, discount: 0 };
     }
 
@@ -33,7 +33,7 @@ export default defineEventHandler(async (event) => {
       .eq('id', result.couponId)
       .single();
 
-    return { ok: true, reason: null, coupon: couponSummary(coupon), discount: result.discount };
+    return { ok: true, reason: null, coupon: coupon ? couponSummary(coupon as CouponSummaryRow) : null, discount: result.discount };
   }
 
   const granted = (await listGrantedCoupons(client, user.id)).filter(item => item.status === 'available');

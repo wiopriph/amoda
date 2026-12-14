@@ -21,7 +21,7 @@ if (user.value) {
   await navigateTo(redirectTarget.value || resolveHomeRoute());
 }
 
-const onSignedIn = (signedInUser: any) => navigateTo(redirectTarget.value || resolveHomeRoute(signedInUser));
+const onSignedIn = () => navigateTo(redirectTarget.value || resolveHomeRoute());
 
 const benefits = [
   { icon: 'i-lucide-list', title: 'Acompanha os teus pedidos' },

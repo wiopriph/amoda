@@ -1,4 +1,4 @@
-import { defineSitemapEventHandler } from '#imports';
+import { defineSitemapEventHandler } from '#sitemap/server';
 import { queryCollection } from '@nuxt/content/server';
 
 

@@ -116,7 +116,7 @@ const { data: productsResponse } = await useFetch('/api/admin/products/list', {
   watch: [currentPage, appliedSearchQuery],
 });
 
-const products = computed(() => productsResponse.value?.items || []);
+const products = computed(() => (productsResponse.value?.items || []) as Product[]);
 const totalProducts = computed(() => Number(productsResponse.value?.total || 0));
 
 const expandedRows = ref<Record<string, boolean>>({});

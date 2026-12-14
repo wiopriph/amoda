@@ -2,7 +2,7 @@ import { serverSupabaseServiceRole } from '#supabase/server';
 import { getOptionalUser } from '~~/server/utils/auth';
 import { notifyOrderToTelegram } from '~~/server/utils/notifyOrderToTelegram';
 import { formatAoPhone } from '#shared/utils/phone';
-import { checkCoupon, couponSummary, normalizeCouponCode, reserveCoupon } from '~~/server/utils/coupons';
+import { checkCoupon, couponSummary, normalizeCouponCode, reserveCoupon, type CouponSummaryRow } from '~~/server/utils/coupons';
 import { couponReasonMessage } from '#shared/constants/coupons';
 import {
   SESSION_ID_RE,
@@ -159,7 +159,7 @@ export default defineEventHandler(async (event) => {
   if (couponCode && user) {
     const check = await checkCoupon(supabase, user.id, couponCode, subtotal);
 
-    if (!check.ok) {
+    if (!check.ok || check.couponId === null) {
       throw createError({ statusCode: 400, statusMessage: couponReasonMessage(check.reason) });
     }
 
@@ -170,7 +170,7 @@ export default defineEventHandler(async (event) => {
       .single();
 
     discount = check.discount;
-    coupon = couponRow ? couponSummary(couponRow) : null;
+    coupon = couponRow ? couponSummary(couponRow as CouponSummaryRow) : null;
   }
 
   const totals = { subtotal, discount, total: subtotal - discount, coupon };
@@ -230,7 +230,7 @@ export default defineEventHandler(async (event) => {
     await notifyOrderToTelegram(event, {
       id: orderRow.id,
       number: orderRow.number,
-      createdAt: orderRow.created_at,
+      createdAt: orderRow.created_at ?? new Date().toISOString(),
       totals,
     });
   } catch (error) {

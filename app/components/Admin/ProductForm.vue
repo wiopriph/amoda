@@ -160,7 +160,7 @@ const updateSlug = (slug: string) => {
       class="w-full"
     >
       <USelect
-        v-model="productForm.primary_category_id"
+        :modelValue="productForm.primary_category_id ?? undefined"
         :items="categoryOptions"
         placeholder="Categoria"
         class="w-full"
@@ -173,7 +173,7 @@ const updateSlug = (slug: string) => {
       class="w-full"
     >
       <USelect
-        v-model="productForm.brand_id"
+        :modelValue="productForm.brand_id ?? undefined"
         :items="brandOptions"
         placeholder="Marca"
         class="w-full"
@@ -186,7 +186,7 @@ const updateSlug = (slug: string) => {
       class="w-full"
     >
       <UTextarea
-        v-model="productForm.description"
+        :modelValue="productForm.description ?? undefined"
         :rows="6"
         class="w-full"
         @update:model-value="updateProductField('description', $event)"
@@ -200,7 +200,7 @@ const updateSlug = (slug: string) => {
       <UCheckbox
         v-model="productForm.active"
         label="Produto ativo"
-        @update:model-value="updateProductField('active', $event)"
+        @update:model-value="updateProductField('active', $event === true)"
       />
     </UFormField>
 
@@ -211,7 +211,7 @@ const updateSlug = (slug: string) => {
     >
       <div class="flex items-center gap-2">
         <UInput
-          v-model="productForm.ms_product_id"
+          :modelValue="productForm.ms_product_id ?? undefined"
           placeholder="ab3f6f21-6a69-11f1-0a80-1da700149115"
           class="w-full font-mono"
           @update:model-value="updateProductField('ms_product_id', String($event))"

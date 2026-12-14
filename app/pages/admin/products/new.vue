@@ -53,7 +53,7 @@ const productForm = reactive<ProductForm>({
   badges: [],
 });
 
-const saveProduct = async (productPayload: ProductForm) => {
+const saveProduct = async (productPayload: Record<string, unknown>) => {
   const savedProduct = await $fetch<{ id: number | string }>('/api/admin/products/save', {
     method: 'POST',
     body: productPayload,

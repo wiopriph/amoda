@@ -1,6 +1,7 @@
 /* eslint-disable camelcase */
 import { serverSupabaseClient } from '#supabase/server';
 import { withAutoBadges } from '~~/app/utils/productBadges';
+import { collectVariantColors } from '~~/app/utils/productColors';
 import type { BlogCategoryPreview } from '#shared/types/blog';
 
 
@@ -147,6 +148,7 @@ export default defineEventHandler(async (event): Promise<BlogCategoryPreview> =>
       price: defaultVariant?.price ?? 0,
       default_variant_id: defaultVariant?.id ?? null,
       default_size_id: defaultSize?.id ?? null,
+      colors: collectVariantColors(variants),
       default_variant_color: defaultVariant?.color ?? null,
       default_size_label: defaultSize?.size ?? null,
       image: imgs[0]?.url ?? null,

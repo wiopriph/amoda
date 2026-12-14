@@ -71,7 +71,7 @@ async function categoriesSection(event: H3Event) {
 async function blogSection(event: H3Event) {
   const articles = await queryCollection(event, 'blog')
     .where('draft', '=', false)
-    .select('path', 'title', 'description')
+    .select('path', 'title', 'description', 'publishedAt')
     .order('publishedAt', 'DESC')
     .all() as ArticleRow[];
 

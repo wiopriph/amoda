@@ -1,5 +1,6 @@
 /* eslint-disable camelcase */
 import { serverSupabaseServiceRole } from '#supabase/server';
+import type { Database } from '~~/app/types/database.types';
 import { assertAdmin } from '~~/server/utils/assertAdmin';
 
 
@@ -30,7 +31,7 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, statusMessage: 'id required' });
   }
 
-  const patch: Record<string, any> = {};
+  const patch: Database['public']['Tables']['offices']['Update'] = {};
 
   if (body.slug != null) {
     patch.slug = String(body.slug).trim();

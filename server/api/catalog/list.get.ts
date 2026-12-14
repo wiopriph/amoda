@@ -175,7 +175,7 @@ export default defineEventHandler(async (event): Promise<CatalogListResponse> =>
   }
 
   if (query.brand_id) {
-    productsQuery = productsQuery.eq('brand_id', query.brand_id);
+    productsQuery = productsQuery.eq('brand_id', Number(query.brand_id));
   } else if (query.brand_slug) {
     const { data: brandRow } = await supabase
       .from('brands')

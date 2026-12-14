@@ -38,7 +38,9 @@ export default defineEventHandler(async (event) => {
     childrenByParent.get(key)!.push(category);
   }
 
-  const buildTree = (parentKey: number | 'root' = 'root') =>
+  type CategoryNode = Pick<CategoryRow, 'id' | 'name' | 'slug' | 'parent_id'> & { children: CategoryNode[] };
+
+  const buildTree = (parentKey: number | 'root' = 'root'): CategoryNode[] =>
     (childrenByParent.get(parentKey) || []).map((node) => ({
       id: node.id,
       name: node.name,

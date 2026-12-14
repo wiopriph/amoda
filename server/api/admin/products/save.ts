@@ -36,8 +36,8 @@ export default defineEventHandler(async (event) => {
   const payload = {
     title: body.title,
     slug: body.slug ?? undefined,
-    brand_id: body.brand_id || null,
-    primary_category_id: body.primary_category_id || null,
+    brand_id: Number(body.brand_id) || null,
+    primary_category_id: Number(body.primary_category_id) || null,
     description: body.description || null,
     active: body.active ?? true,
     badges: normalizeManualProductBadges(body.badges),
@@ -50,7 +50,7 @@ export default defineEventHandler(async (event) => {
     const { data, error } = await client
       .from('products')
       .update(payload)
-      .eq('id', body.id)
+      .eq('id', Number(body.id))
       .select()
       .single();
 
@@ -61,7 +61,7 @@ export default defineEventHandler(async (event) => {
     return data;
   }
 
-  let finalSlug = body.slug;
+  let finalSlug = String(body.slug);
   let attempt = 0;
 
   while (true) {

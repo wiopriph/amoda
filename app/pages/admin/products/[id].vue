@@ -67,7 +67,7 @@ type ProductVariant = {
   sizes?: VariantSize[]
 };
 
-type EditableProductVariant = Partial<ProductVariant> & {
+type EditableProductVariant = Omit<Partial<ProductVariant>, 'id'> & {
   id?: number | string
 };
 
@@ -120,7 +120,7 @@ const toast = useToast();
 const getOperationErrorText = (error: any, fallback: string) =>
   error?.data?.statusMessage || error?.data?.message || error?.message || fallback;
 
-const saveProduct = async (productPayload: Product) => {
+const saveProduct = async (productPayload: Record<string, unknown>) => {
   try {
     await $fetch('/api/admin/products/save', { method: 'POST', body: productPayload });
     await refreshProduct();
@@ -201,7 +201,7 @@ const openEditVariantModal = (variant: ProductVariant) => {
   isVariantModalOpen.value = true;
 };
 
-const saveVariant = async (variantPayload: ProductVariant) => {
+const saveVariant = async (variantPayload: { id?: unknown }) => {
   try {
     const isEditing = !!variantPayload.id;
 
@@ -263,7 +263,7 @@ const openEditSizeModal = (variant: ProductVariant, size: VariantSize) => {
   isSizeModalOpen.value = true;
 };
 
-const saveSize = async (sizePayload: VariantSize) => {
+const saveSize = async (sizePayload: { id?: unknown }) => {
   try {
     const isEditing = !!sizePayload.id;
 

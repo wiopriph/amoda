@@ -73,7 +73,7 @@ export function useCatalogFilters(onApply?: () => void) {
     return chips;
   });
 
-  const removeChip = (key: ChipKey) => {
+  const removeChip = (key: string) => {
     applyFilters({ ...appliedFilters.value, [key]: undefined });
   };
 

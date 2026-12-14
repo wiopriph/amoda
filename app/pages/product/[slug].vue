@@ -55,12 +55,14 @@ const activeVariant = computed(
 watch(
   product,
   (loadedProduct) => {
-    if (!loadedProduct?.variants?.length) {
+    const firstVariant = loadedProduct?.variants?.[0];
+
+    if (!firstVariant) {
       return;
     }
 
-    selectedVariantId.value = loadedProduct.variants[0].id;
-    selectedSizeId.value = pickFirstAvailableSizeId(loadedProduct.variants[0].sizes);
+    selectedVariantId.value = firstVariant.id;
+    selectedSizeId.value = pickFirstAvailableSizeId(firstVariant.sizes);
   },
   { immediate: true },
 );
@@ -83,9 +85,7 @@ const areAllVariantsOutOfStock = computed(() =>
 );
 
 const galleryImages = computed(() => {
-  const variantImages = activeVariant.value?.images || [];
-  const productImages = product.value?.images || [];
-  const images = variantImages.length ? variantImages : productImages;
+  const images = activeVariant.value?.images || [];
 
   return [...images].sort((firstImage: any, secondImage: any) => (firstImage.sort ?? 0) - (secondImage.sort ?? 0));
 });
@@ -107,7 +107,7 @@ const goBack = () => {
 };
 
 
-const unitPrice = computed(() => activeVariant.value?.price ?? product.value?.price ?? 0);
+const unitPrice = computed(() => activeVariant.value?.price ?? 0);
 
 const formattedPrice = computed(() => formatPrice(unitPrice.value));
 
@@ -301,7 +301,7 @@ watch(
         makeGa4Item({
           productId: currentProduct.id,
           name: currentProduct.title,
-          brand: currentProduct.brand_name,
+          brand: currentProduct.brand_name ?? undefined,
           price: selectedVariant.price ?? 0,
           quantity: 1,
           variantId: selectedVariant.id,
@@ -421,7 +421,7 @@ const productSchema = computed(() => {
 
   if (isProductAvailable.value) {
     schema.offers.priceCurrency = CURRENCY;
-    schema.offers.price = activeVariant.value?.price ?? product.value?.price ?? 0;
+    schema.offers.price = activeVariant.value?.price ?? 0;
 
     schema.offers.priceValidUntil = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString()
       .slice(0, 10);

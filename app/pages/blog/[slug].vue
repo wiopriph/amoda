@@ -159,11 +159,11 @@ useHead(() => ({
     { rel: 'canonical', href: canonicalUrl.value },
   ],
   script: [
-    { type: 'application/ld+json', innerHTML: JSON.stringify(articleSchema.value) },
+    { type: 'application/ld+json' as const, innerHTML: JSON.stringify(articleSchema.value) },
     ...(faqEntries.value.length ?
-      [{ type: 'application/ld+json', innerHTML: JSON.stringify(faqSchema.value) }] :
+      [{ type: 'application/ld+json' as const, innerHTML: JSON.stringify(faqSchema.value) }] :
       []),
-    { type: 'application/ld+json', innerHTML: JSON.stringify(breadcrumbSchema.value) },
+    { type: 'application/ld+json' as const, innerHTML: JSON.stringify(breadcrumbSchema.value) },
   ],
 }));
 

@@ -19,7 +19,7 @@ type OfficeResponse = {
   location_lat?: number | null
   location_lng?: number | null
   phone?: string | null
-  opening_hours?: string | null
+  opening_hours?: Record<string, Array<[string, string]>> | null
   active: boolean
 };
 

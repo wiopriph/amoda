@@ -1,4 +1,4 @@
-import { defineSitemapEventHandler } from '#imports';
+import { defineSitemapEventHandler } from '#sitemap/server';
 import { serverSupabaseClient } from '#supabase/server';
 
 

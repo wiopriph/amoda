@@ -120,8 +120,9 @@ const saveSize = () => {
           class="w-full"
         >
           <UInput
-            v-model="sizeForm.size"
+            :modelValue="sizeForm.size ?? undefined"
             class="w-full"
+            @update:model-value="sizeForm.size = $event"
           />
         </UFormField>
 
@@ -130,9 +131,10 @@ const saveSize = () => {
           class="w-full"
         >
           <UInput
-            v-model="sizeForm.stock"
+            :modelValue="sizeForm.stock ?? undefined"
             type="number"
             class="w-full"
+            @update:model-value="sizeForm.stock = $event"
           />
         </UFormField>
 
@@ -164,9 +166,10 @@ const saveSize = () => {
           class="w-full"
         >
           <UInput
-            v-model="sizeForm.msCode"
+            :modelValue="sizeForm.msCode ?? undefined"
             placeholder="code"
             class="w-full"
+            @update:model-value="sizeForm.msCode = $event"
           />
         </UFormField>
 

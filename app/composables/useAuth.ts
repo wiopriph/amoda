@@ -27,7 +27,9 @@ export const useAuth = () => {
 
   const isAdmin = computed(() => hasAdminRole(supaUser.value));
 
-  const run = async <T>(action: () => Promise<{ data: T; error: { message: string } | null }>) => {
+  type AuthResult = { data: unknown; error: { message: string } | null };
+
+  const run = async <Result extends AuthResult>(action: () => PromiseLike<Result>): Promise<Result['data'] | null> => {
     error.value = null;
     isLoading.value = true;
 

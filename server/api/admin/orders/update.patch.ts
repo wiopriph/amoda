@@ -1,12 +1,16 @@
 /* eslint-disable camelcase */
 import { serverSupabaseServiceRole } from '#supabase/server';
+import type { Database } from '~~/app/types/database.types';
 import { assertAdmin } from '~~/server/utils/assertAdmin';
 
 
+type OrderUpdate = Database['public']['Tables']['orders']['Update'];
+
+// Недопустимое значение отклонит сама база: status и payment_status там перечисления
 type Body = {
   number: string;
-  status?: string;
-  paymentStatus?: string;
+  status?: OrderUpdate['status'];
+  paymentStatus?: OrderUpdate['payment_status'];
 };
 
 export default defineEventHandler(async (event) => {
@@ -21,7 +25,7 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, statusMessage: 'Order number required' });
   }
 
-  const patch: Record<string, any> = {};
+  const patch: OrderUpdate = {};
 
   if (body.status) {
     patch.status = body.status;
