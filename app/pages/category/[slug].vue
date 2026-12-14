@@ -158,8 +158,6 @@ const trackProductSelect = (product: CatalogProductCard) => {
   });
 };
 
-const { makeWhatsappHref } = useWhatsappLink();
-const whatsappHref = makeWhatsappHref(() => `Olá! Preciso de ajuda com a categoria ${categoryTitle.value} na Amoda.`);
 
 const requestUrl = useRequestURL();
 
@@ -342,10 +340,10 @@ useHead(() => ({
           </UButton>
 
           <UButton
-            :to="{ name: 'index' }"
+            :to="{ name: 'products' }"
             color="primary"
           >
-            Ver categorias
+            Ver todas as peças
           </UButton>
         </template>
       </UEmpty>
@@ -409,10 +407,5 @@ useHead(() => ({
         v-html="sanitizeHtml(category.seo_content)"
       />
     </UPageBody>
-
-    <WhatsappButton
-      :to="whatsappHref"
-      aria-label="Falar com a Amoda no WhatsApp"
-    />
   </UPage>
 </template>

@@ -3,6 +3,7 @@ import { useAnalyticsEvent } from '~/composables/useAnalyticsEvent';
 import { makeGa4Item } from '~/utils/ga4';
 import type { CatalogProductCard } from '#shared/types/catalog';
 import { pricePresetToQuery } from '#shared/constants/priceFilters';
+import { buildCategoryMenu, flattenCategoryMenu } from '~/utils/categoryMenu';
 
 
 definePageMeta({ name: 'products' });
@@ -42,14 +43,12 @@ const { data: facets } = useFetch('/api/catalog/facets');
 const { data: categoriesResponse } = await useFetch('/api/categories/list');
 
 const categoriesNavigation = computed(() => ({
-  items: (categoriesResponse.value || [])
-    .filter((category: any) => category.parent_id)
-    .map((category: any) => ({
-      slug: category.slug,
-      name: category.name,
-      image: category.image,
-      active: false,
-    })),
+  items: flattenCategoryMenu(buildCategoryMenu(categoriesResponse.value || [])).map(category => ({
+    slug: category.slug,
+    name: category.name,
+    image: category.image,
+    active: false,
+  })),
 }));
 
 const products = computed(() => catalogResponse.value?.items || []);
@@ -92,8 +91,6 @@ const trackProductSelect = (product: CatalogProductCard) => {
   });
 };
 
-const { makeWhatsappHref } = useWhatsappLink();
-const whatsappHref = makeWhatsappHref(() => 'Olá! Preciso de ajuda para escolher peças na Amoda.');
 
 const title = 'Todos os Produtos | Roupa Feminina em Luanda — Amoda';
 const description = 'Vê todas as peças da Amoda em Luanda: vestidos, blusas, conjuntos e mais. Escolhe online, experimenta primeiro e paga só o que gostar.';
@@ -239,10 +236,5 @@ useHead(() => ({
         </div>
       </section>
     </UPageBody>
-
-    <WhatsappButton
-      :to="whatsappHref"
-      aria-label="Falar com a Amoda no WhatsApp"
-    />
   </UPage>
 </template>
