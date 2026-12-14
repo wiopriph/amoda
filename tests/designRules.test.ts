@@ -54,6 +54,15 @@ describe('правила дизайна витрины', () => {
     expect(offenders).toEqual([]);
   });
 
+  it('в корзине и оформлении нет розовых подложек и рамок', () => {
+    const orderFlowFiles = ['pages/cart.vue', 'pages/checkout.vue', 'components/Checkout/CouponLine.vue', 'components/Checkout/OptionGroup.vue'];
+    const offenders = storefrontFiles
+      .filter(file => orderFlowFiles.includes(file.path) && /\b(?:bg|border)-primary(?:\/\d+)?\b/.test(file.source))
+      .map(file => file.path);
+
+    expect(offenders).toEqual([]);
+  });
+
   it('заголовки не набираются font-black, для них есть утилиты heading-*', () => {
     // Код из SMS - не заголовок, там жирные цифры нужны для читаемости
     expect(findOffenders(/\bfont-black\b/, ['components/Auth/PhoneLogin.vue'])).toEqual([]);
