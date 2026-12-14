@@ -44,7 +44,7 @@ const showBorder = computed(() => !entry.value || entry.value.needsBorder || ent
     :class="[
       'inline-block shrink-0 rounded-full',
       showBorder ? 'border border-neutral-300' : '',
-      selected ? 'ring-2 ring-primary ring-offset-2' : '',
+      selected ? 'ring-2 ring-neutral-900 ring-offset-2' : '',
     ]"
   />
 </template>

@@ -64,12 +64,11 @@ onBeforeUnmount(() => {
   <div
     ref="bar"
     :class="isBarHidden ? '-translate-y-[150%] opacity-0' : ''"
-    class="sticky top-(--app-header-offset) z-30 -mx-2 mt-5 border-b border-neutral-100 bg-white/85 px-4 py-2.5 backdrop-blur transition-[transform,opacity] duration-200 ease-out supports-[backdrop-filter]:bg-white/75 sm:mx-0 sm:rounded-2xl sm:border"
+    class="sticky top-(--app-header-offset) z-30 -mx-2 mt-5 border-b border-neutral-100 bg-white px-4 py-2.5 transition-[transform,opacity] duration-200 ease-out sm:mx-0 sm:px-0"
   >
     <div class="flex items-center gap-2">
       <UButton
-        variant="solid"
-        color="neutral"
+        variant="outline"
         icon="i-lucide-sliders-horizontal"
         class="shrink-0"
         @click="emit('open')"
@@ -79,7 +78,8 @@ onBeforeUnmount(() => {
         <UBadge
           v-if="activeFilterCount"
           :label="String(activeFilterCount)"
-          color="primary"
+          color="neutral"
+          variant="outline"
           size="xs"
           class="ml-1"
         />
@@ -89,7 +89,7 @@ onBeforeUnmount(() => {
         <UBadge
           v-for="chip in activeChips"
           :key="chip.key"
-          color="primary"
+          color="neutral"
           variant="soft"
           class="shrink-0 cursor-pointer gap-1"
           @click="emit('removeChip', chip.key)"
@@ -105,7 +105,7 @@ onBeforeUnmount(() => {
         <button
           v-if="activeChips.length"
           type="button"
-          class="shrink-0 whitespace-nowrap text-xs font-medium text-toned hover:text-primary"
+          class="shrink-0 whitespace-nowrap text-xs font-medium text-toned underline-offset-2 hover:underline"
           @click="emit('clearAll')"
         >
           Limpar

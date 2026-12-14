@@ -129,7 +129,7 @@ const isOpen = computed({
           <button
             v-if="activeCount || staged.sort"
             type="button"
-            class="text-sm text-muted hover:text-primary"
+            class="text-sm text-muted underline-offset-2 hover:underline"
             @click="clearAll"
           >
             Limpar tudo
@@ -147,8 +147,8 @@ const isOpen = computed({
                 v-for="size in facets.sizes"
                 :key="size"
                 :class="staged.size === size
-                  ? 'border-primary bg-primary text-white'
-                  : 'border-neutral-200 bg-white text-toned hover:border-primary/50'"
+                  ? 'border-inverted bg-inverted text-inverted'
+                  : 'border-neutral-200 bg-white text-toned hover:border-neutral-900'"
                 type="button"
                 class="min-w-11 rounded-xl border px-4 py-2.5 text-sm font-semibold transition"
                 @click="toggle('size', size)"
@@ -179,7 +179,7 @@ const isOpen = computed({
                 />
 
                 <span
-                  :class="staged.cor === color ? 'text-primary font-semibold' : 'text-muted'"
+                  :class="staged.cor === color ? 'font-semibold text-highlighted' : 'text-muted'"
                   class="text-[11px]"
                 >
                   {{ colorLabel(color) }}
@@ -198,8 +198,8 @@ const isOpen = computed({
                 v-for="preset in PRICE_PRESETS"
                 :key="preset.value"
                 :class="staged.preco === preset.value
-                  ? 'border-primary bg-primary text-white'
-                  : 'border-neutral-200 bg-white text-toned hover:border-primary/50'"
+                  ? 'border-inverted bg-inverted text-inverted'
+                  : 'border-neutral-200 bg-white text-toned hover:border-neutral-900'"
                 type="button"
                 class="rounded-xl border px-4 py-2.5 text-sm font-medium transition"
                 @click="toggle('preco', preset.value)"
@@ -219,8 +219,8 @@ const isOpen = computed({
                 v-for="option in sortOptions"
                 :key="option.value"
                 :class="(staged.sort || 'new') === option.value
-                  ? 'border-primary bg-primary/5 text-primary'
-                  : 'border-neutral-200 text-toned hover:border-primary/50'"
+                  ? 'border-neutral-900 font-semibold text-highlighted'
+                  : 'border-neutral-200 text-toned hover:border-neutral-900'"
                 type="button"
                 class="flex items-center justify-between rounded-xl border px-4 py-3 text-sm font-medium transition"
                 @click="staged.sort = option.value === 'new' ? undefined : option.value"
