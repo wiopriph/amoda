@@ -10,9 +10,27 @@
 :root {
   /* Promo bar (h-7 in AppHeader) + UHeader height — top offset for elements that stick below the header */
   --app-header-offset: calc(var(--ui-header-height) + 1.75rem);
+  --app-tabbar-height: 0px;
 
   /* Чёрный интерфейса: кнопки и полоска над шапкой берут один и тот же цвет */
   --ui-bg-inverted: var(--ui-color-neutral-950);
+}
+
+/* На десктопе шапка ниже, под ней строка категорий: 2.5rem - её h-10 */
+@media (width >= 48rem) {
+  :root {
+    --ui-header-height: 3.5rem;
+    --app-header-offset: calc(var(--ui-header-height) + 1.75rem + 2.5rem);
+  }
+}
+
+/* Таб-бар есть только на телефоне; 3.5rem + 1px - его h-14 и верхняя рамка */
+@media (width < 48rem) {
+  .has-tab-bar {
+    --app-tabbar-height: calc(3.5rem + 1px + env(safe-area-inset-bottom));
+
+    padding-bottom: var(--app-tabbar-height);
+  }
 }
 
 @layer base {
