@@ -15,6 +15,7 @@ useHead({
     { property: 'og:description', content: description },
     { name: 'twitter:title', content: title },
     { name: 'twitter:description', content: description },
+    ...buildPageOgImageMeta('pickup-points', 'Amoda - showroom em Luanda'),
   ],
   link: [
     { rel: 'canonical', href: 'https://amoda.ao/pickup-points' },

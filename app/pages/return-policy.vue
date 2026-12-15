@@ -12,6 +12,7 @@ useHead(() => ({
     { property: 'og:description', content: description },
     { name: 'twitter:title', content: title },
     { name: 'twitter:description', content: description },
+    ...buildPageOgImageMeta('return-policy', 'Amoda - trocas e devoluções'),
   ],
   link: [
     { rel: 'canonical', href: 'https://amoda.ao/return-policy' },

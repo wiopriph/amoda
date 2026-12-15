@@ -12,6 +12,7 @@ useHead(() => ({
     { property: 'og:description', content: description },
     { name: 'twitter:title', content: title },
     { name: 'twitter:description', content: description },
+    ...buildPageOgImageMeta('terms-of-use', 'Amoda - termos de uso'),
   ],
   link: [
     { rel: 'canonical', href: 'https://amoda.ao/terms-of-use' },

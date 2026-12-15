@@ -47,4 +47,8 @@ node scripts/og-cards.mjs <slug>
 
 ### Запуск на всё
 
-Без аргументов скрипт пересоздаёт главную (`public/og-home.jpg`), раздел блога (`public/blog-assets/og-blog.jpg`) и все статьи. При полном запуске фото между статьями не повторяются, поэтому у статьи оно может отличаться от запуска по одному slug. `node scripts/og-cards.mjs home blog` - только две общие карточки.
+Без аргументов скрипт пересоздаёт главную (`public/og-home.jpg`), раздел блога (`public/blog-assets/og-blog.jpg`), страницы сайта (`public/og/<имя>.jpg`) и все статьи. При полном запуске фото между статьями не повторяются, поэтому у статьи оно может отличаться от запуска по одному slug. `node scripts/og-cards.mjs home blog` - только две общие карточки.
+
+### Страницы сайта
+
+У каталога и информационных страниц (`products`, `delivery`, `return-policy`, `contacts`, `pickup-points`, `terms-of-use`, `privacy-policy`) карточка лежит в `public/og/<имя>.jpg`. Для новой страницы: запись в `STATIC_CARDS` в `scripts/og-cards.mjs` (заголовок тот же, что на странице), путь в `PAGE_OG_IMAGES` в `app/utils/ogImageMeta.ts`, в мете страницы `...buildPageOgImageMeta('<имя>', '<подпись>')`, затем `node scripts/og-cards.mjs <имя>`.

@@ -15,6 +15,7 @@ useHead(() => ({
     { property: 'og:description', content: description },
     { name: 'twitter:title', content: title },
     { name: 'twitter:description', content: description },
+    ...buildPageOgImageMeta('privacy-policy', 'Amoda - política de privacidade'),
   ],
   link: [
     { rel: 'canonical', href: 'https://amoda.ao/privacy-policy' },

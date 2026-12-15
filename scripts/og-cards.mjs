@@ -4,8 +4,9 @@
 // в headless Chrome, поэтому нужны `npm run dev` и установленный Chrome.
 //
 // Использование:
-//   node scripts/og-cards.mjs                 - главная, раздел блога и все статьи
+//   node scripts/og-cards.mjs                 - главная, раздел блога, страницы сайта и все статьи
 //   node scripts/og-cards.mjs home blog       - только главная и раздел блога
+//   node scripts/og-cards.mjs delivery        - страница сайта (список в STATIC_CARDS)
 //   node scripts/og-cards.mjs <slug> <slug>   - только эти статьи
 // На статью выходит два файла: og.jpg и cover.webp. Подробности в CLAUDE.md.
 // Свой Chrome: CHROME_PATH=/path/to/chrome, свой адрес dev-сервера: OG_ORIGIN=http://localhost:3000
@@ -36,6 +37,8 @@ const CATEGORY_PHOTOS_LIMIT = 24;
 const MAX_PORTRAIT_RATIO = 2;
 const AUTO_COVER_STYLES = ['foto', 'triptico', 'dupla'];
 
+const pageOutput = name => resolve('public/og', `${name}.jpg`);
+
 const STATIC_CARDS = {
   home: {
     output: resolve('public/og-home.jpg'),
@@ -52,6 +55,14 @@ const STATIC_CARDS = {
     photoCategory: 'vestidos-longos',
     photoIndex: 1,
   },
+  // Страницы сайта: заголовок тот же, что стоит на самой странице. Карточки текстовые, без фото
+  'products': { output: pageOutput('products'), title: 'Todos os produtos', kicker: 'Colecção' },
+  'delivery': { output: pageOutput('delivery'), title: 'Escolhe online. Experimenta antes de pagar.', kicker: 'Como funciona' },
+  'return-policy': { output: pageOutput('return-policy'), title: 'Trocas e devoluções', kicker: 'Amoda' },
+  'contacts': { output: pageOutput('contacts'), title: 'Como podemos ajudar?', kicker: 'Contactos' },
+  'pickup-points': { output: pageOutput('pickup-points'), title: 'Showroom', kicker: 'Luanda' },
+  'terms-of-use': { output: pageOutput('terms-of-use'), title: 'Termos de Uso', kicker: 'Amoda' },
+  'privacy-policy': { output: pageOutput('privacy-policy'), title: 'Política de Privacidade', kicker: 'Amoda' },
 };
 
 const sleep = milliseconds => new Promise(resolveSleep => setTimeout(resolveSleep, milliseconds));
@@ -161,7 +172,7 @@ const buildJobs = async (targets) => {
     if (staticCard) {
       // У статичных карточек фото задано номером в выдаче категории, чтобы они не совпадали между собой
       const { output, photoCategory, photoIndex, ...card } = staticCard;
-      const photoUrl = (await fetchCategoryPhotos(photoCategory))[photoIndex] || null;
+      const photoUrl = photoCategory ? (await fetchCategoryPhotos(photoCategory))[photoIndex] || null : null;
 
       jobs.push({ name, output, card: { ...card, photoUrl } });
       continue;

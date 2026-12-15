@@ -39,6 +39,7 @@ useHead(() => ({
     { property: 'og:description', content: description },
     { name: 'twitter:title', content: title },
     { name: 'twitter:description', content: description },
+    ...buildPageOgImageMeta('delivery', 'Amoda - experimenta antes de pagar'),
   ],
   link: [
     { rel: 'canonical', href: 'https://amoda.ao/delivery' },

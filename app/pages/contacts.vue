@@ -21,6 +21,7 @@ useHead(() => ({
     { property: 'og:description', content: description },
     { name: 'twitter:title', content: title },
     { name: 'twitter:description', content: description },
+    ...buildPageOgImageMeta('contacts', 'Amoda - contactos'),
   ],
   link: [
     { rel: 'canonical', href: 'https://amoda.ao/contacts' },

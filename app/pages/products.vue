@@ -113,6 +113,7 @@ useHead(() => ({
     { property: 'og:description', content: description },
     { name: 'twitter:title', content: title },
     { name: 'twitter:description', content: description },
+    ...buildPageOgImageMeta('products', 'Amoda - todos os produtos'),
   ],
   link: [
     { rel: 'canonical', href: canonicalUrl.value },
