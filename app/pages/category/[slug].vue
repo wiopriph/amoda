@@ -5,6 +5,7 @@ import { makeGa4Item } from '~/utils/ga4';
 import { sanitizeHtml } from '~/utils/sanitizeHtml';
 import { CURRENCY } from '~/constants/currency';
 import { PRODUCTS_PER_PAGE } from '~/constants/catalog';
+import { OG_CARD } from '~/utils/ogCard';
 import type { CatalogProductCard } from '#shared/types/catalog';
 import { pricePresetToQuery } from '#shared/constants/priceFilters';
 
@@ -161,9 +162,18 @@ const requestUrl = useRequestURL();
 
 const title = computed(() => category.value?.seo_title || `${categoryTitle.value} em Luanda | Amoda`);
 const description = computed(() => category.value?.seo_description || `Encontra ${categoryTitle.value} na Amoda em Luanda. Escolhe online sem pagar, experimenta primeiro e leva apenas o que gostares.`);
-const ogImage = computed(() => category.value?.image || 'https://amoda.ao/logo.webp');
-// category images are cropped to 400×400 on upload; the logo fallback is 2048×2048
-const ogImageSize = computed(() => category.value?.image ? '400' : '2048');
+// Карточка для шаринга из админки; без неё квадратная картинка категории (400) или логотип (2048)
+const ogImage = computed(() => {
+  if (category.value?.og_image) {
+    return { url: category.value.og_image, width: OG_CARD.width, height: OG_CARD.height };
+  }
+
+  if (category.value?.image) {
+    return { url: category.value.image, width: 400, height: 400 };
+  }
+
+  return { url: 'https://amoda.ao/logo.webp', width: 2048, height: 2048 };
+});
 const canonicalUrl = computed(() => {
   // Paginated pages are self-canonical so Google indexes products beyond page 1;
   // filter/sort params are intentionally dropped
@@ -228,13 +238,15 @@ useHead(() => ({
     { property: 'og:url', content: canonicalUrl.value },
     { property: 'og:title', content: title.value },
     { property: 'og:description', content: description.value },
-    { property: 'og:image', content: ogImage.value },
-    { property: 'og:image:width', content: ogImageSize.value },
-    { property: 'og:image:height', content: ogImageSize.value },
+    { property: 'og:image', content: ogImage.value.url },
+    { property: 'og:image:secure_url', content: ogImage.value.url },
+    { property: 'og:image:width', content: String(ogImage.value.width) },
+    { property: 'og:image:height', content: String(ogImage.value.height) },
     { property: 'og:image:alt', content: categoryTitle.value },
     { name: 'twitter:title', content: title.value },
     { name: 'twitter:description', content: description.value },
-    { name: 'twitter:image', content: ogImage.value },
+    { name: 'twitter:image', content: ogImage.value.url },
+    { name: 'twitter:image:alt', content: categoryTitle.value },
   ],
   link: [
     { rel: 'canonical', href: canonicalUrl.value },

@@ -77,7 +77,7 @@ export default defineEventHandler(async (event): Promise<CatalogListResponse> =>
   if (query.slug) {
     const { data: category, error: catErr } = await supabase
       .from('categories')
-      .select('id, name, slug, parent_id, image, seo_title, seo_description, seo_content, h1_override')
+      .select('id, name, slug, parent_id, image, og_image, seo_title, seo_description, seo_content, h1_override')
       .eq('slug', String(query.slug))
       .maybeSingle();
 

@@ -8,6 +8,7 @@ interface CategoryRow {
   slug: string
   active: boolean
   parent_id: number | null
+  og_image: string | null
 }
 
 interface Category extends CategoryRow {
@@ -21,7 +22,7 @@ export default defineEventHandler(async (event) => {
 
   const { data, error } = await client
     .from('categories')
-    .select('id, name, slug, active, parent_id')
+    .select('id, name, slug, active, parent_id, og_image')
     .order('id', { ascending: true });
 
   if (error) {

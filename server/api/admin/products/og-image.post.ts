@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { serverSupabaseServiceRole } from '#supabase/server';
 import { assertAdmin } from '~~/server/utils/assertAdmin';
 import { assertUploadedJpeg } from '~~/server/utils/uploads';
-import { getProductStoragePath } from '~~/server/utils/productOgImage';
+import { getStoragePath } from '~~/server/utils/storagePath';
 
 
 export default defineEventHandler(async (event) => {
@@ -62,7 +62,7 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 500, statusMessage: updateError.message });
   }
 
-  const previousPath = getProductStoragePath(product.og_image);
+  const previousPath = getStoragePath(product.og_image, 'products');
 
   if (previousPath) {
     await client.storage.from('products').remove([previousPath]);

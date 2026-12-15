@@ -20,6 +20,7 @@ type Category = {
   parent_id: number | null
   active: boolean
   image: string | null
+  'og_image': string | null
   seo_title: string | null
   seo_description: string | null
   seo_content: string | null
@@ -79,6 +80,48 @@ const parentOptions = computed(() => [
     .map(c => ({ label: c.name, value: c.id })),
 ]);
 
+const { generateCategoryOgCard } = useOgCard();
+const isGeneratingOgCard = ref(false);
+const ogPhotoUrl = ref<string | null>(null);
+
+// Фото для карточки выбирает админ из товаров категории; сервер его не помнит, только готовую карточку
+const { data: ogPhotos } = useLazyFetch('/api/admin/categories/og-photos', {
+  query: { id: route.params.id },
+  server: false,
+  transform: (response: { photos: string[] }) => response.photos,
+  default: () => [] as string[],
+});
+
+// Превью 480px лежит рядом с мастером; у старых фото без суффикса его нет
+const toOgPhotoThumb = (photoUrl: string) => photoUrl.replace(/_m\.webp$/, '_s.webp');
+
+const generateOgCardFromPhoto = async (photoUrl: string) => {
+  if (!category.value?.id || isGeneratingOgCard.value) {
+    return;
+  }
+
+  isGeneratingOgCard.value = true;
+  ogPhotoUrl.value = photoUrl;
+
+  try {
+    await generateCategoryOgCard({
+      categoryId: category.value.id,
+      name: category.value.name,
+      photoUrl,
+    });
+
+    await refreshCategory();
+  } catch (error: any) {
+    toast.add({
+      title: 'Imagem de partilha',
+      description: error?.data?.statusMessage || error?.message || 'Não foi possível gerar a imagem de partilha.',
+      color: 'warning',
+    });
+  } finally {
+    isGeneratingOgCard.value = false;
+  }
+};
+
 const isSaving = ref(false);
 
 const saveCategory = async () => {
@@ -100,7 +143,18 @@ const saveCategory = async () => {
       },
     });
 
+    const nameBefore = category.value!.name;
+
     await refreshCategory();
+
+    // Фото карточки не хранится, поэтому после переименования её пересоздаёт админ, выбрав фото заново
+    if (category.value?.og_image && category.value.name !== nameBefore) {
+      toast.add({
+        title: 'Imagem de partilha',
+        description: 'O nome mudou: escolhe a foto outra vez para atualizar a imagem de partilha.',
+        color: 'warning',
+      });
+    }
 
     toast.add({
       title: 'Sucesso',
@@ -237,6 +291,55 @@ const deleteCategory = async () => {
                 label="Categoria ativa"
               />
             </UFormField>
+          </div>
+
+          <USeparator label="Imagem de partilha" />
+
+          <div class="space-y-3">
+            <p class="text-sm text-muted">
+              Aparece quando o link da categoria é enviado no WhatsApp ou nas redes sociais.
+            </p>
+
+            <img
+              v-if="category.og_image"
+              :src="category.og_image"
+              alt="Imagem de partilha da categoria"
+              width="1200"
+              height="630"
+              class="w-full max-w-xl border border-neutral-200"
+            >
+
+            <template v-if="ogPhotos.length">
+              <p class="text-sm text-muted">
+                Escolhe a foto: a imagem é gerada ao clicar.
+              </p>
+
+              <div class="flex flex-wrap gap-2">
+                <button
+                  v-for="photoUrl in ogPhotos"
+                  :key="photoUrl"
+                  type="button"
+                  class="border-2 disabled:opacity-50"
+                  :class="photoUrl === ogPhotoUrl ? 'border-neutral-950' : 'border-transparent hover:border-neutral-300'"
+                  :disabled="isGeneratingOgCard"
+                  @click="generateOgCardFromPhoto(photoUrl)"
+                >
+                  <img
+                    :src="toOgPhotoThumb(photoUrl)"
+                    alt=""
+                    loading="lazy"
+                    class="h-28 w-[84px] object-cover object-top"
+                  >
+                </button>
+              </div>
+            </template>
+
+            <p
+              v-else
+              class="text-sm text-muted"
+            >
+              A categoria ainda não tem produtos com foto.
+            </p>
           </div>
 
           <USeparator label="Imagem" />

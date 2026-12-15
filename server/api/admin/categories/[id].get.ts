@@ -14,7 +14,7 @@ export default defineEventHandler(async (event) => {
 
   const { data, error } = await client
     .from('categories')
-    .select('id, name, slug, parent_id, active, image, seo_title, seo_description, seo_content, h1_override')
+    .select('id, name, slug, parent_id, active, image, og_image, seo_title, seo_description, seo_content, h1_override')
     .eq('id', Number(id))
     .single();
 

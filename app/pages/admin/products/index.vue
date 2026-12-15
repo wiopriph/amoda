@@ -129,7 +129,7 @@ type PendingOgCard = {
 };
 
 const toast = useToast();
-const { generateOgCard } = useProductOgCard();
+const { generateProductOgCard } = useOgCard();
 const isGeneratingOgCards = ref(false);
 const ogCardsProgress = ref('');
 
@@ -151,7 +151,7 @@ const generateMissingOgCards = async () => {
       ogCardsProgress.value = `${doneCount + failedCount + 1}/${pendingCards.length}`;
 
       try {
-        await generateOgCard({
+        await generateProductOgCard({
           productId: pendingCard.id,
           title: pendingCard.title,
           categoryName: pendingCard.categoryName,

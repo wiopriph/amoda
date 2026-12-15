@@ -124,7 +124,7 @@ const toast = useToast();
 const getOperationErrorText = (error: any, fallback: string) =>
   error?.data?.statusMessage || error?.data?.message || error?.message || fallback;
 
-const { generateOgCard } = useProductOgCard();
+const { generateProductOgCard } = useOgCard();
 const isGeneratingOgCard = ref(false);
 
 const ogCardSource = computed(() => {
@@ -150,7 +150,7 @@ const regenerateOgCard = async () => {
   isGeneratingOgCard.value = true;
 
   try {
-    await generateOgCard(ogCardSource.value);
+    await generateProductOgCard(ogCardSource.value);
     await refreshProduct();
   } catch (error: any) {
     toast.add({

@@ -1,6 +1,6 @@
 import { serverSupabaseServiceRole } from '#supabase/server';
 import { assertAdmin } from '~~/server/utils/assertAdmin';
-import { getProductStoragePath } from '~~/server/utils/productOgImage';
+import { getStoragePath } from '~~/server/utils/storagePath';
 
 
 type ProductVariantImageRow = {
@@ -58,7 +58,7 @@ export default defineEventHandler(async (event) => {
         .map(image => image.url),
       productRow.og_image,
     ]
-      .map(imageUrl => getProductStoragePath(imageUrl))
+      .map(imageUrl => getStoragePath(imageUrl, 'products'))
       .filter((path): path is string => Boolean(path)),
   )];
 

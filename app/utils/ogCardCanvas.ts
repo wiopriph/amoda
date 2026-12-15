@@ -44,7 +44,7 @@ const setTracking = (context: CanvasRenderingContext2D, fontSize: number, tracki
   (context as CanvasRenderingContext2D & { letterSpacing?: string }).letterSpacing = `${(fontSize * tracking).toFixed(2)}px`;
 };
 
-export async function renderProductOgCard({ title, kicker, photoUrl }: OgCardInput): Promise<Blob> {
+export async function renderOgCard({ title, kicker, photoUrl }: OgCardInput): Promise<Blob> {
   const [logo, photo] = await Promise.all([
     loadLogo(),
     loadPhoto(photoUrl),

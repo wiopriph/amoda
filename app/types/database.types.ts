@@ -136,6 +136,7 @@ export type Database = {
           h1_override: string | null
           id: number
           image: string | null
+          og_image: string | null
           name: string
           parent_id: number | null
           seo_content: string | null
@@ -151,6 +152,7 @@ export type Database = {
           h1_override?: string | null
           id?: number
           image?: string | null
+          og_image?: string | null
           name: string
           parent_id?: number | null
           seo_content?: string | null
@@ -165,6 +167,7 @@ export type Database = {
           h1_override?: string | null
           id?: number
           image?: string | null
+          og_image?: string | null
           name?: string
           parent_id?: number | null
           seo_content?: string | null

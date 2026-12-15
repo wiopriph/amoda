@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { OG_TEXT_WIDTH, fitOgTitle, pickOgPhotoUrl } from '~/utils/ogCard';
+import { OG_TEXT_WIDTH, fitOgTitle, pickCategoryOgPhotos, pickOgPhotoUrl } from '~/utils/ogCard';
 
 
 // Условная ширина: полкегля на символ, как у среднего серифа
@@ -57,5 +57,33 @@ describe('фото для карточки', () => {
     expect(pickOgPhotoUrl([{ active: false, images: [{ url: 'only.webp' }] }])).toBe('only.webp');
     expect(pickOgPhotoUrl([{ active: true, images: [] }])).toBeNull();
     expect(pickOgPhotoUrl(null)).toBeNull();
+  });
+});
+
+describe('фото-кандидаты для карточки категории', () => {
+  const lingerie = [1, 2, 3, 4].map(number => ({ categoryId: 23, photoUrl: `calcinha-${number}.webp` }));
+  const dresses = [1, 2, 3, 4, 5].map(number => ({ categoryId: 4, photoUrl: `vestido-${number}.webp` }));
+  const jumpsuits = [{ categoryId: 9, photoUrl: 'macacao-1.webp' }];
+
+  it('у корневой категории кандидаты чередуются по подкатегориям, начиная с самой крупной', () => {
+    // Свежее всех бельё: без чередования оно заняло бы все первые места
+    expect(pickCategoryOgPhotos([...lingerie, ...dresses, ...jumpsuits], 1, 5)).toEqual([
+      'vestido-1.webp',
+      'calcinha-1.webp',
+      'macacao-1.webp',
+      'vestido-2.webp',
+      'calcinha-2.webp',
+    ]);
+  });
+
+  it('товары самой категории идут раньше товаров подкатегорий', () => {
+    const own = [{ categoryId: 1, photoUrl: 'proprio.webp' }];
+
+    expect(pickCategoryOgPhotos([...lingerie, ...own], 1, 2)).toEqual(['proprio.webp', 'calcinha-1.webp']);
+  });
+
+  it('повторы убираются, пустой список даёт пустой результат', () => {
+    expect(pickCategoryOgPhotos([...jumpsuits, ...jumpsuits], 9, 5)).toEqual(['macacao-1.webp']);
+    expect(pickCategoryOgPhotos([], 1, 5)).toEqual([]);
   });
 });

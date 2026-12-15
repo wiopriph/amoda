@@ -118,3 +118,41 @@ export const pickOgPhotoUrl = (variants: OgVariant[] | null | undefined): string
 
   return firstImage?.url ?? null;
 };
+
+type CategoryPhotoCandidate = {
+  categoryId: number
+  photoUrl: string
+};
+
+// Фото-кандидаты для карточки категории. Товары приходят от свежих к старым; сначала идут
+// товары самой категории, затем по одному из каждой подкатегории по кругу, от крупных к мелким:
+// иначе у корневой категории все кандидаты оказываются из одной подкатегории с последним завозом
+export const pickCategoryOgPhotos = (
+  candidates: CategoryPhotoCandidate[],
+  ownCategoryId: number,
+  limit: number,
+): string[] => {
+  const queues = new Map<number, string[]>();
+
+  for (const candidate of candidates) {
+    queues.set(candidate.categoryId, [...(queues.get(candidate.categoryId) ?? []), candidate.photoUrl]);
+  }
+
+  const ownPhotos = queues.get(ownCategoryId) ?? [];
+
+  queues.delete(ownCategoryId);
+
+  const subcategoryQueues = [...queues.values()].sort((left, right) => right.length - left.length);
+  const longestQueue = Math.max(0, ...subcategoryQueues.map(queue => queue.length));
+  const photos = [...ownPhotos];
+
+  for (let round = 0; round < longestQueue; round += 1) {
+    for (const queue of subcategoryQueues) {
+      if (queue[round]) {
+        photos.push(queue[round]!);
+      }
+    }
+  }
+
+  return [...new Set(photos)].slice(0, limit);
+};
