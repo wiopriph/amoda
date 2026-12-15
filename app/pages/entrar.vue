@@ -23,61 +23,75 @@ if (user.value) {
 
 const onSignedIn = () => navigateTo(redirectTarget.value || resolveHomeRoute());
 
-const benefits = [
-  { icon: 'i-lucide-list', title: 'Acompanha os teus pedidos' },
-  { icon: 'i-heroicons-heart', title: 'Guarda favoritos' },
-  { icon: 'i-lucide-zap', title: 'Pedidos mais rápidos' },
-];
+const benefits = ['Acompanha os teus pedidos', 'Guarda favoritos', 'Pedidos mais rápidos'];
 </script>
 
 <template>
   <UPage>
-    <UPageBody class="mx-auto max-w-lg sm:px-6 lg:px-8">
-      <section class="px-2 sm:px-0">
-        <h1 class="heading-page">
-          Entra na Amoda
-        </h1>
+    <UPageBody>
+      <div class="mx-auto grid max-w-5xl gap-10 px-2 sm:px-0 lg:grid-cols-2 lg:items-stretch lg:gap-16 lg:py-10">
+        <section class="mx-auto w-full max-w-md lg:py-6">
+          <p class="text-xs font-semibold uppercase tracking-[0.35em] text-muted">
+            A tua conta
+          </p>
 
-        <p class="mt-2 text-sm leading-6 text-muted sm:text-base">
-          Só precisas do teu número. Enviamos um código por SMS, sem palavras-passe.
-        </p>
+          <h1 class="heading-page mt-3">
+            Entra na Amoda
+          </h1>
 
-        <div class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-toned">
-          <div
-            v-for="item in benefits"
-            :key="item.title"
-            class="flex items-center gap-2"
-          >
-            <UIcon
-              :name="item.icon"
-              class="size-4 text-primary"
-            />
+          <p class="mt-3 text-sm leading-6 text-muted sm:text-base">
+            Só precisas do teu número. Enviamos um código por SMS, sem palavras-passe.
+          </p>
 
-            <span v-text="item.title" />
-          </div>
-        </div>
-      </section>
+          <AuthPhoneLogin
+            class="mt-7"
+            @success="onSignedIn"
+          />
 
-      <UCard class="mt-5">
-        <AuthPhoneLogin @success="onSignedIn" />
-      </UCard>
+          <p class="mt-5 text-xs leading-5 text-muted">
+            Ao entrar, aceitas os
+            <NuxtLink :to="{ name: 'terms-of-use' }">
+              <span
+                class="underline underline-offset-2"
+                v-text="'termos de uso'"
+              />
+            </NuxtLink>
+            e a
+            <NuxtLink :to="{ name: 'privacy-policy' }">
+              <span
+                class="underline underline-offset-2"
+                v-text="'política de privacidade'"
+              />
+            </NuxtLink>
 
-      <p class="mt-4 text-center text-xs leading-5 text-muted">
-        Ao entrar, aceitas os
-        <NuxtLink
-          :to="{ name: 'terms-of-use' }"
-          class="underline underline-offset-2"
-        >
-          termos de uso
-        </NuxtLink>
-        e a
-        <NuxtLink
-          :to="{ name: 'privacy-policy' }"
-          class="underline underline-offset-2"
-        >
-          política de privacidade
-        </NuxtLink>.
-      </p>
+            <span>.</span>
+          </p>
+        </section>
+
+        <aside class="flex flex-col justify-center bg-neutral-50 px-6 py-8 sm:px-10 lg:px-12">
+          <p class="text-xs font-semibold uppercase tracking-[0.35em] text-muted">
+            Com a tua conta
+          </p>
+
+          <ol class="mt-5 divide-y divide-neutral-200">
+            <li
+              v-for="(benefit, index) in benefits"
+              :key="benefit"
+              class="flex items-baseline gap-5 py-4"
+            >
+              <span
+                class="font-display text-2xl text-muted"
+                v-text="`0${index + 1}`"
+              />
+
+              <span
+                class="font-display text-xl text-highlighted sm:text-2xl"
+                v-text="benefit"
+              />
+            </li>
+          </ol>
+        </aside>
+      </div>
     </UPageBody>
   </UPage>
 </template>

@@ -72,8 +72,7 @@ describe('правила дизайна витрины', () => {
   });
 
   it('заголовки не набираются font-black, для них есть утилиты heading-*', () => {
-    // Код из SMS - не заголовок, там жирные цифры нужны для читаемости
-    expect(findOffenders(/\bfont-black\b/, ['components/Auth/PhoneLogin.vue'])).toEqual([]);
+    expect(findOffenders(/\bfont-black\b/)).toEqual([]);
   });
 
   it('пилюль нет: rounded-full только у круглого по смыслу', () => {

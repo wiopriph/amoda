@@ -16,6 +16,12 @@ const render = () => {
 
   widgetId = turnstile.render(container.value, {
     sitekey: turnstileSiteKey,
+    // flexible тянет виджет на ширину формы вместо фиксированных 300px
+    size: 'flexible',
+    theme: 'light',
+    language: 'pt',
+    // Виджет скрыт, пока Cloudflare не потребует нажать галочку
+    appearance: 'interaction-only',
     callback: (value: string) => {
       token.value = value;
     },
