@@ -70,7 +70,7 @@ onBeforeUnmount(() => {
       <UButton
         variant="outline"
         icon="i-lucide-sliders-horizontal"
-        class="shrink-0"
+        class="shrink-0 px-4 py-[9px] font-normal text-toned"
         @click="emit('open')"
       >
         Filtrar

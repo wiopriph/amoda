@@ -16,6 +16,9 @@
   --ui-bg-inverted: var(--ui-color-neutral-950);
   --ui-primary: var(--ui-color-neutral-950);
 
+  /* Рамка контурных кнопок и полей Nuxt UI та же, что у чипов и размеров (border-neutral-200) */
+  --ui-border-accented: var(--ui-color-neutral-200);
+
   /* Углы прямые: от этой переменной считаются все rounded-xs..3xl; круглым остаётся только rounded-full */
   --ui-radius: 0;
 }

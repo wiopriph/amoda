@@ -145,7 +145,7 @@ const startShoppingTo = { name: 'products' } as const;
 
 <template>
   <UPage>
-    <UPageBody class="mx-auto max-w-6xl sm:px-6 lg:px-8">
+    <UPageBody class="mx-auto mt-2 max-w-6xl sm:mt-4 sm:px-6 lg:mt-6 lg:px-8">
       <HomeHero :look="heroLook" />
 
       <HomeCategories
