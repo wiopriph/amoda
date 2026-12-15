@@ -41,22 +41,13 @@ const hasOrders = computed(() => Boolean(orders.value?.length));
       :orders="orders || []"
     />
 
-    <UEmpty
+    <EmptyState
       v-else
-      variant="naked"
+      :actions="[{ label: 'Ver novidades', to: { name: 'products' } }]"
       icon="i-lucide-list"
       title="Ainda não tens pedidos."
       description="Quando fizeres um pedido no site, ele aparece aqui."
-    >
-      <template #actions>
-        <UButton
-          :to="{ name: 'products' }"
-          color="primary"
-        >
-          Ver novidades
-        </UButton>
-      </template>
-    </UEmpty>
+    />
 
     <UButton
       v-if="isAdmin"

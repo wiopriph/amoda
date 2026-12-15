@@ -123,9 +123,8 @@ const conditions = (coupon: AccountCoupon) => {
       </li>
     </ul>
 
-    <UEmpty
+    <EmptyState
       v-else
-      variant="naked"
       icon="i-lucide-ticket"
       title="Ainda não tens cupões."
       description="Quando tiveres um desconto disponível, ele aparece aqui."

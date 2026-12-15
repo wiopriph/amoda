@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { EmptyStateAction } from '~/components/EmptyState.vue';
 import { useAnalyticsEvent } from '~/composables/useAnalyticsEvent';
 import { makeGa4Item } from '~/utils/ga4';
 import { PRODUCTS_PER_PAGE } from '~/constants/catalog';
@@ -119,6 +120,11 @@ useHead(() => ({
     { rel: 'canonical', href: canonicalUrl.value },
   ],
 }));
+
+const emptyActions = computed<EmptyStateAction[]>(() => [
+  ...(activeFilterCount.value ? [{ label: 'Limpar filtros', onClick: clearAllFilters }] : []),
+  { label: 'Voltar ao início', to: { name: 'index' } },
+]);
 </script>
 
 <template>
@@ -158,30 +164,13 @@ useHead(() => ({
         class="mt-6"
       />
 
-      <UEmpty
+      <EmptyState
         v-else-if="!products.length"
-        class="mt-6"
+        :actions="emptyActions"
         icon="i-lucide-shirt"
         title="Nenhum produto encontrado."
         description="Tente limpar os filtros ou fale connosco — podemos ajudar a encontrar."
-      >
-        <template #actions>
-          <UButton
-            v-if="activeFilterCount"
-            variant="soft"
-            @click="clearAllFilters"
-          >
-            Limpar filtros
-          </UButton>
-
-          <UButton
-            :to="{ name: 'index' }"
-            variant="soft"
-          >
-            Voltar ao início
-          </UButton>
-        </template>
-      </UEmpty>
+      />
 
       <section
         v-else

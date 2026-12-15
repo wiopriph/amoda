@@ -151,23 +151,13 @@ watchCartCoupon();
         A tua escolha
       </h1>
 
-      <UEmpty
+      <EmptyState
         v-if="!cartItems.length"
-        class="mt-6"
+        :actions="[{ label: 'Ver produtos', to: { name: 'products' } }]"
         icon="i-heroicons-shopping-bag"
         title="A tua escolha está vazia"
         description="Escolhe algumas peças para experimentar. Não precisas de pagar agora."
-      >
-        <template #actions>
-          <UButton
-            :to="{ name: 'products' }"
-            color="primary"
-            size="lg"
-          >
-            Ver produtos
-          </UButton>
-        </template>
-      </UEmpty>
+      />
 
       <template v-else>
         <div class="mt-4 grid gap-8 lg:grid-cols-[1fr_360px] lg:items-start lg:gap-12">

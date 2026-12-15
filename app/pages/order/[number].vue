@@ -83,12 +83,11 @@ useHead({
         A carregar reserva...
       </UCard>
 
-      <UAlert
+      <EmptyState
         v-else-if="orderError || !order"
-        color="error"
-        variant="soft"
-        icon="i-heroicons-exclamation-triangle"
-        description="Reserva não encontrada"
+        :actions="[{ label: 'Ver produtos', to: { name: 'products' } }]"
+        icon="i-lucide-receipt"
+        title="Reserva não encontrada"
       />
 
       <template v-else>

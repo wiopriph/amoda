@@ -136,6 +136,10 @@ describe('правила дизайна витрины', () => {
     expect(findOffenders(/class="[^"]*\bfixed\b[^"]*\b(?:bottom-0|inset-0)\b/, pagesWithoutTabBar)).toEqual([]);
   });
 
+  it('пустые экраны собирает только EmptyState', () => {
+    expect(findOffenders(/<UEmpty\b/)).toEqual([]);
+  });
+
   it('корзина называется только "escolha"', () => {
     // Юридический текст и сообщение для менеджера в WhatsApp остаются как есть
     const allowedPaths = ['pages/terms-of-use.vue', 'composables/useWhatsappLink.ts'];

@@ -133,9 +133,8 @@ useHead(() => ({
         </p>
       </section>
 
-      <UEmpty
+      <EmptyState
         v-if="!articles.length"
-        class="mt-6"
         icon="i-lucide-newspaper"
         title="Ainda não há artigos."
         description="Os primeiros guias de moda estão a caminho. Volte em breve!"

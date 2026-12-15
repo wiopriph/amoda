@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { EmptyStateAction } from '~/components/EmptyState.vue';
 /* eslint-disable camelcase */
 import { useAnalyticsEvent } from '~/composables/useAnalyticsEvent';
 import { makeGa4Item } from '~/utils/ga4';
@@ -256,6 +257,11 @@ useHead(() => ({
     { type: 'application/ld+json', innerHTML: JSON.stringify(itemListSchema.value) },
   ],
 }));
+
+const emptyActions = computed<EmptyStateAction[]>(() => [
+  ...(activeFilterCount.value ? [{ label: 'Limpar filtros', onClick: clearAllFilters }] : []),
+  { label: 'Ver todas as peças', to: { name: 'products' } },
+]);
 </script>
 
 <template>
@@ -332,29 +338,13 @@ useHead(() => ({
         @apply="applyFilters"
       />
 
-      <UEmpty
+      <EmptyState
         v-if="!isCatalogPending && !categoryProducts.length"
-        class="mt-6"
+        :actions="emptyActions"
+        icon="i-lucide-shirt"
         title="Ainda não há itens nesta categoria."
         description="Nenhum produto com estes filtros. Tente outro tamanho ou veja outras categorias."
-      >
-        <template #actions>
-          <UButton
-            v-if="activeFilterCount"
-            variant="soft"
-            @click="clearAllFilters"
-          >
-            Limpar filtros
-          </UButton>
-
-          <UButton
-            :to="{ name: 'products' }"
-            color="primary"
-          >
-            Ver todas as peças
-          </UButton>
-        </template>
-      </UEmpty>
+      />
 
       <section
         v-else

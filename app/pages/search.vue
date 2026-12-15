@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { EmptyStateAction } from '~/components/EmptyState.vue';
 import { useAnalyticsEvent } from '~/composables/useAnalyticsEvent';
 import { makeGa4Item } from '~/utils/ga4';
 import { PRODUCTS_PER_PAGE } from '~/constants/catalog';
@@ -125,6 +126,12 @@ onMounted(() => {
 
 const { makeWhatsappHref } = useWhatsappLink();
 const whatsappHref = makeWhatsappHref(() => `Olá! Estou à procura de: ${submittedQuery.value || 'uma peça'}. Podem ajudar?`);
+
+const emptyActions = computed<EmptyStateAction[]>(() => [
+  ...(activeFilterCount.value ? [{ label: 'Limpar filtros', onClick: clearAllFilters }] : []),
+  { label: 'Ver produtos', to: { name: 'index' } },
+  { label: 'Pedir ajuda no WhatsApp', to: whatsappHref.value, target: '_blank', icon: 'i-simple-icons-whatsapp' },
+]);
 </script>
 
 <template>
@@ -174,29 +181,12 @@ const whatsappHref = makeWhatsappHref(() => `Olá! Estou à procura de: ${submit
         @apply="applyFilters"
       />
 
-      <section
+      <EmptyState
         v-if="!submittedQuery"
-        class="mt-6"
-      >
-        <UCard>
-          <div class="flex flex-col items-center py-10 text-center">
-            <div class="flex size-14 items-center justify-center rounded-2xl bg-neutral-100 text-highlighted">
-              <UIcon
-                name="i-lucide-search"
-                class="size-7"
-              />
-            </div>
-
-            <h2 class="mt-4 heading-title">
-              O que procuras hoje?
-            </h2>
-
-            <p class="mt-2 max-w-sm text-sm leading-6 text-muted">
-              Escreve o nome da peça — vestido, biquíni, conjunto — e vê o que temos para ti.
-            </p>
-          </div>
-        </UCard>
-      </section>
+        icon="i-lucide-search"
+        title="O que procuras hoje?"
+        description="Escreve o nome da peça — vestido, biquíni, conjunto — e vê o que temos para ti."
+      />
 
       <CatalogGrid
         v-else-if="isSearchPending"
@@ -204,39 +194,13 @@ const whatsappHref = makeWhatsappHref(() => `Olá! Estou à procura de: ${submit
         class="mt-6"
       />
 
-      <UEmpty
+      <EmptyState
         v-else-if="!searchResults.length"
-        class="mt-6"
+        :actions="emptyActions"
+        :description="`Não encontrámos nada para «${submittedQuery}». Tente outra palavra ou fale connosco — podemos ajudar a encontrar.`"
         icon="i-lucide-search-x"
         title="Nenhum resultado encontrado."
-        :description="`Não encontrámos nada para «${submittedQuery}». Tente outra palavra ou fale connosco — podemos ajudar a encontrar.`"
-      >
-        <template #actions>
-          <UButton
-            v-if="activeFilterCount"
-            variant="soft"
-            @click="clearAllFilters"
-          >
-            Limpar filtros
-          </UButton>
-
-          <UButton
-            :to="whatsappHref"
-            target="_blank"
-            color="success"
-            icon="i-simple-icons-whatsapp"
-          >
-            Pedir ajuda no WhatsApp
-          </UButton>
-
-          <UButton
-            :to="{ name: 'index' }"
-            variant="soft"
-          >
-            Ver produtos
-          </UButton>
-        </template>
-      </UEmpty>
+      />
 
       <section
         v-else

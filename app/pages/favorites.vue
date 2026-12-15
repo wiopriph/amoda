@@ -71,22 +71,13 @@ const favoriteCards = computed(() => items.value.map(item => ({
       </p>
     </section>
 
-    <UEmpty
+    <EmptyState
       v-if="isEmpty"
-      variant="naked"
+      :actions="[{ label: 'Ver novidades', to: { name: 'index' } }]"
       icon="i-heroicons-heart"
       title="Ainda não guardaste nada."
       description="Toca no coração de um artigo para o guardar aqui."
-    >
-      <template #actions>
-        <UButton
-          :to="{ name: 'index' }"
-          color="primary"
-        >
-          Ver novidades
-        </UButton>
-      </template>
-    </UEmpty>
+    />
 
     <CatalogGrid v-else>
       <ProductCard

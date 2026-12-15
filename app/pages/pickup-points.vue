@@ -148,9 +148,8 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Quero ajuda com o showroom da
       title="Erro ao carregar o showroom."
     />
 
-    <UAlert
+    <EmptyState
       v-else-if="pickupPoints.length === 0"
-      variant="soft"
       icon="i-lucide-map-pin"
       title="Ainda não há showroom disponível."
     />
