@@ -13,6 +13,9 @@ export const OG_CARD = {
 } as const;
 
 export const OG_TEXT_WIDTH = OG_CARD.width - OG_CARD.photoWidth - OG_CARD.paddingX * 2;
+// Без фото текст занимает кадр шире, но не до края: длинная строка на всю ширину читается хуже
+export const OG_TEXT_WIDTH_WIDE = 900;
+export const OG_CARD_FOOTER = 'Experimenta antes de pagar · amoda.ao';
 
 // От крупного к мелкому: берём первый кегль, в который название влезает целиком
 const TITLE_STEPS = [
@@ -20,6 +23,7 @@ const TITLE_STEPS = [
   { fontSize: 72, maxLines: 3 },
   { fontSize: 62, maxLines: 3 },
   { fontSize: 54, maxLines: 3 },
+  { fontSize: 46, maxLines: 4 },
 ] as const;
 
 const ELLIPSIS = '…';

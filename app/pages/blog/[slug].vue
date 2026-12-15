@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BLOG_AUTHOR, BLOG_OG_IMAGE } from '~/constants/blog';
+import { BLOG_AUTHOR, getBlogArticleOgImage } from '~/constants/blog';
 import { formatDate } from '~/utils/formatDate';
 
 
@@ -92,8 +92,8 @@ const faqEntries = computed(() => article.value?.faq || []);
 const title = computed(() => `${article.value!.title} | Amoda`);
 const description = computed(() => article.value!.description || '');
 const canonicalUrl = computed(() => new URL(articlePath.value, 'https://amoda.ao').href);
-// Обложка статьи в превью шаринга; общая заставка — только если обложки нет
-const ogImage = computed(() => new URL(article.value?.cover || BLOG_OG_IMAGE, 'https://amoda.ao').href);
+// Карточка есть у каждой статьи: это проверяет tests/blogOgCards.test.ts
+const ogImage = computed(() => new URL(getBlogArticleOgImage(articleSlug.value), 'https://amoda.ao').href);
 
 const articleSchema = computed(() => ({
   '@context': 'https://schema.org',
@@ -148,6 +148,7 @@ useHead(() => ({
     { property: 'og:title', content: title.value },
     { property: 'og:description', content: description.value },
     { property: 'og:image', content: ogImage.value },
+    { property: 'og:image:secure_url', content: ogImage.value },
     { property: 'article:published_time', content: new Date(article.value!.publishedAt).toISOString() },
     { property: 'article:modified_time', content: new Date(article.value!.updatedAt).toISOString() },
     { property: 'article:author', content: BLOG_AUTHOR.name },

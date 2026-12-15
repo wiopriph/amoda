@@ -82,6 +82,7 @@ useHead(() => ({
     { property: 'og:title', content: title },
     { property: 'og:description', content: description },
     { property: 'og:image', content: ogImage },
+    { property: 'og:image:secure_url', content: ogImage },
     { name: 'twitter:title', content: title },
     { name: 'twitter:description', content: description },
     { name: 'twitter:image', content: ogImage },

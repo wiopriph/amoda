@@ -1,4 +1,5 @@
-const image = 'https://amoda.ao/logo.webp';
+// Карточка для шаринга по умолчанию (главная и страницы без своей); делается scripts/og-cards.mjs
+const image = 'https://amoda.ao/og-home.jpg';
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',

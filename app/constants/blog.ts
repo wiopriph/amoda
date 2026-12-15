@@ -8,8 +8,10 @@ export const BLOG_AUTHOR = {
   photo: '/blog-assets/manuel.webp',
 } as const;
 
-// Дефолтная og-image статей блога (заглушка, сгенерирована вместе с обложками)
-export const BLOG_OG_IMAGE = '/blog-assets/og-default.webp';
+// Карточки для шаринга (1200x630) делает scripts/og-cards.mjs: одна на раздел и по одной на статью
+export const BLOG_OG_IMAGE = '/blog-assets/og-blog.jpg';
+
+export const getBlogArticleOgImage = (slug: string) => `/blog-assets/${slug}/og.jpg`;
 
 // Заглушка обложки карточки статьи, когда cover в frontmatter пуст
 export const BLOG_COVER_FALLBACK = '/placeholder.webp';

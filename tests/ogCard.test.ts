@@ -19,12 +19,18 @@ describe('название на карточке для шаринга', () => {
     expect(layout.lines.join(' ')).toBe(title);
   });
 
-  it('очень длинное название обрезается на трёх строках с многоточием', () => {
-    const layout = fitOgTitle('Vestido Longo Estampado com Decote Halter e Costas Abertas para Festas de Casamento em Luanda', measureText);
+  it('очень длинное название обрезается на четырёх строках с многоточием', () => {
+    const layout = fitOgTitle('Vestido Longo Estampado com Decote Halter e Costas Abertas para Festas de Casamento em Luanda e Arredores', measureText);
 
-    expect(layout.fontSize).toBe(54);
-    expect(layout.lines).toHaveLength(3);
-    expect(layout.lines[2]!.endsWith('…')).toBe(true);
+    expect(layout.fontSize).toBe(46);
+    expect(layout.lines).toHaveLength(4);
+    expect(layout.lines[3]!.endsWith('…')).toBe(true);
+  });
+
+  it('заголовок статьи блога в 65 знаков помещается целиком', () => {
+    const title = 'Vestidos para quem tem mais curvas: como escolher o corte certo';
+
+    expect(fitOgTitle(title, measureText).lines.join(' ')).toBe(title);
   });
 
   it('ни одна строка не шире текстовой колонки', () => {
