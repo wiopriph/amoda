@@ -2,6 +2,7 @@
 import { useAnalyticsEvent } from '~/composables/useAnalyticsEvent';
 import { makeGa4Item } from '~/utils/ga4';
 import { pickHeroLook } from '~/utils/homeHero';
+import { SHOWCASE_PRODUCTS_COUNT } from '~/constants/catalog';
 import type { CatalogProductCard } from '#shared/types/catalog';
 
 
@@ -36,8 +37,8 @@ const [
   { data: categoriesResponse },
 ] = await Promise.all([
   useFetch('/api/catalog/list', {
-    // 11 = 10 в сетку + запас на исключение товара из hero
-    query: { limit: 11, sort: 'new' },
+    // Один товар сверх сетки - запас на исключение товара из hero
+    query: { limit: SHOWCASE_PRODUCTS_COUNT + 1, sort: 'new' },
     watch: [() => route.fullPath],
   }),
   useFetch('/api/catalog/item', {
@@ -51,7 +52,7 @@ const products = computed(() => catalogResponse.value?.items || []);
 const heroLook = computed(() => pickHeroLook(heroItemResponse.value as any, products.value));
 
 // Сетка новинок без товара из hero - иначе он дважды на одном экране
-const gridProducts = computed(() => products.value.filter(product => product.slug !== heroLook.value?.slug).slice(0, 10));
+const gridProducts = computed(() => products.value.filter(product => product.slug !== heroLook.value?.slug).slice(0, SHOWCASE_PRODUCTS_COUNT));
 
 // Витрина категорий: все, кроме корневой (у корня нет parent_id)
 const showcaseCategories = computed(() =>

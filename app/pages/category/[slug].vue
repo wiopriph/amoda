@@ -4,6 +4,7 @@ import { useAnalyticsEvent } from '~/composables/useAnalyticsEvent';
 import { makeGa4Item } from '~/utils/ga4';
 import { sanitizeHtml } from '~/utils/sanitizeHtml';
 import { CURRENCY } from '~/constants/currency';
+import { PRODUCTS_PER_PAGE } from '~/constants/catalog';
 import type { CatalogProductCard } from '#shared/types/catalog';
 import { pricePresetToQuery } from '#shared/constants/priceFilters';
 
@@ -13,8 +14,6 @@ definePageMeta({ name: 'category-slug' });
 const route = useRoute();
 const page = ref(Math.max(1, Number(route.query.page || 1)));
 const productsSection = ref<HTMLElement | null>(null);
-const PRODUCTS_PER_PAGE = 20;
-
 const {
   appliedFilters,
   activeFilterCount,

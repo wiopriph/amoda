@@ -2,6 +2,7 @@
 import { serverSupabaseServiceRole } from '#supabase/server';
 import { compareSizeLabels } from '#shared/constants/sizes';
 import { withAutoBadges } from '~~/app/utils/productBadges';
+import { RECOMMENDED_PRODUCTS_COUNT } from '~~/app/constants/catalog';
 
 
 type CategoryRow = {
@@ -240,7 +241,7 @@ export default defineEventHandler(async (event) => {
       .in('primary_category_id', ids)
       .neq('id', product.id)
       .eq('active', true)
-      .limit(10);
+      .limit(RECOMMENDED_PRODUCTS_COUNT);
 
     if (recErrA) {
       throw createError({ statusCode: 500, statusMessage: recErrA.message });
@@ -262,7 +263,7 @@ export default defineEventHandler(async (event) => {
         .eq('primary_category_id', currentCat.parent_id)
         .neq('id', product.id)
         .eq('active', true)
-        .limit(10);
+        .limit(RECOMMENDED_PRODUCTS_COUNT);
 
       if (recErrB) {
         throw createError({ statusCode: 500, statusMessage: recErrB.message });
@@ -290,7 +291,7 @@ export default defineEventHandler(async (event) => {
       .neq('id', product.id)
       .eq('active', true)
       .order('created_at', { ascending: false })
-      .limit(10);
+      .limit(RECOMMENDED_PRODUCTS_COUNT);
 
     recommendations = ((fallbackRecs || []) as RecommendedProductRow[]).map(mapRecommendation);
   }

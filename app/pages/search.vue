@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useAnalyticsEvent } from '~/composables/useAnalyticsEvent';
 import { makeGa4Item } from '~/utils/ga4';
+import { PRODUCTS_PER_PAGE } from '~/constants/catalog';
 import type { CatalogProductCard } from '#shared/types/catalog';
 import { pricePresetToQuery } from '#shared/constants/priceFilters';
 
@@ -20,8 +21,6 @@ useHead({
 
 const route = useRoute();
 const router = useRouter();
-
-const PRODUCTS_PER_PAGE = 20;
 
 const searchInput = ref(String(route.query.q ?? ''));
 const submittedQuery = computed(() => String(route.query.q ?? '').trim());

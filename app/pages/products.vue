@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useAnalyticsEvent } from '~/composables/useAnalyticsEvent';
 import { makeGa4Item } from '~/utils/ga4';
+import { PRODUCTS_PER_PAGE } from '~/constants/catalog';
 import type { CatalogProductCard } from '#shared/types/catalog';
 import { pricePresetToQuery } from '#shared/constants/priceFilters';
 import { buildCategoryMenu, flattenCategoryMenu } from '~/utils/categoryMenu';
@@ -11,8 +12,6 @@ definePageMeta({ name: 'products' });
 const route = useRoute();
 const router = useRouter();
 const requestUrl = useRequestURL();
-
-const PRODUCTS_PER_PAGE = 20;
 
 const page = computed(() => Math.max(1, Number(route.query.page || 1)));
 
