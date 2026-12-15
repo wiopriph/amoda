@@ -63,7 +63,7 @@ const openViewer = (index: number) => {
         <button
           type="button"
           :aria-label="`Ver a conversa: ${proof.context}`"
-          class="flex h-full w-full cursor-zoom-in gap-3 rounded-xl bg-neutral-50 p-4 text-left transition hover:bg-neutral-100"
+          class="flex h-full w-full cursor-pointer gap-3 rounded-xl bg-neutral-50 p-4 text-left transition hover:bg-neutral-100"
           @click="openViewer(proofIndex)"
         >
           <img
@@ -102,6 +102,7 @@ const openViewer = (index: number) => {
       v-model:open="isViewerOpen"
       :images="viewerImages"
       :startIndex="viewerIndex"
+      :canZoom="false"
     />
   </section>
 </template>

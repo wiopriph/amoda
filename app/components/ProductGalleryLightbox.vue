@@ -8,8 +8,10 @@ const props = withDefaults(defineProps<{
   open: boolean
   images: LightboxImage[]
   startIndex?: number
+  canZoom?: boolean
 }>(), {
   startIndex: 0,
+  canZoom: true,
 });
 
 const emit = defineEmits<{
@@ -51,6 +53,10 @@ const showImage = (index: number) => {
 };
 
 const toggleZoom = () => {
+  if (!props.canZoom) {
+    return;
+  }
+
   isZoomed.value = !isZoomed.value;
 };
 </script>
@@ -75,6 +81,7 @@ const toggleZoom = () => {
 
           <div class="flex items-center gap-2">
             <UButton
+              v-if="canZoom"
               :icon="isZoomed ? 'i-lucide-zoom-out' : 'i-lucide-zoom-in'"
               :aria-label="isZoomed ? 'Reduzir' : 'Ampliar'"
               color="neutral"
@@ -111,7 +118,8 @@ const toggleZoom = () => {
             v-else
             :src="currentImage.url"
             :alt="currentImage.alt"
-            class="h-full w-full cursor-zoom-in object-contain"
+            :class="canZoom ? 'cursor-zoom-in' : ''"
+            class="h-full w-full object-contain"
             @click="toggleZoom"
           >
         </div>
