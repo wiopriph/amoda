@@ -129,7 +129,7 @@ const whatsappHref = makeWhatsappHref(() => `Olá! Estou à procura de: ${submit
 
 <template>
   <UPage>
-    <UPageBody class="mx-auto max-w-6xl sm:px-6 lg:px-8">
+    <UPageBody class="mx-auto max-w-6xl space-y-0 sm:px-6 lg:px-8">
       <section
         class="px-2 sm:px-0"
       >

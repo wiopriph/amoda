@@ -122,7 +122,7 @@ useHead(() => ({
 
 <template>
   <UPage>
-    <UPageBody class="mx-auto mt-4 max-w-6xl space-y-5 sm:mt-8 sm:space-y-12 sm:px-6 lg:px-8">
+    <UPageBody class="mx-auto mt-4 max-w-6xl space-y-0 sm:mt-8 sm:px-6 lg:px-8">
       <section class="px-2 sm:px-0">
         <h1 class="heading-page">
           Todos os produtos

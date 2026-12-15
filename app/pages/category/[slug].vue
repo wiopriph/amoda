@@ -248,7 +248,7 @@ useHead(() => ({
 
 <template>
   <UPage>
-    <UPageBody class="mx-auto mt-4 max-w-6xl space-y-5 sm:mt-8 sm:space-y-12 sm:px-6 lg:px-8">
+    <UPageBody class="mx-auto mt-4 max-w-6xl space-y-0 sm:mt-8 sm:px-6 lg:px-8">
       <section class="px-2 sm:px-0">
         <!-- Крошки видны и на мобиле: направление «вверх» по дереву, чипы ниже — «вглубь» -->
         <nav
@@ -380,9 +380,13 @@ useHead(() => ({
 
       <section
         v-if="category?.seo_content"
-        class="mt-12 max-w-3xl border-t border-neutral-100 px-2 pt-8 text-sm leading-7 text-muted sm:px-0 [&_a]:underline [&_a]:underline-offset-4 [&>*+*]:mt-3"
-        v-html="sanitizeHtml(category.seo_content)"
-      />
+        class="mt-12 border-t border-neutral-100 px-2 pt-8 sm:px-0"
+      >
+        <div
+          class="max-w-3xl text-sm leading-7 text-muted [&_a]:underline [&_a]:underline-offset-4 [&>*+*]:mt-3"
+          v-html="sanitizeHtml(category.seo_content)"
+        />
+      </section>
     </UPageBody>
   </UPage>
 </template>

@@ -46,7 +46,7 @@ if (import.meta.client) {
 
 <template>
   <!-- h-7 is part of --app-header-offset in main.css — keep them in sync -->
-  <div class="relative h-7 overflow-hidden bg-inverted text-xs font-medium text-white">
+  <div class="relative h-7 overflow-hidden bg-neutral-50 text-xs tracking-wide text-toned">
     <Transition
       name="banner"
       mode="out-in"

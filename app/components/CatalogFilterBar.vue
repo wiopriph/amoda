@@ -64,26 +64,15 @@ onBeforeUnmount(() => {
   <div
     ref="bar"
     :class="isBarHidden ? '-translate-y-[150%] opacity-0' : ''"
-    class="sticky top-(--app-header-offset) z-30 -mx-2 mt-5 border-b border-neutral-100 bg-white px-4 py-2.5 transition-[transform,opacity] duration-200 ease-out sm:mx-0 sm:px-0"
+    class="sticky top-(--app-header-offset) z-30 -mx-2 mt-5 border-b border-neutral-100 bg-white px-4 py-2 transition-[transform,opacity] duration-200 ease-out sm:mx-0 sm:px-0"
   >
-    <div class="flex items-center gap-2">
-      <UButton
-        variant="outline"
-        icon="i-lucide-sliders-horizontal"
-        class="shrink-0 px-4 py-[9px] font-normal text-toned"
-        @click="emit('open')"
+    <div class="flex items-center gap-3">
+      <span
+        v-if="total != null"
+        class="shrink-0 whitespace-nowrap text-sm text-muted"
       >
-        Filtrar
-
-        <UBadge
-          v-if="activeFilterCount"
-          :label="String(activeFilterCount)"
-          color="neutral"
-          variant="outline"
-          size="xs"
-          class="ml-1"
-        />
-      </UButton>
+        {{ total }} {{ total === 1 ? 'produto' : 'produtos' }}
+      </span>
 
       <div class="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] sm:flex-wrap [&::-webkit-scrollbar]:hidden">
         <UBadge
@@ -112,12 +101,23 @@ onBeforeUnmount(() => {
         </button>
       </div>
 
-      <span
-        v-if="total != null"
-        class="shrink-0 whitespace-nowrap text-xs font-medium text-toned"
+      <UButton
+        variant="outline"
+        icon="i-lucide-sliders-horizontal"
+        class="shrink-0 px-4 py-[9px] font-normal text-toned"
+        @click="emit('open')"
       >
-        {{ total }} {{ total === 1 ? 'produto' : 'produtos' }}
-      </span>
+        Filtrar
+
+        <UBadge
+          v-if="activeFilterCount"
+          :label="String(activeFilterCount)"
+          color="neutral"
+          variant="outline"
+          size="xs"
+          class="ml-1"
+        />
+      </UButton>
     </div>
   </div>
 </template>

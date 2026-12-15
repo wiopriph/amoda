@@ -12,7 +12,7 @@
   --app-header-offset: calc(var(--ui-header-height) + 1.75rem);
   --app-tabbar-height: 0px;
 
-  /* Чёрный интерфейса: кнопки и полоска над шапкой берут один и тот же цвет */
+  /* Чёрный интерфейса один: его берут все сплошные кнопки и выбранные состояния */
   --ui-bg-inverted: var(--ui-color-neutral-950);
   --ui-primary: var(--ui-color-neutral-950);
 

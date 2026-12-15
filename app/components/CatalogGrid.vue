@@ -9,7 +9,7 @@ withDefaults(defineProps<{
 </script>
 
 <template>
-  <div class="grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-4 sm:gap-y-8 md:grid-cols-4 lg:gap-x-6 lg:gap-y-10">
+  <div class="grid grid-cols-2 gap-x-2 gap-y-6 sm:gap-x-3 sm:gap-y-8 md:grid-cols-4 lg:gap-x-4">
     <template v-if="isPending">
       <div
         v-for="skeletonIndex in skeletonCount"
