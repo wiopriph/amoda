@@ -1,5 +1,6 @@
 import { serverSupabaseServiceRole } from '#supabase/server';
 import { assertAdmin } from '~~/server/utils/assertAdmin';
+import { getProductStoragePath } from '~~/server/utils/productOgImage';
 
 
 type ProductVariantImageRow = {
@@ -13,31 +14,8 @@ type ProductVariantRow = {
 
 type ProductRow = {
   id: number
+  og_image: string | null
   product_variants?: ProductVariantRow[] | null
-};
-
-const getProductStoragePath = (imageUrl: string | null) => {
-  if (!imageUrl) {
-    return null;
-  }
-
-  if (imageUrl.startsWith('products/')) {
-    return imageUrl;
-  }
-
-  try {
-    const pathName = new URL(imageUrl).pathname;
-    const marker = '/storage/v1/object/public/products/';
-    const markerIndex = pathName.indexOf(marker);
-
-    if (markerIndex === -1) {
-      return null;
-    }
-
-    return decodeURIComponent(pathName.slice(markerIndex + marker.length));
-  } catch {
-    return null;
-  }
 };
 
 export default defineEventHandler(async (event) => {
@@ -54,6 +32,7 @@ export default defineEventHandler(async (event) => {
     .from('products')
     .select(`
       id,
+      og_image,
       product_variants (
         id,
         product_variant_images ( url )
@@ -73,9 +52,13 @@ export default defineEventHandler(async (event) => {
   const productRow = product as ProductRow;
   const variantIds = (productRow.product_variants || []).map(variant => variant.id);
   const storagePaths = [...new Set(
-    (productRow.product_variants || [])
-      .flatMap(variant => variant.product_variant_images || [])
-      .map(image => getProductStoragePath(image.url))
+    [
+      ...(productRow.product_variants || [])
+        .flatMap(variant => variant.product_variant_images || [])
+        .map(image => image.url),
+      productRow.og_image,
+    ]
+      .map(imageUrl => getProductStoragePath(imageUrl))
       .filter((path): path is string => Boolean(path)),
   )];
 

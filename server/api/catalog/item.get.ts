@@ -56,6 +56,7 @@ type ProductRow = {
   active: boolean | null
   badges: string[]
   created_at: string | null
+  og_image: string | null
   brand: BrandRow | null
   category: CategoryRow | null
   variants?: ProductVariantRow[] | null
@@ -125,7 +126,7 @@ export default defineEventHandler(async (event) => {
   const { data: productRow, error: productError } = await supabase
     .from('products')
     .select(`
-      id, title, slug, description, active, badges, created_at,
+      id, title, slug, description, active, badges, created_at, og_image,
       brand:brands ( id, name, slug ),
       category:categories!products_primary_category_id_fkey (
         id, name, slug, parent_id
@@ -309,6 +310,7 @@ export default defineEventHandler(async (event) => {
       primary_category_id: currentCat?.id ?? null,
       variants: normalizedVariants,
       created_at: product.created_at,
+      og_image: product.og_image,
     },
     breadcrumbs,
     recommendations,

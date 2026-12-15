@@ -35,6 +35,8 @@ type ProductRow = {
   active: boolean
   badges: string[]
   'ms_product_id': string | null
+  'og_image': string | null
+  primary_category?: { name: string } | null
   product_variants?: ProductVariantRow[] | null
 };
 
@@ -60,6 +62,7 @@ export default defineEventHandler(async (event) => {
       active,
       badges,
       ms_product_id,
+      og_image,
       brand:brands ( id, name, slug ),
       primary_category:categories!products_primary_category_id_fkey ( id, name, slug, parent_id ),
       product_variants:product_variants (
@@ -91,6 +94,8 @@ export default defineEventHandler(async (event) => {
     'brand_id': product['brand_id'],
     'primary_category_id': product['primary_category_id'],
     'ms_product_id': product['ms_product_id'],
+    'og_image': product['og_image'],
+    categoryName: product.primary_category?.name ?? null,
     variants: product.product_variants?.map(v => ({
       id: v.id,
       color: v.color,

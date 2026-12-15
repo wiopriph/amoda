@@ -765,6 +765,7 @@ export type Database = {
           id: number
           max_price: number | null
           min_price: number | null
+          og_image: string | null
           ms_product_id: string | null
           primary_category_id: number | null
           slug: string
@@ -782,6 +783,7 @@ export type Database = {
           id?: number
           max_price?: number | null
           min_price?: number | null
+          og_image?: string | null
           ms_product_id?: string | null
           primary_category_id?: number | null
           slug: string
@@ -798,6 +800,7 @@ export type Database = {
           id?: number
           max_price?: number | null
           min_price?: number | null
+          og_image?: string | null
           ms_product_id?: string | null
           primary_category_id?: number | null
           slug?: string

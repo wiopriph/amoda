@@ -2,6 +2,7 @@
 import type { ProductBadge } from '~/utils/productBadges';
 import { formatPrice } from '~/utils/formatPrice';
 import { prepareProductImage } from '~/utils/clientImage';
+import { pickOgPhotoUrl } from '~/utils/ogCard';
 
 
 definePageMeta({
@@ -37,6 +38,7 @@ type Category = {
 
 type ProductImage = {
   url: string
+  position?: number | null
 };
 
 type VariantSize = {
@@ -81,6 +83,8 @@ type Product = {
   active?: boolean
   badges?: ProductBadge[]
   'ms_product_id'?: string | null
+  'og_image'?: string | null
+  categoryName?: string | null
   variants?: ProductVariant[]
 };
 
@@ -120,10 +124,62 @@ const toast = useToast();
 const getOperationErrorText = (error: any, fallback: string) =>
   error?.data?.statusMessage || error?.data?.message || error?.message || fallback;
 
+const { generateOgCard } = useProductOgCard();
+const isGeneratingOgCard = ref(false);
+
+const ogCardSource = computed(() => {
+  const photoUrl = pickOgPhotoUrl(product.value?.variants);
+
+  if (!product.value?.id || !photoUrl) {
+    return null;
+  }
+
+  return {
+    productId: Number(product.value.id),
+    title: product.value.title,
+    categoryName: product.value.categoryName,
+    photoUrl,
+  };
+});
+
+const regenerateOgCard = async () => {
+  if (!ogCardSource.value || isGeneratingOgCard.value) {
+    return;
+  }
+
+  isGeneratingOgCard.value = true;
+
+  try {
+    await generateOgCard(ogCardSource.value);
+    await refreshProduct();
+  } catch (error: any) {
+    toast.add({
+      title: 'Imagem de partilha',
+      description: getOperationErrorText(error, 'Não foi possível gerar a imagem de partilha.'),
+      color: 'warning',
+    });
+  } finally {
+    isGeneratingOgCard.value = false;
+  }
+};
+
+// Карточка для шаринга зависит от названия, категории и первого фото: пересоздаём, когда они сменились
+const refreshProductWithOgCard = async () => {
+  const sourceBefore = JSON.stringify(ogCardSource.value);
+
+  await refreshProduct();
+
+  const isSourceChanged = JSON.stringify(ogCardSource.value) !== sourceBefore;
+
+  if (ogCardSource.value && (isSourceChanged || !product.value?.og_image)) {
+    await regenerateOgCard();
+  }
+};
+
 const saveProduct = async (productPayload: Record<string, unknown>) => {
   try {
     await $fetch('/api/admin/products/save', { method: 'POST', body: productPayload });
-    await refreshProduct();
+    await refreshProductWithOgCard();
 
     toast.add({
       title: 'Sucesso',
@@ -206,7 +262,7 @@ const saveVariant = async (variantPayload: { id?: unknown }) => {
     const isEditing = !!variantPayload.id;
 
     await $fetch('/api/admin/products/variants/save', { method: 'POST', body: variantPayload });
-    await refreshProduct();
+    await refreshProductWithOgCard();
     isVariantModalOpen.value = false;
 
     toast.add({
@@ -230,7 +286,7 @@ const deleteVariant = async (variant: ProductVariant) => {
 
   try {
     await $fetch('/api/admin/products/variants/remove', { method: 'POST', body: { id: variant.id } });
-    await refreshProduct();
+    await refreshProductWithOgCard();
 
     toast.add({
       title: 'Sucesso',
@@ -268,7 +324,7 @@ const saveSize = async (sizePayload: { id?: unknown }) => {
     const isEditing = !!sizePayload.id;
 
     await $fetch('/api/admin/products/variants/sizes/save', { method: 'POST', body: sizePayload });
-    await refreshProduct();
+    await refreshProductWithOgCard();
     isSizeModalOpen.value = false;
 
     toast.add({
@@ -323,7 +379,7 @@ const uploadPendingImagesForVariant = async (variantId: number, clearFiles?: () 
 
     clearFiles?.();
     setPendingImageFiles(variantId, []);
-    await refreshProduct();
+    await refreshProductWithOgCard();
 
     toast.add({
       title: 'Sucesso',
@@ -368,6 +424,48 @@ const uploadPendingImagesForVariant = async (variantId: number, clearFiles?: () 
           isEdit
           @save="saveProduct"
         />
+
+        <UCard
+          v-if="ogCardSource"
+          class="mt-8"
+        >
+          <div class="mb-4 flex items-center justify-between gap-4">
+            <div>
+              <h3 class="text-lg font-semibold">
+                Imagem de partilha
+              </h3>
+
+              <p class="text-sm text-muted">
+                Aparece quando o link do produto é enviado no WhatsApp ou nas redes sociais.
+              </p>
+            </div>
+
+            <UButton
+              variant="outline"
+              icon="i-lucide-refresh-cw"
+              :loading="isGeneratingOgCard"
+              @click="regenerateOgCard"
+            >
+              Gerar de novo
+            </UButton>
+          </div>
+
+          <img
+            v-if="product.og_image"
+            :src="product.og_image"
+            alt="Imagem de partilha do produto"
+            width="1200"
+            height="630"
+            class="w-full max-w-xl border border-neutral-200"
+          >
+
+          <p
+            v-else
+            class="text-sm text-muted"
+          >
+            Ainda não foi gerada.
+          </p>
+        </UCard>
 
         <UCard class="mt-8">
           <div class="mb-4 flex items-center justify-between">

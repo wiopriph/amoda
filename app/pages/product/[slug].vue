@@ -3,6 +3,7 @@ import { useAnalyticsEvent } from '~/composables/useAnalyticsEvent';
 import { formatPrice } from '~/utils/formatPrice';
 import { makeGa4Item } from '~/utils/ga4';
 import { CURRENCY } from '~/constants/currency';
+import { OG_CARD } from '~/utils/ogCard';
 import { hasInternalHistory, pickBackFallback } from '~/utils/productBack';
 import { buildSizeOptions, isVariantOutOfStock, pickFirstAvailableSizeId } from '~/utils/productStock';
 import { colorLabel } from '#shared/constants/colors';
@@ -379,6 +380,9 @@ const description = computed(() => {
   return `${productName.value}${price} na Amoda • Entrega em Luanda • Experimenta antes de pagar e leva só se gostares.`;
 });
 const seoImage = computed(() => galleryImages.value?.[0]?.url || fallbackImage);
+// Для шаринга - горизонтальная карточка из админки; пока её нет, само фото товара
+const ogCardImage = computed(() => product.value?.og_image || null);
+const shareImage = computed(() => ogCardImage.value || seoImage.value);
 
 const productSchema = computed(() => {
   const schema: Record<string, any> = {
@@ -452,8 +456,14 @@ useHead(() => ({
     { property: 'og:url', content: productUrl.value },
     { property: 'og:title', content: title.value },
     { property: 'og:description', content: description.value },
-    { property: 'og:image', content: seoImage.value },
-    { property: 'og:image:secure_url', content: seoImage.value },
+    { property: 'og:image', content: shareImage.value },
+    { property: 'og:image:secure_url', content: shareImage.value },
+    ...(ogCardImage.value ?
+      [
+        { property: 'og:image:width', content: String(OG_CARD.width) },
+        { property: 'og:image:height', content: String(OG_CARD.height) },
+      ] :
+      []),
     { property: 'og:image:alt', content: productName.value },
     ...(isProductAvailable.value && unitPrice.value > 0 ?
       [
@@ -463,7 +473,7 @@ useHead(() => ({
       []),
     { name: 'twitter:title', content: title.value },
     { name: 'twitter:description', content: description.value },
-    { name: 'twitter:image', content: seoImage.value },
+    { name: 'twitter:image', content: shareImage.value },
     { name: 'twitter:image:alt', content: productName.value },
   ],
   link: [{ rel: 'canonical', href: productUrl.value }],

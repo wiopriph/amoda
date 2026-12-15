@@ -121,6 +121,68 @@ const totalProducts = computed(() => Number(productsResponse.value?.total || 0))
 
 const expandedRows = ref<Record<string, boolean>>({});
 
+type PendingOgCard = {
+  id: number
+  title: string
+  categoryName: string | null
+  photoUrl: string
+};
+
+const toast = useToast();
+const { generateOgCard } = useProductOgCard();
+const isGeneratingOgCards = ref(false);
+const ogCardsProgress = ref('');
+
+// Разовая догенерация карточек для шаринга у товаров, заведённых до появления карточек
+const generateMissingOgCards = async () => {
+  if (isGeneratingOgCards.value) {
+    return;
+  }
+
+  isGeneratingOgCards.value = true;
+
+  let failedCount = 0;
+  let doneCount = 0;
+
+  try {
+    const pendingCards = await $fetch<PendingOgCard[]>('/api/admin/products/og-pending');
+
+    for (const pendingCard of pendingCards) {
+      ogCardsProgress.value = `${doneCount + failedCount + 1}/${pendingCards.length}`;
+
+      try {
+        await generateOgCard({
+          productId: pendingCard.id,
+          title: pendingCard.title,
+          categoryName: pendingCard.categoryName,
+          photoUrl: pendingCard.photoUrl,
+        });
+
+        doneCount += 1;
+      } catch {
+        failedCount += 1;
+      }
+    }
+
+    toast.add({
+      title: 'Imagens de partilha',
+      description: pendingCards.length ?
+        `Geradas: ${doneCount}. Falhas: ${failedCount}.` :
+        'Todos os produtos já têm imagem de partilha.',
+      color: failedCount ? 'warning' : 'success',
+    });
+  } catch (error: any) {
+    toast.add({
+      title: 'Erro',
+      description: error?.data?.statusMessage || error?.message || 'Não foi possível gerar as imagens de partilha.',
+      color: 'error',
+    });
+  } finally {
+    isGeneratingOgCards.value = false;
+    ogCardsProgress.value = '';
+  }
+};
+
 const UBadge = resolveComponent('UBadge');
 const UButton = resolveComponent('UButton');
 const UIcon = resolveComponent('UIcon');
@@ -282,6 +344,15 @@ const getPaginationTo = (pageNumber: number) => ({
             icon="i-lucide-search"
             class="w-64"
           />
+
+          <UButton
+            variant="outline"
+            icon="i-lucide-image"
+            :loading="isGeneratingOgCards"
+            @click="generateMissingOgCards"
+          >
+            {{ ogCardsProgress || 'Imagens de partilha' }}
+          </UButton>
 
           <UButton
             :to="{ name: 'admin-products-new' }"
