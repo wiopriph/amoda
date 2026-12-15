@@ -4,7 +4,7 @@ description: "Veja como pedir roupa na Amoda, combinar a prova em casa ou no sho
 cluster: "E"
 targetQuery: "experimentar antes de pagar"
 publishedAt: 2026-10-14
-updatedAt: 2026-10-17
+updatedAt: 2026-12-15
 author: manuel
 cover: "/blog-assets/como-funciona-experimenta-antes-de-pagar/cover.webp"
 categories:
@@ -45,9 +45,9 @@ Nesta fase, está apenas a seleccionar o que pretende experimentar. Não há pag
 
 No carrinho, reveja os tamanhos, ajuste as quantidades e consulte o valor das peças seleccionadas. O valor final depende das peças que decidir levar e dos descontos aplicáveis.
 
-Para usar um cupão disponível, entre na sua conta com o número de telefone. Depois, toque em **Continuar para o pedido**.
+Para usar um cupão disponível, entre na sua conta com o número de telefone. Depois, toque em **Continuar**.
 
-::article-image{src="/blog-assets/como-funciona-experimenta-antes-de-pagar/02-carrinho.webp" alt="Carrinho da Amoda com uma peça, área de cupão e botão Continuar para o pedido" caption="Reveja as peças e aplique um cupão disponível antes de continuar."}
+::article-image{src="/blog-assets/como-funciona-experimenta-antes-de-pagar/02-carrinho.webp" alt="Carrinho da Amoda com uma peça, área de cupão e botão Continuar" caption="Reveja as peças e aplique um cupão disponível antes de continuar."}
 ::
 
 ## Passo 3 — Envie o pedido

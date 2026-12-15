@@ -140,16 +140,28 @@ useHead({
           </div>
         </section>
 
-        <UAlert
+        <div
           v-if="showAccountInvite"
-          color="primary"
-          variant="soft"
-          icon="i-lucide-user-round"
-          title="Acompanha este pedido na tua conta"
-          description="Cria a tua conta Amoda para ver o estado dos pedidos e guardar favoritos."
-          :actions="[{ label: 'Criar conta', to: { name: 'entrar', query: { redirected_from: '/conta' } }, color: 'primary' }]"
-          class="mt-5"
-        />
+          class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3 border-y border-neutral-100 px-2 py-4 sm:px-0"
+        >
+          <div class="min-w-0 flex-1 basis-56">
+            <div class="heading-item">
+              Acompanha este pedido na tua conta
+            </div>
+
+            <p class="mt-1 text-sm leading-6 text-muted">
+              Cria a tua conta Amoda para ver o estado dos pedidos e guardar favoritos.
+            </p>
+          </div>
+
+          <UButton
+            :to="{ name: 'entrar', query: { redirected_from: '/conta' } }"
+            variant="outline"
+            class="shrink-0"
+          >
+            Criar conta
+          </UButton>
+        </div>
 
         <section class="mt-5 grid gap-5 sm:mt-6 lg:grid-cols-[1fr_340px] lg:items-start">
           <div class="space-y-5">
