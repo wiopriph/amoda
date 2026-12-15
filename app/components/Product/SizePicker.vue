@@ -58,7 +58,7 @@ defineExpose({ highlight });
 
       <span
         v-if="soldOutLabel"
-        class="rounded-full bg-neutral-100 px-2.5 py-1 text-xs font-semibold text-muted"
+        class="bg-neutral-100 px-2.5 py-1 text-xs font-semibold text-muted"
         v-text="soldOutLabel"
       />
 
@@ -102,7 +102,8 @@ defineExpose({ highlight });
         <span
           v-if="option.inCartQty > 0"
           :aria-label="`Na escolha: ${option.inCartQty}`"
-          class="min-w-4 rounded-full bg-primary px-1 py-0.5 text-center text-[10px] font-bold leading-none text-white"
+          :class="selectedId === option.id ? 'bg-white text-neutral-950' : 'bg-inverted text-inverted'"
+          class="min-w-4 rounded-full px-1 py-0.5 text-center text-[10px] font-bold leading-none"
         >
           {{ option.inCartQty }}
         </span>

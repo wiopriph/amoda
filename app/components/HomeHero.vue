@@ -55,6 +55,7 @@ const HERO_FACTS = [
           :to="{ name: 'products' }"
           size="xl"
           color="primary"
+          :class="{ 'max-lg:bg-white max-lg:text-neutral-950 max-lg:hover:bg-neutral-100': look }"
           class="pointer-events-auto mt-4 w-full justify-center sm:w-fit sm:px-10 lg:mt-8"
         >
           Ver os looks

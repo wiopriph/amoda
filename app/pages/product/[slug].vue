@@ -491,8 +491,6 @@ useHead(() => ({
         <ProductGallery
           :slides="gallerySlides"
           :productName="productName"
-          :badges="product?.badges"
-          :favoriteProduct="product?.id ? favoriteProduct : null"
         />
 
         <section class="flex min-w-0 flex-col gap-6 px-2 sm:px-0">
@@ -530,10 +528,23 @@ useHead(() => ({
               </template>
             </nav>
 
-            <h1
-              class="heading-title"
-              v-text="product?.title"
+            <ProductBadges
+              :badges="product?.badges"
+              class="mb-1.5"
             />
+
+            <div class="flex items-start justify-between gap-3">
+              <h1
+                class="heading-title"
+                v-text="product?.title"
+              />
+
+              <FavoriteToggle
+                v-if="product?.id"
+                :product="favoriteProduct"
+                class="-mr-1.5 -mt-1"
+              />
+            </div>
 
             <p
               v-if="product?.brand_name"

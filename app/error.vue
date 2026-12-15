@@ -82,7 +82,7 @@ const goTo = (path: string) => clearError({ redirect: path });
               <div class="mt-7 flex flex-col gap-4 sm:mt-9 sm:flex-row sm:items-center sm:gap-x-8">
                 <UButton
                   size="xl"
-                  class="justify-center rounded-full px-8 py-3.5 font-semibold"
+                  class="justify-center px-8 py-3.5 font-semibold"
                   @click="goTo('/products')"
                 >
                   Explorar a coleção

@@ -1,11 +1,11 @@
 export default defineAppConfig({
   ui: {
     colors: {
-      primary: 'pink',
+      primary: 'neutral',
       neutral: 'neutral',
     },
 
-    // Кнопки по умолчанию чёрные; розовый primary остаётся акцентом (ссылки, счётчики, выбранное)
+    // Акцент тоже чёрный (--ui-primary в main.css); color="primary" помечает главное действие экрана
     button: {
       defaultVariants: {
         color: 'neutral',

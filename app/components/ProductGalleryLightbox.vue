@@ -66,7 +66,7 @@ const toggleZoom = () => {
         <div class="absolute inset-x-0 top-0 z-10 flex items-center justify-between p-3">
           <span
             v-if="images.length > 1"
-            class="rounded-full bg-black/40 px-3 py-1.5 text-sm font-semibold text-white backdrop-blur"
+            class="bg-black/40 px-3 py-1.5 text-sm font-semibold text-white backdrop-blur"
           >
             {{ currentIndex + 1 }} / {{ images.length }}
           </span>
@@ -138,7 +138,7 @@ const toggleZoom = () => {
           />
 
           <div class="absolute inset-x-0 bottom-4 flex justify-center">
-            <div class="flex items-center gap-1.5 rounded-full bg-black/40 px-2.5 py-2 backdrop-blur">
+            <div class="flex items-center gap-1.5 bg-black/40 px-2.5 py-2 backdrop-blur">
               <button
                 v-for="(dotImage, dotIndex) in images"
                 :key="dotIndex"

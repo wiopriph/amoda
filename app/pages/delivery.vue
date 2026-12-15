@@ -177,7 +177,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Quero falar com a Amoda sobre
 
         <NuxtLink
           :to="blogGuideTo"
-          class="font-medium text-primary underline-offset-4 hover:underline"
+          class="font-medium text-highlighted underline underline-offset-4"
         >
           Vê o guia passo a passo no blog
         </NuxtLink>.

@@ -271,7 +271,7 @@ useHead(() => ({
             <NuxtLink
               v-else
               :to="breadcrumbItem.to"
-              class="transition hover:text-primary"
+              class="transition hover:text-highlighted"
             >
               {{ breadcrumbItem.label }}
             </NuxtLink>

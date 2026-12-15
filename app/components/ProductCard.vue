@@ -32,32 +32,35 @@ const colorsLabel = computed(() => `Cores: ${(props.product.colors ?? []).map(co
     class="group block"
     @click="$emit('select')"
   >
-    <div class="relative aspect-3/4 overflow-hidden rounded-xl bg-neutral-100">
+    <div class="relative aspect-3/4 overflow-hidden bg-neutral-100">
       <NuxtImg
         :src="smallImageUrl(product.image) || '/placeholder.webp'"
         :alt="product.title"
         loading="lazy"
         class="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
       />
-
-      <ProductBadges
-        :badges="product.badges"
-        class="absolute left-2 top-2"
-      />
-
-      <FavoriteToggle
-        :product="product"
-        class="absolute right-2 top-2"
-      />
     </div>
 
-    <div class="pt-2.5">
-      <div class="truncate text-[13px] text-toned">
-        {{ product.title }}
-      </div>
+    <div class="pt-3">
+      <div class="flex items-start gap-1">
+        <div class="min-w-0 flex-1">
+          <div class="truncate text-[13px] tracking-wide text-toned">
+            {{ product.title }}
+          </div>
 
-      <div class="mt-1 text-sm price">
-        {{ formatPrice(product.price ?? 0) }}
+          <div class="mt-1 flex items-baseline gap-2">
+            <span class="text-sm tabular-nums text-highlighted">
+              {{ formatPrice(product.price ?? 0) }}
+            </span>
+
+            <ProductBadges :badges="product.badges" />
+          </div>
+        </div>
+
+        <FavoriteToggle
+          :product="product"
+          class="-mr-1.5 -mt-1.5"
+        />
       </div>
 
       <div

@@ -14,6 +14,10 @@
 
   /* Чёрный интерфейса: кнопки и полоска над шапкой берут один и тот же цвет */
   --ui-bg-inverted: var(--ui-color-neutral-950);
+  --ui-primary: var(--ui-color-neutral-950);
+
+  /* Углы прямые: от этой переменной считаются все rounded-xs..3xl; круглым остаётся только rounded-full */
+  --ui-radius: 0;
 }
 
 /* На десктопе шапка ниже, под ней строка категорий: 2.5rem - её h-10 */
@@ -75,7 +79,7 @@
   @apply text-base font-medium text-highlighted;
 }
 
-/* Цена и суммы: всегда тёмные, розовый остаётся за действиями */
+/* Цена и суммы: всегда тёмные */
 @utility price {
   @apply font-semibold tabular-nums text-highlighted;
 }

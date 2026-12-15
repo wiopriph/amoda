@@ -1,7 +1,4 @@
 <script setup lang="ts">
-import type { FavoriteProduct } from '~/composables/useFavorites';
-
-
 type GallerySlide = {
   url: string
   alt: string
@@ -11,8 +8,6 @@ type GallerySlide = {
 const props = defineProps<{
   slides: GallerySlide[]
   productName: string
-  badges?: string[] | null
-  favoriteProduct?: FavoriteProduct | null
 }>();
 
 const FALLBACK_IMAGE = '/placeholder.webp';
@@ -88,7 +83,7 @@ const selectImage = (index: number) => {
 
       <div
         v-if="hasSeveralSlides"
-        class="absolute bottom-3 right-3 hidden rounded-full bg-black/40 px-2 py-1 text-xs font-semibold text-white backdrop-blur md:block"
+        class="absolute bottom-3 right-3 hidden bg-black/40 px-2 py-1 text-xs font-semibold text-white backdrop-blur md:block"
       >
         {{ activeImageIndex + 1 }} / {{ slides.length }}
       </div>
@@ -108,17 +103,6 @@ const selectImage = (index: number) => {
           @click.stop="selectImage(dotSlide.index)"
         />
       </div>
-
-      <ProductBadges
-        :badges="badges"
-        class="absolute left-3 top-3 z-10"
-      />
-
-      <FavoriteToggle
-        v-if="favoriteProduct?.id"
-        :product="favoriteProduct"
-        class="absolute right-3 top-3 z-10"
-      />
     </div>
 
     <ProductGalleryLightbox

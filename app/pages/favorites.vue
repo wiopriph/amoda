@@ -62,7 +62,7 @@ const favoriteCards = computed(() => items.value.map(item => ({
 
         <NuxtLink
           :to="{ name: 'entrar', query: { redirected_from: '/favorites' } }"
-          class="font-semibold text-primary underline-offset-2 hover:underline"
+          class="font-semibold text-highlighted underline underline-offset-2"
         >
           Entra com o teu número
         </NuxtLink>

@@ -45,7 +45,7 @@ describe('правила дизайна витрины', () => {
     expect(offenders).toEqual([]);
   });
 
-  it('выбранное в каталоге и фильтрах не красится розовым', () => {
+  it('выбранное в каталоге и фильтрах не красится акцентом', () => {
     const catalogControls = ['components/CatalogFilterBar.vue', 'components/CatalogFilterSheet.vue', 'components/CategoryPills.vue', 'components/ColorSwatch.vue'];
     const offenders = storefrontFiles
       .filter(file => catalogControls.includes(file.path) && /\b(bg|border|ring|text)-primary\b/.test(file.source))
@@ -54,7 +54,7 @@ describe('правила дизайна витрины', () => {
     expect(offenders).toEqual([]);
   });
 
-  it('в корзине и оформлении нет розовых подложек и рамок', () => {
+  it('в корзине и оформлении нет акцентных подложек и рамок', () => {
     const orderFlowFiles = ['pages/cart.vue', 'pages/checkout.vue', 'components/Checkout/CouponLine.vue', 'components/Checkout/OptionGroup.vue'];
     const offenders = storefrontFiles
       .filter(file => orderFlowFiles.includes(file.path) && /\b(?:bg|border)-primary(?:\/\d+)?\b/.test(file.source))
@@ -63,7 +63,7 @@ describe('правила дизайна витрины', () => {
     expect(offenders).toEqual([]);
   });
 
-  it('на витрине нет рамок-шапок и розовых подложек', () => {
+  it('на витрине нет рамок-шапок, акцентных подложек и розового', () => {
     const offenders = storefrontFiles
       .filter(file => /\brounded-3xl\b|\b(?:bg|border)-primary\/\d+\b|\b(?:bg|border|text)-pink-\d+\b/.test(file.source))
       .map(file => file.path);
@@ -76,7 +76,18 @@ describe('правила дизайна витрины', () => {
     expect(findOffenders(/\bfont-black\b/, ['components/Auth/PhoneLogin.vue'])).toEqual([]);
   });
 
-  it('цена и суммы не розовые', () => {
+  it('пилюль нет: rounded-full только у круглого по смыслу', () => {
+    // Круг - элемент без горизонтальных полей шире счётчика (px-1, px-1.5)
+    const pills = storefrontFiles.flatMap(file =>
+      (file.source.match(/class="[^"]*\brounded-full\b[^"]*"/g) ?? [])
+        .filter(classAttribute => /\bpx-(?:[2-9]|\d{2})(?:\.5)?\b/.test(classAttribute))
+        .map(() => file.path),
+    );
+
+    expect(pills).toEqual([]);
+  });
+
+  it('цена и суммы не берут акцентный цвет', () => {
     expect(findOffenders(/font-(?:black|extrabold) text-primary(?![-/\w])/)).toEqual([]);
     expect(findOffenders(/class="[^"]*\bprice\b[^"]*\btext-primary\b/)).toEqual([]);
   });
@@ -104,15 +115,15 @@ describe('правила дизайна витрины', () => {
     expect(unstyledHeadings).toEqual(['pages/index.vue']);
   });
 
-  it('розовой бывает только сплошная кнопка главного действия', () => {
-    const tintedPinkButtons = storefrontFiles.flatMap(file =>
+  it('акцентной бывает только сплошная кнопка главного действия', () => {
+    const tintedPrimaryButtons = storefrontFiles.flatMap(file =>
       (file.source.match(/<UButton\b[^>]*>/g) ?? [])
         // Ссылка в тексте - акцент, а не кнопка
         .filter(tag => /\bcolor="primary"/.test(tag) && /\bvariant="(?!solid"|link")/.test(tag))
         .map(() => file.path),
     );
 
-    expect(tintedPinkButtons).toEqual([]);
+    expect(tintedPrimaryButtons).toEqual([]);
   });
 
   it('серые берутся из нейтральной палитры без синего подтона', () => {

@@ -20,7 +20,7 @@ defineProps<{
         <span
           v-if="item.active"
           aria-current="page"
-          class="shrink-0 rounded-full border border-inverted bg-inverted px-4 py-2 text-sm font-medium text-inverted"
+          class="shrink-0 border border-inverted bg-inverted px-4 py-2 text-sm font-medium text-inverted"
         >
           {{ item.name }}
         </span>
@@ -28,7 +28,7 @@ defineProps<{
         <NuxtLink
           v-else
           :to="{ name: 'category-slug', params: { slug: item.slug } }"
-          class="shrink-0 rounded-full border border-neutral-200 px-4 py-2 text-sm text-toned transition hover:border-neutral-900 hover:text-highlighted"
+          class="shrink-0 border border-neutral-200 px-4 py-2 text-sm text-toned transition hover:border-neutral-900 hover:text-highlighted"
         >
           {{ item.name }}
         </NuxtLink>

@@ -228,7 +228,7 @@ watch(() => checkoutForm.phone, () => {
 
 const isSubmitting = ref(false);
 
-// Пока гостья не вошла по SMS, розовой остаётся кнопка входа, а не отправка заказа
+// Пока гостья не вошла по SMS, главной остаётся кнопка входа, а не отправка заказа
 const isAwaitingLogin = computed(() => !isAccountUser.value && contactMode.value === 'login');
 
 const totalCount = computed(() => items.value.reduce((total, cartItem) => total + cartItem.qty, 0));

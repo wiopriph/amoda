@@ -227,7 +227,7 @@ useHead({
                   <div class="min-w-0 flex-1">
                     <NuxtLink
                       :to="{ name: 'product-slug', params: { slug: orderItem.slug } }"
-                      class="line-clamp-2 text-sm font-bold text-highlighted hover:text-primary"
+                      class="line-clamp-2 text-sm font-bold text-highlighted hover:underline"
                     >
                       {{ orderItem.title }}
                     </NuxtLink>

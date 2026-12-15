@@ -23,13 +23,12 @@ const onToggle = (clickEvent: Event) => {
     :aria-label="isActive ? 'Remover dos favoritos' : 'Guardar nos favoritos'"
     :aria-pressed="isActive"
     type="button"
-    class="flex size-8 items-center justify-center rounded-full bg-black/40 backdrop-blur transition before:absolute before:-inset-2 before:content-[''] hover:bg-black/55 active:scale-95"
+    class="relative flex size-8 shrink-0 items-center justify-center text-highlighted transition before:absolute before:-inset-1.5 before:content-[''] hover:text-muted active:scale-95"
     @click="onToggle"
   >
     <UIcon
       :name="isActive ? 'i-heroicons-heart-solid' : 'i-heroicons-heart'"
-      :class="isActive ? 'text-primary' : 'text-white'"
-      class="size-4"
+      class="size-5"
     />
   </button>
 </template>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { getProductBadgeDotClass, getProductBadgeLabel } from '~/utils/productBadges';
+import { getProductBadgeLabel } from '~/utils/productBadges';
 
 
 defineProps<{
@@ -8,23 +8,16 @@ defineProps<{
 </script>
 
 <template>
-  <div
+  <span
     v-if="badges?.length"
-    class="flex flex-wrap gap-1"
+    class="flex flex-wrap gap-x-2"
   >
     <span
       v-for="badge in badges"
       :key="badge"
-      class="flex items-center gap-1 rounded-full bg-black/40 px-2 py-1 backdrop-blur"
+      class="text-[10px] font-medium uppercase tracking-[0.14em] text-muted"
     >
-      <span
-        :class="getProductBadgeDotClass(badge)"
-        class="size-1.5 rounded-full"
-      />
-
-      <span class="text-[9px] font-bold tracking-wide text-white">
-        {{ getProductBadgeLabel(badge) }}
-      </span>
+      {{ getProductBadgeLabel(badge) }}
     </span>
-  </div>
+  </span>
 </template>
