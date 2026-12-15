@@ -1,18 +1,29 @@
-// Карточки для шаринга (og:image, 1200x630) главной и блога в том же стиле, что у товаров и категорий.
-// Рисует тот же код, что и админка (app/utils/ogCardCanvas.ts): скрипт открывает запущенный dev-сервер
-// в headless Chrome и вызывает его оттуда, поэтому нужны `npm run dev` и установленный Chrome.
+// Карточки для шаринга (og:image, 1200x630) главной и блога и обложки статей (cover.webp, 1200x900).
+// Главную и раздел блога рисует тот же код, что и админка (app/utils/ogCardCanvas.ts). Обложки статей -
+// шаблоны из blog-cover-templates.mjs по записям в blog-covers.config.mjs; og статьи собирается из её обложки. Скрипт открывает запущенный dev-сервер
+// в headless Chrome, поэтому нужны `npm run dev` и установленный Chrome.
 //
 // Использование:
 //   node scripts/og-cards.mjs                 - главная, раздел блога и все статьи
 //   node scripts/og-cards.mjs home blog       - только главная и раздел блога
 //   node scripts/og-cards.mjs <slug> <slug>   - только эти статьи
-// Своё фото для статьи: положить og-photo.webp в public/blog-assets/<slug>/.
+// На статью выходит два файла: og.jpg и cover.webp. Подробности в CLAUDE.md.
 // Свой Chrome: CHROME_PATH=/path/to/chrome, свой адрес dev-сервера: OG_ORIGIN=http://localhost:3000
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import sharp from 'sharp';
+import { BLOG_COVERS } from './blog-covers.config.mjs';
+import {
+  COVER_CSS,
+  COVER_PHOTO_COUNT,
+  COVER_SIZE,
+  FIT_COVER_TEXT,
+  SHARE_SIZE,
+  buildCoverHtml,
+  buildShareHtml,
+} from './blog-cover-templates.mjs';
 
 const ORIGIN = process.env.OG_ORIGIN || 'http://localhost:3000';
 const CHROME_PATH = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
@@ -23,6 +34,7 @@ const BLOG_FOOTER = 'amoda.ao/blog';
 const CATEGORY_PHOTOS_LIMIT = 24;
 // Выше этого отношения сторон - скриншот телефона, а не фото вещи
 const MAX_PORTRAIT_RATIO = 2;
+const AUTO_COVER_STYLES = ['foto', 'triptico', 'dupla'];
 
 const STATIC_CARDS = {
   home: {
@@ -55,40 +67,42 @@ const readFrontmatter = (slug) => {
 
 const usedPhotos = new Set();
 
-// Стабильный выбор по slug; уже занятые в этом запуске фото пропускаются, чтобы карточки не повторялись
-const pickBySlug = (photos, slug) => {
+// Стабильный выбор по slug; уже занятые в этом запуске фото пропускаются, чтобы картинки не повторялись
+const pickBySlug = (photos, slug, count) => {
   const hash = [...slug].reduce((sum, character) => (sum * 31 + character.charCodeAt(0)) % 100003, 7);
   const ordered = photos.map((_, index) => photos[(hash + index) % photos.length]);
-  const photo = ordered.find(candidate => !usedPhotos.has(candidate)) || ordered[0];
+  const picked = [...ordered.filter(photo => !usedPhotos.has(photo)), ...ordered.filter(photo => usedPhotos.has(photo))].slice(0, count);
 
-  usedPhotos.add(photo);
+  for (const photo of picked) {
+    usedPhotos.add(photo);
+  }
 
-  return photo;
+  return picked;
 };
 
-const findOwnPhoto = async (slug) => {
+// Свои фото статьи: og-photo.* (ручной выбор) первым, затем портретные по порядку имён
+const findOwnPhotos = async (slug) => {
   const directory = join(ASSETS_DIR, slug);
 
   if (!existsSync(directory)) {
-    return null;
+    return [];
   }
 
   const names = readdirSync(directory).filter(name => /\.(webp|jpe?g|png)$/.test(name) && !/^(cover|og)\./.test(name)).sort();
-  const manualPhoto = names.find(name => name.startsWith('og-photo.'));
-
-  if (manualPhoto) {
-    return `/blog-assets/${slug}/${manualPhoto}`;
-  }
+  const photos = [];
 
   for (const name of names) {
     const { width, height } = await sharp(join(directory, name)).metadata();
+    const isManual = name.startsWith('og-photo.');
 
-    if (height > width && height / width < MAX_PORTRAIT_RATIO) {
-      return `/blog-assets/${slug}/${name}`;
+    if (isManual) {
+      photos.unshift(`/blog-assets/${slug}/${name}`);
+    } else if (height > width && height / width < MAX_PORTRAIT_RATIO) {
+      photos.push(`/blog-assets/${slug}/${name}`);
     }
   }
 
-  return null;
+  return photos;
 };
 
 const fetchCategoryPhotos = async (categorySlug) => {
@@ -101,16 +115,39 @@ const fetchCategoryPhotos = async (categorySlug) => {
   return ((await response.json()).items || []).map(item => item.image).filter(Boolean);
 };
 
-const findCategoryPhoto = async (categorySlugs, slug) => {
-  const photos = [...new Set((await Promise.all(categorySlugs.map(fetchCategoryPhotos))).flat())];
+// Нужное число фото: сначала свои, остальное добирается из категорий статьи в каталоге
+const findArticlePhotos = async (slug, categories, count) => {
+  const ownPhotos = (await findOwnPhotos(slug)).slice(0, count);
 
-  return photos.length ? pickBySlug(photos, slug) : null;
+  if (ownPhotos.length >= count) {
+    return ownPhotos;
+  }
+
+  const categoryPhotos = [...new Set((await Promise.all(categories.map(fetchCategoryPhotos))).flat())];
+
+  return [...ownPhotos, ...pickBySlug(categoryPhotos, slug, count - ownPhotos.length)];
 };
 
-// По порядку: og-photo.* в папке статьи (ручной выбор), её первое портретное фото,
-// фото из её категорий каталога, иначе карточка без фото
-const findArticlePhoto = async (slug, categories) => {
-  return await findOwnPhoto(slug) || await findCategoryPhoto(categories, slug);
+const resolveCoverPhoto = (slug, photo) => (/^https?:|^\//.test(photo) ? photo : `/blog-assets/${slug}/${photo}`);
+
+// Обложка по записи из blog-covers.config.mjs; без записи или без нужных фото тип подбирается сам
+const buildCover = async (slug, categories) => {
+  const config = BLOG_COVERS[slug] || {};
+  const manualPhotos = (config.photos || []).map(photo => resolveCoverPhoto(slug, photo));
+  const wantedStyle = config.style || AUTO_COVER_STYLES[slug.length % AUTO_COVER_STYLES.length];
+  const wantedCount = COVER_PHOTO_COUNT[wantedStyle];
+  const photos = manualPhotos.length >= wantedCount ?
+    manualPhotos :
+    [...manualPhotos, ...await findArticlePhotos(slug, categories, wantedCount - manualPhotos.length)];
+
+  if (photos.length >= wantedCount) {
+    return { ...config, style: wantedStyle, photos };
+  }
+
+  // Фото не хватило: одно фото во весь кадр, а совсем без фото - слово из первой категории
+  return photos.length ?
+    { style: 'foto', photos } :
+    { style: 'palavra', text: (categories[0] || 'Guia').replaceAll('-', ' '), kicker: 'Blog', photos: [] };
 };
 
 const buildJobs = async (targets) => {
@@ -135,12 +172,10 @@ const buildJobs = async (targets) => {
     }
 
     const { title, categories } = readFrontmatter(name);
-
-    jobs.push({
-      name,
-      output: join(ASSETS_DIR, name, 'og.jpg'),
-      card: { title, kicker: 'Blog', footer: BLOG_FOOTER, photoUrl: await findArticlePhoto(name, categories) },
-    });
+    const cover = await buildCover(name, categories);
+    // Картинка для шаринга собирается из той же обложки, отдельного фото ей не нужно
+    jobs.push({ name: `${name} (cover: ${cover.style})`, output: join(ASSETS_DIR, name, 'cover.webp'), cover });
+    jobs.push({ name: `${name} (og)`, output: join(ASSETS_DIR, name, 'og.jpg'), cover, shareTitle: title });
   }
 
   return jobs;
@@ -227,6 +262,35 @@ const renderInPage = async (page, card) => {
   return Buffer.from(result.result.value, 'base64');
 };
 
+// Обложка рисуется разметкой поверх открытой страницы сайта и снимается скриншотом
+const renderCoverInPage = async (page, cover, shareTitle) => {
+  const html = shareTitle ? buildShareHtml(cover, shareTitle) : buildCoverHtml(cover);
+  const setup = `(async () => {
+    document.querySelector('.bs, .bc')?.remove();
+    document.getElementById('bc-style')?.remove();
+    document.head.insertAdjacentHTML('beforeend', ${JSON.stringify(`<style id="bc-style">${COVER_CSS}</style>`)});
+    document.documentElement.insertAdjacentHTML('beforeend', ${JSON.stringify(html)});
+    await Promise.all([...document.querySelectorAll('.bs img, .bc img')].map(image => image.decode()));
+    await Promise.all([document.fonts.load("300 200px Fraunces"), document.fonts.load("italic 300 200px Fraunces"), document.fonts.load("400 40px Fraunces"), document.fonts.load("500 34px 'Hanken Grotesk'")]);
+    ${FIT_COVER_TEXT};
+  })()`;
+  const result = await page('Runtime.evaluate', { expression: setup, awaitPromise: true });
+
+  if (result.exceptionDetails) {
+    throw new Error(result.exceptionDetails.exception?.description || 'Ошибка отрисовки обложки');
+  }
+
+  const { data } = await page('Page.captureScreenshot', {
+    format: shareTitle ? 'jpeg' : 'webp',
+    quality: 86,
+    clip: { x: 0, y: 0, ...(shareTitle ? SHARE_SIZE : COVER_SIZE), scale: 1 },
+  });
+
+  await page('Runtime.evaluate', { expression: 'document.querySelector(".bs, .bc")?.remove()' });
+
+  return Buffer.from(data, 'base64');
+};
+
 const jobs = await buildJobs(process.argv.slice(2));
 const profileDirectory = mkdtempSync(join(tmpdir(), 'og-cards-'));
 const { chrome, send } = await connectToChrome(profileDirectory);
@@ -238,16 +302,18 @@ try {
   const page = (method, params) => send(method, params, sessionId);
 
   await page('Page.enable');
+  await page('Emulation.setDeviceMetricsOverride', { ...COVER_SIZE, deviceScaleFactor: 1, mobile: false });
   // Любая страница сайта: нужны его шрифты и модуль отрисовки
   await page('Page.navigate', { url: `${ORIGIN}/blog` });
   await sleep(8000);
 
   for (const job of jobs) {
     try {
-      const image = await renderInPage(page, job.card);
+      const image = job.cover ? await renderCoverInPage(page, job.cover, job.shareTitle) : await renderInPage(page, job.card);
+      const photoNote = job.cover ? `фото: ${job.cover.photos.length}` : (job.card.photoUrl ? 'с фото' : 'без фото');
 
       writeFileSync(job.output, image);
-      console.log(`${job.name}: ${Math.round(image.length / 1024)} KB, ${job.card.photoUrl ? 'с фото' : 'без фото'}`);
+      console.log(`${job.name}: ${Math.round(image.length / 1024)} KB, ${photoNote}`);
     } catch (error) {
       failedCount += 1;
       console.error(`${job.name}: ${error.message}`);
