@@ -380,7 +380,7 @@ useHead(() => ({
 
       <section
         v-if="category?.seo_content"
-        class="mt-10 rounded-2xl border border-neutral-100 bg-neutral-50 px-6 py-8 text-sm leading-7 text-muted prose prose-sm max-w-none"
+        class="mt-12 max-w-3xl border-t border-neutral-100 px-2 pt-8 text-sm leading-7 text-muted sm:px-0 [&_a]:underline [&_a]:underline-offset-4 [&>*+*]:mt-3"
         v-html="sanitizeHtml(category.seo_content)"
       />
     </UPageBody>
