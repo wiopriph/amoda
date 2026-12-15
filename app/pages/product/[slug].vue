@@ -14,6 +14,9 @@ definePageMeta({ name: 'product-slug' });
 const fallbackImage = '/placeholder.webp';
 
 const route = useRoute();
+
+// На телефоне рекомендации идут в две колонки: показываем два ряда, остальное - на широком экране
+const PHONE_RECOMMENDED_LIMIT = 4;
 const { data: productResponse, error: productError } = await useFetch('/api/catalog/item', {
   query: { slug: route.params.slug },
   watch: [() => route.fullPath],
@@ -473,7 +476,7 @@ useHead(() => ({
 
 <template>
   <UPage>
-    <UPageBody class="mx-auto mt-1 max-w-6xl sm:px-6 md:mt-8 lg:px-8">
+    <UPageBody class="mx-auto mt-1 max-w-6xl sm:px-6 md:mt-6 lg:px-8">
       <button
         type="button"
         class="mb-1 flex min-h-11 items-center gap-1.5 px-2 text-sm text-toned md:hidden"
@@ -493,7 +496,7 @@ useHead(() => ({
           :productName="productName"
         />
 
-        <section class="flex min-w-0 flex-col gap-6 px-2 sm:px-0">
+        <section class="flex min-w-0 flex-col gap-5 px-2 sm:px-0">
           <div>
             <!-- Крошки как на категории: компактные, видны и на мобиле -->
             <nav
@@ -662,7 +665,7 @@ useHead(() => ({
             </h2>
 
             <p
-              class="mt-3 text-sm leading-7 text-toned"
+              class="mt-2 text-sm leading-6 text-toned"
               v-text="product.description"
             />
           </div>
@@ -676,7 +679,7 @@ useHead(() => ({
 
       <section
         v-if="recommendedProducts.length"
-        class="mt-12"
+        class="mt-10"
       >
         <h2 class="heading-section px-2 sm:px-0">
           Também podes gostar
@@ -684,8 +687,9 @@ useHead(() => ({
 
         <CatalogGrid class="mt-5">
           <ProductCard
-            v-for="recommendedProduct in recommendedProducts"
+            v-for="(recommendedProduct, recommendedIndex) in recommendedProducts"
             :key="recommendedProduct.id"
+            :class="recommendedIndex >= PHONE_RECOMMENDED_LIMIT ? 'hidden md:block' : ''"
             :product="{
               id: recommendedProduct.id,
               slug: recommendedProduct.slug,
