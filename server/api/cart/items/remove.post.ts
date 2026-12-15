@@ -1,5 +1,5 @@
 import {
-  getCartApiContext,
+  findCartApiContext,
   serializeCart,
 } from '~~/server/utils/cart';
 
@@ -27,7 +27,12 @@ export default defineEventHandler(async (event) => {
     sizeId?: unknown
   }>(event);
 
-  const { client, cart } = await getCartApiContext(event, body?.session_id ?? body?.sessionId);
+  const { client, cart } = await findCartApiContext(event, body?.session_id ?? body?.sessionId);
+
+  if (!cart) {
+    return serializeCart(client, null);
+  }
+
   const itemId = body?.id == null ? null : toPositiveInt(body.id, 'id');
   const variantId = body?.variant_id == null && body?.variantId == null ?
     null :

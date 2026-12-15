@@ -47,7 +47,7 @@ type ServerCartResponse = {
   cart?: {
     publicCode?: string | null
     contactSnapshot?: Record<string, any> | null
-  }
+  } | null
   publicCode?: string | null
   items?: any[]
 };
@@ -178,7 +178,7 @@ export function useCart() {
     }
   };
 
-  const initCart = async (sid?: string | null) => {
+  const initCart = async (sid?: string | null, { isNewSession = false } = {}) => {
     if (initialized.value) {
       return;
     }
@@ -190,7 +190,8 @@ export function useCart() {
     sessionId.value = sid || currentSessionId();
 
     const pendingInit = (async () => {
-      if (!sessionId.value) {
+      // У только что выданной сессии корзины на сервере ещё нет, запрос не нужен
+      if (!sessionId.value || isNewSession) {
         isLoading.value = false;
         initialized.value = true;
 

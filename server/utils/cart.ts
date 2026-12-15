@@ -324,11 +324,17 @@ export const addOrUpdateCartItem = async (
 
 };
 
-export const serializeCart = async (client: SupabaseClient, cart: any) => ({
-  cart: mapCart(cart),
-  publicCode: cart.public_code,
-  items: await getCartItems(client, cart.id),
-});
+export const serializeCart = async (client: SupabaseClient, cart: any | null) => {
+  if (!cart) {
+    return { cart: null, publicCode: null, items: [] };
+  }
+
+  return {
+    cart: mapCart(cart),
+    publicCode: cart.public_code,
+    items: await getCartItems(client, cart.id),
+  };
+};
 
 export const getCartApiContext = async (
   event: H3Event,
@@ -337,6 +343,18 @@ export const getCartApiContext = async (
   const client = await serverSupabaseServiceRole(event) as SupabaseClient;
   const sessionId = normalizeCartSessionId(rawSessionId);
   const cart = await getOrCreateCart(client, sessionId);
+
+  return { client, sessionId, cart };
+};
+
+// Чтение и удаление корзину не заводят: иначе каждый заход без куки, включая роботов, оставляет пустую строку
+export const findCartApiContext = async (
+  event: H3Event,
+  rawSessionId: unknown,
+): Promise<{ client: SupabaseClient; sessionId: string; cart: any | null }> => {
+  const client = await serverSupabaseServiceRole(event) as SupabaseClient;
+  const sessionId = normalizeCartSessionId(rawSessionId);
+  const cart = await findCartBySessionId(client, sessionId);
 
   return { client, sessionId, cart };
 };

@@ -1,12 +1,17 @@
 import {
-  getCartApiContext,
+  findCartApiContext,
   serializeCart,
 } from '~~/server/utils/cart';
 
 
 export default defineEventHandler(async (event) => {
   const body = await readBody<{ session_id?: string; sessionId?: string }>(event);
-  const { client, cart } = await getCartApiContext(event, body?.session_id ?? body?.sessionId);
+  const { client, cart } = await findCartApiContext(event, body?.session_id ?? body?.sessionId);
+
+  if (!cart) {
+    return serializeCart(client, null);
+  }
+
 
   const { error } = await client
     .from('cart_items')
