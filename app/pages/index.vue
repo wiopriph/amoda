@@ -201,6 +201,8 @@ const startShoppingTo = { name: 'products' } as const;
         </UButton>
       </section>
 
+      <TrustProofs />
+
       <section class="mt-6 sm:mt-10">
         <h2 class="heading-section">
           Como funciona
@@ -231,8 +233,6 @@ const startShoppingTo = { name: 'products' } as const;
           </li>
         </ol>
       </section>
-
-      <TrustProofs />
 
       <section class="mt-8 border-t border-neutral-100 pt-6 sm:mt-12">
         <h2 class="text-sm font-bold text-muted">
