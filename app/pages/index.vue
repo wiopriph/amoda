@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { useAnalyticsEvent } from '~/composables/useAnalyticsEvent';
 import { makeGa4Item } from '~/utils/ga4';
-import { pickHeroLook } from '~/utils/homeHero';
 import { SHOWCASE_PRODUCTS_COUNT } from '~/constants/catalog';
 import type { CatalogProductCard } from '#shared/types/catalog';
 
@@ -26,33 +25,22 @@ useHead({
   ],
 });
 
-// Своей съёмки пока нет: кадр hero берём у этого товара, запасной - свежая новинка
-const HERO_PRODUCT_SLUG = 'vestido-longo-jacquard-com-gola-quadrada';
-
 const route = useRoute();
 
 const [
   { data: catalogResponse, error: catalogError },
-  { data: heroItemResponse },
   { data: categoriesResponse },
 ] = await Promise.all([
   useFetch('/api/catalog/list', {
-    // Один товар сверх сетки - запас на исключение товара из hero
-    query: { limit: SHOWCASE_PRODUCTS_COUNT + 1, sort: 'new' },
+    query: { limit: SHOWCASE_PRODUCTS_COUNT, sort: 'new' },
     watch: [() => route.fullPath],
-  }),
-  useFetch('/api/catalog/item', {
-    query: { slug: HERO_PRODUCT_SLUG },
   }),
   useFetch('/api/categories/list'),
 ]);
 
 const products = computed(() => catalogResponse.value?.items || []);
 
-const heroLook = computed(() => pickHeroLook(heroItemResponse.value as any, products.value));
-
-// Сетка новинок без товара из hero - иначе он дважды на одном экране
-const gridProducts = computed(() => products.value.filter(product => product.slug !== heroLook.value?.slug).slice(0, SHOWCASE_PRODUCTS_COUNT));
+const gridProducts = computed(() => products.value.slice(0, SHOWCASE_PRODUCTS_COUNT));
 
 // Витрина категорий: все, кроме корневой (у корня нет parent_id)
 const showcaseCategories = computed(() =>
@@ -147,7 +135,7 @@ const startShoppingTo = { name: 'products' } as const;
 <template>
   <UPage>
     <UPageBody class="mx-auto mt-2 max-w-6xl sm:mt-4 sm:px-6 lg:mt-6 lg:px-8">
-      <HomeHero :look="heroLook" />
+      <HomeHero />
 
       <HomeCategories
         v-if="showcaseCategories.length"
