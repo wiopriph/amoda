@@ -163,6 +163,8 @@ const requestUrl = useRequestURL();
 
 const title = computed(() => category.value?.seo_title || `${categoryTitle.value} em Luanda | Amoda`);
 const description = computed(() => category.value?.seo_description || `Encontra ${categoryTitle.value} na Amoda em Luanda. Escolhe online sem pagar, experimenta primeiro e leva apenas o que gostares.`);
+// в HTML-разметке переносы между тегами не значат ничего, сохраняем их только в простом тексте
+const isSeoContentPlainText = computed(() => !/<[a-z]/i.test(category.value?.seo_content ?? ''));
 // Карточка для шаринга из админки; без неё квадратная картинка категории (400) или логотип (2048)
 const ogImage = computed(() => {
   if (category.value?.og_image) {
@@ -308,7 +310,7 @@ const emptyActions = computed<EmptyStateAction[]>(() => [
           />
 
           <p
-            class="mt-2 line-clamp-2 max-w-3xl text-sm leading-6 text-muted sm:mt-3 sm:line-clamp-none sm:text-base"
+            class="mt-2 line-clamp-2 max-w-3xl whitespace-pre-line text-sm leading-6 text-muted sm:mt-3 sm:line-clamp-none sm:text-base"
             v-text="description"
           />
         </div>
@@ -386,6 +388,7 @@ const emptyActions = computed<EmptyStateAction[]>(() => [
       >
         <div
           class="max-w-3xl text-sm leading-7 text-muted [&_a]:underline [&_a]:underline-offset-4 [&>*+*]:mt-3"
+          :class="{ 'whitespace-pre-line': isSeoContentPlainText }"
           v-html="sanitizeHtml(category.seo_content)"
         />
       </section>

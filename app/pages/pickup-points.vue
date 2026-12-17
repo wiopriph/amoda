@@ -181,7 +181,7 @@ const whatsappHref = makeWhatsappHref(() => 'Olá! Quero ajuda com o showroom da
 
       <p
         v-if="point.description"
-        class="mt-2 text-sm leading-6 text-muted"
+        class="mt-2 whitespace-pre-line text-sm leading-6 text-muted"
         v-text="point.description"
       />
 

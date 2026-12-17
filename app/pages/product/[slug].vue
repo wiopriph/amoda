@@ -675,7 +675,7 @@ useHead(() => ({
             </h2>
 
             <p
-              class="mt-2 text-sm leading-6 text-toned"
+              class="mt-2 whitespace-pre-line text-sm leading-6 text-toned"
               v-text="product.description"
             />
           </div>
