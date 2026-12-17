@@ -3,8 +3,8 @@ title: "Como escolher o tamanho certo de vestido online"
 description: "Guia para tirar as medidas de busto, cintura e anca e acertar no tamanho do vestido online. Na Amoda experimenta antes de pagar."
 cluster: "C"
 targetQuery: "tamanho de vestido como escolher"
-publishedAt: 2026-09-18
-updatedAt: 2026-10-27
+publishedAt: 2026-12-20
+updatedAt: 2026-12-20
 author: manuel
 cover: "/blog-assets/como-escolher-tamanho-vestido-online/cover.webp"
 categories:

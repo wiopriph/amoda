@@ -3,8 +3,8 @@ title: "Comprar roupa online em Angola: lojas que entregam em Luanda"
 description: "Instagram, sites angolanos ou compras do estrangeiro? Guia honesto para comprar roupa online em Angola, com checklist para não pagar adiantado às cegas."
 cluster: "A"
 targetQuery: "comprar roupa online angola"
-publishedAt: 2026-09-18
-updatedAt: 2026-12-17
+publishedAt: 2026-12-20
+updatedAt: 2026-12-20
 author: manuel
 cover: "/blog-assets/comprar-roupa-online-em-angola/cover.webp"
 categories:
