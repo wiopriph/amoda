@@ -195,7 +195,6 @@ const onSubmit = () => (step.value === 'phone' ? requestCode() : confirmCode());
     <AuthTurnstile
       ref="captchaRef"
       v-model="captchaToken"
-      :class="{ 'order-last': step === 'code' }"
     />
 
     <UButton
