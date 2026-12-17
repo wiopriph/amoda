@@ -20,8 +20,6 @@ const render = () => {
     size: 'flexible',
     theme: 'light',
     language: 'pt',
-    // Виджет скрыт, пока Cloudflare не потребует нажать галочку
-    appearance: 'interaction-only',
     callback: (value: string) => {
       token.value = value;
     },

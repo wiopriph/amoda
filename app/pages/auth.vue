@@ -8,7 +8,6 @@ useHead({
 });
 
 const { signIn, signInWithEmailLink, user, isAdmin, isLoading, error, signOut } = useAuth();
-const { turnstileSiteKey } = useRuntimeConfig().public;
 const route = useRoute();
 const toast = useToast();
 
@@ -20,22 +19,29 @@ if (user.value && isAdmin.value && route.query.redirected_from) {
 const form = reactive({ email: '', password: '' });
 const linkEmail = ref('');
 
-// Одна капча на обе формы: токен одноразовый, после каждой попытки сбрасываем
-const captchaToken = ref('');
-const captchaRef = ref<{ reset: () => void } | null>(null);
+// Одна капча на обе формы
+const { captchaToken, captchaRef, isCaptchaPending, takeCaptchaToken, resetCaptcha } = useCaptcha();
 
-const takeCaptchaToken = () => {
-  if (turnstileSiteKey && !captchaToken.value) {
-    error.value = 'Confirma que não és um robô.';
+const isBusy = computed(() => isLoading.value || isCaptchaPending.value);
 
-    return null;
+const takeTokenOrFail = async () => {
+  error.value = null;
+
+  const token = await takeCaptchaToken();
+
+  if (token === null) {
+    error.value = CAPTCHA_ERROR;
   }
 
-  return captchaToken.value || undefined;
+  return token;
 };
 
 const onLogin = async () => {
-  const token = takeCaptchaToken();
+  if (isBusy.value) {
+    return;
+  }
+
+  const token = await takeTokenOrFail();
 
   if (token === null) {
     return;
@@ -43,7 +49,7 @@ const onLogin = async () => {
 
   const signedInUser = await signIn(form, token);
 
-  captchaRef.value?.reset();
+  resetCaptcha();
 
   if (signedInUser) {
     navigateTo((route.query.redirected_from as string) || { name: 'admin' });
@@ -51,11 +57,11 @@ const onLogin = async () => {
 };
 
 const onMagicLink = async () => {
-  if (!linkEmail.value.trim()) {
+  if (!linkEmail.value.trim() || isBusy.value) {
     return;
   }
 
-  const token = takeCaptchaToken();
+  const token = await takeTokenOrFail();
 
   if (token === null) {
     return;
@@ -63,7 +69,7 @@ const onMagicLink = async () => {
 
   const ok = await signInWithEmailLink(linkEmail.value.trim(), token);
 
-  captchaRef.value?.reset();
+  resetCaptcha();
 
   if (ok) {
     toast.add({
@@ -153,7 +159,7 @@ const onMagicLink = async () => {
             </UFormField>
 
             <UButton
-              :loading="isLoading"
+              :loading="isBusy"
               type="submit"
               color="primary"
               size="lg"
@@ -182,7 +188,7 @@ const onMagicLink = async () => {
             </UFormField>
 
             <UButton
-              :loading="isLoading"
+              :loading="isBusy"
               type="submit"
               variant="soft"
               size="lg"

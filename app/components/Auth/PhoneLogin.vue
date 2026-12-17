@@ -15,16 +15,14 @@ const props = withDefaults(defineProps<{
 const emit = defineEmits<{ (event: 'success', user: any): void }>();
 
 const { isLoading, error, signInWithPhone, verifyPhoneOtp } = useAuth();
-const { turnstileSiteKey } = useRuntimeConfig().public;
+const { captchaToken, captchaRef, isCaptchaPending, takeCaptchaToken, resetCaptcha } = useCaptcha();
 
 const step = ref<'phone' | 'code'>('phone');
 const phoneInput = ref(props.initialPhone);
 const CODE_LENGTH = 6;
 const codeDigits = ref<string[]>([]);
-const captchaToken = ref('');
 const phoneError = ref<string | null>(null);
 const codeError = ref<string | null>(null);
-const captchaRef = ref<{ reset: () => void } | null>(null);
 
 const phone = computed(() => normalizeAoPhone(phoneInput.value));
 
@@ -65,16 +63,24 @@ const requestCode = async () => {
     return;
   }
 
-  // Ошибка капчи в общий error: он виден и на шаге кода, где есть «enviar novo código»
-  if (turnstileSiteKey && !captchaToken.value) {
-    error.value = 'Confirma que não és um robô.';
+  if (isCaptchaPending.value) {
+    return;
+  }
+
+  error.value = null;
+
+  const token = await takeCaptchaToken();
+
+  // Ошибка капчи в общий error: он виден и на шаге кода, где есть "enviar novo código"
+  if (token === null) {
+    error.value = CAPTCHA_ERROR;
 
     return;
   }
 
-  const ok = await signInWithPhone(phone.value, captchaToken.value || undefined);
+  const ok = await signInWithPhone(phone.value, token);
 
-  captchaRef.value?.reset();
+  resetCaptcha();
 
   if (ok) {
     step.value = 'code';
@@ -193,7 +199,7 @@ const onSubmit = () => (step.value === 'phone' ? requestCode() : confirmCode());
     />
 
     <UButton
-      :loading="isLoading || isVerifying"
+      :loading="isLoading || isVerifying || isCaptchaPending"
       :size="inputSize"
       type="submit"
       color="primary"
@@ -221,7 +227,7 @@ const onSubmit = () => (step.value === 'phone' ? requestCode() : confirmCode());
 
       <UButton
         v-else
-        :loading="isLoading"
+        :loading="isLoading || isCaptchaPending"
         variant="link"
         color="neutral"
         size="sm"
