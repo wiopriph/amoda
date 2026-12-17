@@ -13,7 +13,7 @@ export const BLOG_COVERS = {
   'cintas-modeladoras-funcionam': { style: 'moldura', text: 'funciona?', color: 'stone' },
   'como-cuidar-de-lingerie': { style: 'moldura', text: 'cuidar', kicker: 'Lingerie', color: 'sage' },
   'como-devolver-roupa-comprada-online-angola': { style: 'palavra', text: 'Devolver', kicker: 'Compras online', note: 'passo a passo', color: 'sand' },
-  'como-escolher-calcinha': { style: 'dupla', note: 'Algodão · sem costura' },
+  'como-escolher-calcinha': { style: 'dupla', note: 'Algodão · renda', photos: ['cover-01-algodao-com-renda.webp', 'cover-02-cintura-alta.webp'] },
   'como-escolher-sutia-sem-aro': { style: 'moldura', text: 'sem aro', kicker: 'Sutiã', color: 'clay' },
   'como-escolher-tamanho-vestido-online': { style: 'triptico' },
   'como-funciona-experimenta-antes-de-pagar': { style: 'palavra', text: 'Experimenta primeiro', kicker: 'Como funciona', note: 'paga depois', color: 'ink' },
