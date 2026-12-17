@@ -143,6 +143,8 @@ const startShoppingTo = { name: 'products' } as const;
         class="mt-6 sm:mt-8"
       />
 
+      <TrustProofs />
+
       <section class="mt-6 sm:mt-10">
         <div class="flex items-baseline justify-between gap-3">
           <h2 class="heading-section">
@@ -188,8 +190,6 @@ const startShoppingTo = { name: 'products' } as const;
           Ver todos os produtos
         </UButton>
       </section>
-
-      <TrustProofs />
 
       <section class="mt-6 sm:mt-10">
         <h2 class="heading-section">
