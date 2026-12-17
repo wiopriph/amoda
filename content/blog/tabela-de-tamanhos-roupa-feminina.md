@@ -3,7 +3,7 @@ title: "Tabela de tamanhos de roupa feminina: S, M, L, XL em centímetros"
 description: "Tabela de tamanhos S–XL em centímetros e correspondência com números brasileiros, europeus e chineses. Na Amoda experimenta antes de pagar."
 cluster: "C"
 targetQuery: "tabela de tamanhos roupa feminina"
-publishedAt: 2026-09-18
+publishedAt: 2026-11-28
 updatedAt: 2026-11-28
 author: manuel
 cover: "/blog-assets/tabela-de-tamanhos-roupa-feminina/cover.webp"

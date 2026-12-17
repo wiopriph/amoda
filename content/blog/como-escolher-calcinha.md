@@ -3,7 +3,7 @@ title: "Como escolher calcinha: algodão, sem costura, fio dental — qual é pa
 description: "Algodão, sem costura ou fio dental? Tabela comparativa dos tipos de calcinha, o que usar com cada roupa e como acertar no tamanho antes de pedir."
 cluster: "C"
 targetQuery: "tipos de calcinha"
-publishedAt: 2026-09-18
+publishedAt: 2026-12-17
 updatedAt: 2026-12-17
 author: manuel
 cover: "/blog-assets/como-escolher-calcinha/cover.webp"

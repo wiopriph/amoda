@@ -3,7 +3,7 @@ title: "Onde comprar vestido de festa em Luanda"
 description: "Vestido de festa em Luanda: compare mercados, centros comerciais, Instagram e lojas online, organize a procura por orçamento e experimente antes de pagar."
 cluster: "A"
 targetQuery: "vestido de festa luanda"
-publishedAt: 2026-09-18
+publishedAt: 2026-11-16
 updatedAt: 2026-11-16
 author: manuel
 cover: "/blog-assets/onde-comprar-vestido-de-festa-em-luanda/cover.webp"

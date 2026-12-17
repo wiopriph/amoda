@@ -3,7 +3,7 @@ title: "Look para a festa de fim de ano: brilho sem exagero"
 description: "6 ideias de look para as festas de fim de ano em Luanda — empresa, família e réveillon — com orçamentos de procura em kz. Experimente antes de pagar."
 cluster: "B"
 targetQuery: "roupa festa fim de ano"
-publishedAt: 2026-09-18
+publishedAt: 2026-11-11
 updatedAt: 2026-11-11
 author: manuel
 cover: "/blog-assets/look-festa-fim-de-ano/cover.webp"

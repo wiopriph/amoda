@@ -3,7 +3,7 @@ title: "Look para formatura: vestidos que funcionam para a graduação"
 description: "Vestido longo ou curto para a formatura? 5 ideias de look com orçamentos de procura em kz e dicas de acessórios. Experimente antes de pagar na Amoda."
 cluster: "B"
 targetQuery: "vestido para formatura"
-publishedAt: 2026-09-18
+publishedAt: 2026-12-11
 updatedAt: 2026-12-11
 author: manuel
 cover: "/blog-assets/vestido-para-formatura/cover.webp"
