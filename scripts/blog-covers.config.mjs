@@ -20,7 +20,7 @@ export const BLOG_COVERS = {
   'como-guardar-roupa-na-humidade-luanda': { style: 'moldura', text: 'humidade', kicker: 'Cuidados', color: 'taupe' },
   'como-lavar-vestido-de-cetim': { style: 'moldura', text: 'cetim', kicker: 'Cuidados', color: 'clay' },
   'comprar-roupa-online-angola-e-seguro': { style: 'moldura', text: 'seguro?', color: 'stone' },
-  'comprar-roupa-online-em-angola': { style: 'triptico' },
+  'comprar-roupa-online-em-angola': { style: 'triptico', photos: ['01-conjunto-branco.webp', 'https://yrdnlswgptdachbcoyri.supabase.co/storage/v1/object/public/products/products/240/df1c8bbc-b78c-42dc-8ba2-b322f404cb68.webp', '02-conjunto-casual.webp'] },
   'entrega-de-roupa-em-luanda': { style: 'palavra', text: 'Entrega', kicker: 'Luanda', note: 'bairros, taxas e horários', color: 'paper' },
   'guarda-roupa-basico-100-mil-kz': { style: 'palavra', text: '100 000 kz', kicker: 'Orçamento', note: 'guarda-roupa básico', color: 'sand' },
   'historias-reais-clientes-amoda': { style: 'palavra', text: 'Histórias reais', kicker: 'Clientes', color: 'ink' },
