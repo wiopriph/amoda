@@ -95,6 +95,32 @@ export const formatOpeningStatus = (status: OpeningStatus) => {
   return 'Fechado';
 };
 
+export type ScheduleGroup = {
+  label: string
+  value: string
+};
+
+const CLOSED_LABEL = 'Fechado';
+
+const formatTimeRanges = (timeRanges?: [string, string][]) => (timeRanges || [])
+  .filter(([startTime, endTime]) => startTime && endTime)
+  .map(([startTime, endTime]) => `${startTime}–${endTime}`)
+  .join(', ');
+
+// Расписание по группам подряд идущих дней с одинаковыми часами: "Seg–Sex 09:00–18:00"
+export const getCompactSchedule = (hours?: OpeningHours | null) => WEEKDAY_KEYS.reduce<ScheduleGroup[]>((groups, day) => {
+  const value = formatTimeRanges(hours?.[day]) || CLOSED_LABEL;
+  const previousGroup = groups[groups.length - 1];
+
+  if (previousGroup?.value === value) {
+    previousGroup.label = `${previousGroup.label.split('–')[0]}–${WEEKDAY_LABELS[day]}`;
+  } else {
+    groups.push({ label: WEEKDAY_LABELS[day], value });
+  }
+
+  return groups;
+}, []);
+
 export const resolveOfficeMapUrl = (office: { map_url?: string | null; location_lat?: number | null; location_lng?: number | null }) => {
   if (office.map_url) {
     return office.map_url;

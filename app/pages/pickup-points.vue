@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { getOpeningStatus } from '#shared/utils/openingHours';
+import { getCompactSchedule, getOpeningStatus, type OpeningHours, type ScheduleGroup } from '#shared/utils/openingHours';
 
 
 definePageMeta({ name: 'pickup-points' });
@@ -22,20 +22,6 @@ useHead({
   ],
 });
 
-const WEEKDAY_LABELS = {
-  mon: 'Seg',
-  tue: 'Ter',
-  wed: 'Qua',
-  thu: 'Qui',
-  fri: 'Sex',
-  sat: 'Sáb',
-  sun: 'Dom',
-} as const;
-
-type OpeningHours = Record<string, [string, string][]>;
-
-type WeekDay = keyof typeof WEEKDAY_LABELS;
-
 type Office = {
   id: number
   name: string
@@ -48,11 +34,6 @@ type Office = {
   map_url?: string | null
 };
 
-type ScheduleGroup = {
-  label: string
-  value: string
-};
-
 type PickupPoint = Office & {
   isOpen: boolean
   mapUrl: string | null
@@ -63,9 +44,6 @@ type PickupPoint = Office & {
 const closedLabel = 'Fechado';
 const openNowLabel = 'Aberto agora';
 
-const weekDays = Object.keys(WEEKDAY_LABELS) as WeekDay[];
-
-
 const { data: officesResponse, error } = await useFetch<{ items: Office[] }>('/api/offices/list');
 
 const toTel = (phone?: string | null) => {
@@ -75,33 +53,6 @@ const toTel = (phone?: string | null) => {
 
   return phone.replace(/[^\d+]/g, '');
 };
-
-const formatTimeRanges = (timeRanges?: [string, string][]) => {
-  if (!timeRanges?.length) {
-    return '';
-  }
-
-  return timeRanges
-    .filter(([startTime, endTime]) => startTime && endTime)
-    .map(([startTime, endTime]) => `${startTime}–${endTime}`)
-    .join(', ');
-};
-
-const getCompactSchedule = (hours?: OpeningHours | null) => weekDays.reduce<ScheduleGroup[]>((groups, day) => {
-  const value = formatTimeRanges(hours?.[day]) || closedLabel;
-  const previousGroup = groups[groups.length - 1];
-
-  if (previousGroup?.value === value) {
-    previousGroup.label = `${previousGroup.label.split('–')[0]}–${WEEKDAY_LABELS[day]}`;
-  } else {
-    groups.push({
-      label: WEEKDAY_LABELS[day],
-      value,
-    });
-  }
-
-  return groups;
-}, []);
 
 const resolveMapUrl = (office: Office) => {
   if (office.map_url) {
