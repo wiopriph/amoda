@@ -13,6 +13,7 @@ import {
 import { resolveOfficeMapUrl, type OpeningHours } from '#shared/utils/openingHours';
 import type { CatalogListResponse } from '#shared/types/catalog';
 import type { LlmsArticle, LlmsCategory, LlmsData, LlmsOffice, LlmsProduct } from '#shared/utils/llmsText';
+import { createTextCache } from '#shared/utils/textCache';
 
 
 type CategoryRow = LlmsCategory & { 'parent_id': number | null };
@@ -90,15 +91,23 @@ const loadOffices = async (event: H3Event): Promise<LlmsOffice[]> => {
 };
 
 // Ни одна секция не должна ронять файл: без неё текст всё равно валиден
-export const loadLlmsData = async (event: H3Event, maxProducts = Infinity): Promise<LlmsData> => {
+export const loadLlmsData = async (event: H3Event, maxProducts = Infinity): Promise<{ data: LlmsData; isComplete: boolean }> => {
+  let isComplete = true;
+
+  const orEmpty = <Result>(fallback: Result) => () => {
+    isComplete = false;
+
+    return fallback;
+  };
+
   const [categories, catalog, articles, offices] = await Promise.all([
-    loadCategories(event).catch(() => []),
-    loadProducts(event, maxProducts).catch(() => ({ products: [], total: 0 })),
-    loadArticles(event).catch(() => []),
-    loadOffices(event).catch(() => []),
+    loadCategories(event).catch(orEmpty<LlmsCategory[]>([])),
+    loadProducts(event, maxProducts).catch(orEmpty<{ products: LlmsProduct[]; total: number }>({ products: [], total: 0 })),
+    loadArticles(event).catch(orEmpty<LlmsArticle[]>([])),
+    loadOffices(event).catch(orEmpty<LlmsOffice[]>([])),
   ]);
 
-  return {
+  const data: LlmsData = {
     contacts: {
       phone: CONTACT_PHONE,
       email: CONTACT_EMAIL,
@@ -116,13 +125,35 @@ export const loadLlmsData = async (event: H3Event, maxProducts = Infinity): Prom
     articles,
     offices,
   };
+
+  return { data, isComplete };
 };
 
-// Файл собирается из базы не чаще раза в час: роботы и повторные запросы получают готовый текст
-export const llmsCacheOptions = (name: string) => ({ name, maxAge: 60 * 60, swr: true, getKey: () => 'text' });
+// Файл собирается из базы не чаще раза в час на экземпляр сервера
+const LLMS_CACHE_MS = 60 * 60 * 1000;
+const llmsCache = createTextCache(LLMS_CACHE_MS);
 
-export const sendLlmsText = (event: H3Event, text: string) => {
+export const serveLlmsText = async (
+  event: H3Event,
+  name: string,
+  maxProducts: number,
+  build: (data: LlmsData) => string,
+) => {
+  let text = llmsCache.get(name);
+
+  if (text === null) {
+    const { data, isComplete } = await loadLlmsData(event, maxProducts);
+
+    text = build(data);
+
+    // Текст с выпавшей секцией отдаём, но не запоминаем: следующий запрос соберёт заново
+    if (isComplete) {
+      llmsCache.set(name, text);
+    }
+  }
+
   setHeader(event, 'Content-Type', 'text/markdown; charset=utf-8');
+  setHeader(event, 'Cache-Control', 'public, max-age=3600');
 
   return text;
 };
