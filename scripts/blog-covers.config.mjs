@@ -11,7 +11,7 @@
 export const BLOG_COVERS = {
   'calcinha-sem-costura-vale-a-pena': { style: 'dupla', note: 'Sem costura' },
   'cintas-modeladoras-funcionam': { style: 'moldura', text: 'funciona?', color: 'stone' },
-  'como-cuidar-de-lingerie': { style: 'moldura', text: 'cuidar', kicker: 'Lingerie', color: 'sage' },
+  'como-cuidar-de-lingerie': { style: 'moldura', text: 'cuidar', kicker: 'Lingerie', color: 'sage', photos: ['https://yrdnlswgptdachbcoyri.supabase.co/storage/v1/object/public/products/products/229/b81a4f68-d3cb-4d2b-946a-4a85420b1246.webp'] },
   'como-devolver-roupa-comprada-online-angola': { style: 'palavra', text: 'Devolver', kicker: 'Compras online', note: 'passo a passo', color: 'sand' },
   'como-escolher-calcinha': { style: 'dupla', note: 'Algodão · renda', photos: ['cover-01-algodao-com-renda.webp', 'cover-02-cintura-alta.webp'] },
   'como-escolher-sutia-sem-aro': { style: 'moldura', text: 'sem aro', kicker: 'Sutiã', color: 'clay' },
