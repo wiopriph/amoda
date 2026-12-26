@@ -11,6 +11,9 @@ const statusCode = computed(() => props.error?.statusCode ?? 500);
 const is404 = computed(() => statusCode.value === 404);
 
 const title = computed(() => (is404.value ? 'Página não encontrada' : 'Ocorreu um erro'));
+const lookImage = computed(() => (is404.value ?
+  { src: '/404-look.webp', alt: 'Erro 404' } :
+  { src: '/500-look.webp', alt: 'Erro 500' }));
 const description = computed(() => (is404.value ? 'A página pode ter sido removida ou o endereço está incorreto.' : props.error?.message || 'Algo correu mal. Atualize a página ou tente novamente mais tarde.'));
 
 useHead(() => ({
@@ -103,9 +106,9 @@ const goTo = (path: string) => clearError({ redirect: path });
             <!-- На мобилке фото первым — компактный широкий кадр вместо квадрата внизу -->
             <div class="order-first overflow-hidden rounded-2xl bg-neutral-100 lg:order-none">
               <img
-                src="/404-look.webp"
-                alt="Cabide amoda com um vestido desenhado a tracejado e uma etiqueta 404"
-                class="aspect-[4/3] w-full object-cover object-top lg:aspect-square"
+                :src="lookImage.src"
+                :alt="lookImage.alt"
+                class="aspect-[4/3] w-full object-cover lg:aspect-square"
                 width="1000"
                 height="1000"
                 fetchpriority="high"

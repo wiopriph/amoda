@@ -8,7 +8,7 @@
 //   node scripts/og-cards.mjs home blog       - только главная и раздел блога
 //   node scripts/og-cards.mjs delivery        - страница сайта (список в STATIC_CARDS)
 //   node scripts/og-cards.mjs <slug> <slug>   - только эти статьи
-//   node scripts/og-cards.mjs logo            - квадратный логотип public/logo.webp (в общий запуск не входит)
+//   node scripts/og-cards.mjs logo 404 500    - квадратный логотип и картинки страницы ошибки (в общий запуск не входят)
 // На статью выходит два файла: og.jpg и cover.webp. Подробности в CLAUDE.md.
 // Свой Chrome: CHROME_PATH=/path/to/chrome, свой адрес dev-сервера: OG_ORIGIN=http://localhost:3000
 import { spawn } from 'node:child_process';
@@ -21,11 +21,14 @@ import {
   COVER_CSS,
   COVER_PHOTO_COUNT,
   COVER_SIZE,
+  ERROR_SCALE,
+  ERROR_SIZE,
   FIT_COVER_TEXT,
   LOGO_SCALE,
   LOGO_SIZE,
   SHARE_SIZE,
   buildCoverHtml,
+  buildErrorHtml,
   buildLogoHtml,
   buildShareHtml,
 } from './blog-cover-templates.mjs';
@@ -36,8 +39,6 @@ const DEBUG_PORT = 9377;
 const BLOG_DIR = resolve('content/blog');
 const ASSETS_DIR = resolve('public/blog-assets');
 const BLOG_FOOTER = 'amoda.ao/blog';
-const LOGO_TARGET = 'logo';
-const LOGO_OUTPUT = resolve('public/logo.webp');
 const CATEGORY_PHOTOS_LIMIT = 24;
 // Выше этого отношения сторон - скриншот телефона, а не фото вещи
 const MAX_PORTRAIT_RATIO = 2;
@@ -69,6 +70,13 @@ const STATIC_CARDS = {
   'pickup-points': { output: pageOutput('pickup-points'), title: 'Showroom', kicker: 'Luanda' },
   'terms-of-use': { output: pageOutput('terms-of-use'), title: 'Termos de Uso', kicker: 'Amoda' },
   'privacy-policy': { output: pageOutput('privacy-policy'), title: 'Política de Privacidade', kicker: 'Amoda' },
+};
+
+// Картинки сайта, нарисованные разметкой в стиле обложек; в запуск без аргументов не входят
+const SITE_IMAGES = {
+  logo: { output: resolve('public/logo.webp'), html: buildLogoHtml(), size: LOGO_SIZE, scale: LOGO_SCALE },
+  404: { output: resolve('public/404-look.webp'), html: buildErrorHtml(404), size: ERROR_SIZE, scale: ERROR_SCALE },
+  500: { output: resolve('public/500-look.webp'), html: buildErrorHtml(500), size: ERROR_SIZE, scale: ERROR_SCALE },
 };
 
 const sleep = milliseconds => new Promise(resolveSleep => setTimeout(resolveSleep, milliseconds));
@@ -184,8 +192,12 @@ const buildJobs = async (targets) => {
       continue;
     }
 
-    if (name === LOGO_TARGET) {
-      jobs.push({ name, output: LOGO_OUTPUT, markup: { html: buildLogoHtml(), format: 'webp', size: LOGO_SIZE, scale: LOGO_SCALE } });
+    const siteImage = SITE_IMAGES[name];
+
+    if (siteImage) {
+      const { output, ...markup } = siteImage;
+
+      jobs.push({ name, output, markup: { ...markup, format: 'webp' } });
       continue;
     }
 
@@ -297,7 +309,7 @@ const renderInPage = async (page, card) => {
 // Обложка, картинка для шаринга и логотип рисуются разметкой поверх открытой страницы сайта и снимаются скриншотом
 const renderMarkupInPage = async (page, { html, format, size, scale = 1 }) => {
   const setup = `(async () => {
-    document.querySelector('.bs, .bc, .bl')?.remove();
+    document.querySelector('.bs, .bc, .bl, .be')?.remove();
     document.getElementById('bc-style')?.remove();
     document.head.insertAdjacentHTML('beforeend', ${JSON.stringify(`<style id="bc-style">${COVER_CSS}</style>`)});
     document.documentElement.insertAdjacentHTML('beforeend', ${JSON.stringify(html)});
@@ -317,7 +329,7 @@ const renderMarkupInPage = async (page, { html, format, size, scale = 1 }) => {
     clip: { x: 0, y: 0, ...size, scale },
   });
 
-  await page('Runtime.evaluate', { expression: 'document.querySelector(".bs, .bc, .bl")?.remove()' });
+  await page('Runtime.evaluate', { expression: 'document.querySelector(".bs, .bc, .bl, .be")?.remove()' });
 
   return Buffer.from(data, 'base64');
 };

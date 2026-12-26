@@ -8,6 +8,9 @@ export const SHARE_SIZE = { width: 1200, height: 630 };
 // Квадратный логотип для разметки schema.org: рисуется в 512 и снимается в 4 раза крупнее (2048)
 export const LOGO_SIZE = { width: 512, height: 512 };
 export const LOGO_SCALE = 4;
+// Картинка страницы ошибки: рисуется в 500 и снимается вдвое крупнее (1000x1000)
+export const ERROR_SIZE = { width: 500, height: 500 };
+export const ERROR_SCALE = 2;
 
 export const COVER_COLORS = {
   paper: { background: '#f6f4f0', ink: '#141414' },
@@ -60,6 +63,8 @@ export const COVER_CSS = `
   .bl img { position: absolute; left: 106px; top: 187px; display: block; width: 300px; height: auto; }
   .bl-caps { position: absolute; left: 0; right: 0; bottom: 56px; padding-left: 0.28em; text-align: center; font-size: 11px; letter-spacing: 0.28em;
     text-transform: uppercase; font-weight: 500; opacity: 0.6; }
+  .be { position: fixed; left: 0; top: 0; z-index: 2147483647; width: 500px; height: 500px; display: flex; align-items: center; justify-content: center;
+    background: #141414; color: #f6f4f0; font-family: 'Fraunces', serif; font-weight: 300; font-size: 190px; letter-spacing: -0.03em; line-height: 1; }
 `;
 
 const escapeHtml = text => String(text ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -112,6 +117,9 @@ export const buildLogoHtml = () => `<div class="bl">
   <img src="/logo.svg" alt="">
   <div class="bl-caps">Moda feminina · Luanda</div>
 </div>`;
+
+// Только код ошибки по центру: на телефоне картинка обрезается до 4:3 по центру
+export const buildErrorHtml = code => `<div class="be">${code}</div>`;
 
 // Выполняется в странице: уменьшает кегль, пока текст не поместится в свой блок
 export const FIT_COVER_TEXT = `(() => {
