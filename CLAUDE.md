@@ -56,3 +56,7 @@ node scripts/og-cards.mjs <slug>
 ### Страницы сайта
 
 У каталога и информационных страниц (`products`, `delivery`, `return-policy`, `contacts`, `pickup-points`, `terms-of-use`, `privacy-policy`) карточка лежит в `public/og/<имя>.jpg`. Для новой страницы: запись в `STATIC_CARDS` в `scripts/og-cards.mjs` (заголовок тот же, что на странице), путь в `PAGE_OG_IMAGES` в `app/utils/ogImageMeta.ts`, в мете страницы `...buildPageOgImageMeta('<имя>', '<подпись>')`, затем `node scripts/og-cards.mjs <имя>`.
+
+### Квадратный логотип
+
+`public/logo.webp` (2048x2048) стоит в разметке schema.org (Organization, ClothingStore, издатель статей) и служит запасной картинкой шаринга у категорий без своей. Рисуется тем же скриптом: `node scripts/og-cards.mjs logo`, в запуск без аргументов не входит. Шаблон - `buildLogoHtml` в `scripts/blog-cover-templates.mjs`.

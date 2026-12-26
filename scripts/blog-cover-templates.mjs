@@ -5,6 +5,9 @@
 export const COVER_SIZE = { width: 1200, height: 900 };
 // Картинка для шаринга: обложка, ужатая до высоты кадра, и полоса бренда слева
 export const SHARE_SIZE = { width: 1200, height: 630 };
+// Квадратный логотип для разметки schema.org: рисуется в 512 и снимается в 4 раза крупнее (2048)
+export const LOGO_SIZE = { width: 512, height: 512 };
+export const LOGO_SCALE = 4;
 
 export const COVER_COLORS = {
   paper: { background: '#f6f4f0', ink: '#141414' },
@@ -52,6 +55,11 @@ export const COVER_CSS = `
   .bs-title { margin-top: 16px; width: 272px; max-height: 330px; font-family: 'Fraunces', serif; font-weight: 400; letter-spacing: -0.02em; line-height: 1.12; }
   .bs-cover { position: absolute; left: 360px; top: 0; width: 840px; height: 630px; overflow: hidden; }
   .bs-cover .bc { position: absolute; inset: auto; left: 0; top: 0; z-index: auto; transform: scale(0.7); transform-origin: top left; }
+  .bl { position: fixed; left: 0; top: 0; z-index: 2147483647; width: 512px; height: 512px; background: #f6f4f0; color: #141414;
+    font-family: 'Hanken Grotesk', sans-serif; }
+  .bl img { position: absolute; left: 106px; top: 187px; display: block; width: 300px; height: auto; }
+  .bl-caps { position: absolute; left: 0; right: 0; bottom: 56px; padding-left: 0.28em; text-align: center; font-size: 11px; letter-spacing: 0.28em;
+    text-transform: uppercase; font-weight: 500; opacity: 0.6; }
 `;
 
 const escapeHtml = text => String(text ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -98,6 +106,11 @@ export const buildShareHtml = (cover, title) => `<div class="bs">
     <div class="bs-kicker">amoda.ao/blog</div>
   </div>
   <div class="bs-cover">${buildCoverHtml(cover)}</div>
+</div>`;
+
+export const buildLogoHtml = () => `<div class="bl">
+  <img src="/logo.svg" alt="">
+  <div class="bl-caps">Moda feminina · Luanda</div>
 </div>`;
 
 // Выполняется в странице: уменьшает кегль, пока текст не поместится в свой блок

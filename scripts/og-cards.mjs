@@ -8,6 +8,7 @@
 //   node scripts/og-cards.mjs home blog       - только главная и раздел блога
 //   node scripts/og-cards.mjs delivery        - страница сайта (список в STATIC_CARDS)
 //   node scripts/og-cards.mjs <slug> <slug>   - только эти статьи
+//   node scripts/og-cards.mjs logo            - квадратный логотип public/logo.webp (в общий запуск не входит)
 // На статью выходит два файла: og.jpg и cover.webp. Подробности в CLAUDE.md.
 // Свой Chrome: CHROME_PATH=/path/to/chrome, свой адрес dev-сервера: OG_ORIGIN=http://localhost:3000
 import { spawn } from 'node:child_process';
@@ -21,8 +22,11 @@ import {
   COVER_PHOTO_COUNT,
   COVER_SIZE,
   FIT_COVER_TEXT,
+  LOGO_SCALE,
+  LOGO_SIZE,
   SHARE_SIZE,
   buildCoverHtml,
+  buildLogoHtml,
   buildShareHtml,
 } from './blog-cover-templates.mjs';
 
@@ -32,6 +36,8 @@ const DEBUG_PORT = 9377;
 const BLOG_DIR = resolve('content/blog');
 const ASSETS_DIR = resolve('public/blog-assets');
 const BLOG_FOOTER = 'amoda.ao/blog';
+const LOGO_TARGET = 'logo';
+const LOGO_OUTPUT = resolve('public/logo.webp');
 const CATEGORY_PHOTOS_LIMIT = 24;
 // Выше этого отношения сторон - скриншот телефона, а не фото вещи
 const MAX_PORTRAIT_RATIO = 2;
@@ -178,6 +184,11 @@ const buildJobs = async (targets) => {
       continue;
     }
 
+    if (name === LOGO_TARGET) {
+      jobs.push({ name, output: LOGO_OUTPUT, markup: { html: buildLogoHtml(), format: 'webp', size: LOGO_SIZE, scale: LOGO_SCALE } });
+      continue;
+    }
+
     if (!allSlugs.includes(name)) {
       throw new Error(`Нет статьи content/blog/${name}.md`);
     }
@@ -185,8 +196,18 @@ const buildJobs = async (targets) => {
     const { title, categories } = readFrontmatter(name);
     const cover = await buildCover(name, categories);
     // Картинка для шаринга собирается из той же обложки, отдельного фото ей не нужно
-    jobs.push({ name: `${name} (cover: ${cover.style})`, output: join(ASSETS_DIR, name, 'cover.webp'), cover });
-    jobs.push({ name: `${name} (og)`, output: join(ASSETS_DIR, name, 'og.jpg'), cover, shareTitle: title });
+    jobs.push({
+      name: `${name} (cover: ${cover.style})`,
+      output: join(ASSETS_DIR, name, 'cover.webp'),
+      cover,
+      markup: { html: buildCoverHtml(cover), format: 'webp', size: COVER_SIZE },
+    });
+    jobs.push({
+      name: `${name} (og)`,
+      output: join(ASSETS_DIR, name, 'og.jpg'),
+      cover,
+      markup: { html: buildShareHtml(cover, title), format: 'jpeg', size: SHARE_SIZE },
+    });
   }
 
   return jobs;
@@ -273,15 +294,14 @@ const renderInPage = async (page, card) => {
   return Buffer.from(result.result.value, 'base64');
 };
 
-// Обложка рисуется разметкой поверх открытой страницы сайта и снимается скриншотом
-const renderCoverInPage = async (page, cover, shareTitle) => {
-  const html = shareTitle ? buildShareHtml(cover, shareTitle) : buildCoverHtml(cover);
+// Обложка, картинка для шаринга и логотип рисуются разметкой поверх открытой страницы сайта и снимаются скриншотом
+const renderMarkupInPage = async (page, { html, format, size, scale = 1 }) => {
   const setup = `(async () => {
-    document.querySelector('.bs, .bc')?.remove();
+    document.querySelector('.bs, .bc, .bl')?.remove();
     document.getElementById('bc-style')?.remove();
     document.head.insertAdjacentHTML('beforeend', ${JSON.stringify(`<style id="bc-style">${COVER_CSS}</style>`)});
     document.documentElement.insertAdjacentHTML('beforeend', ${JSON.stringify(html)});
-    await Promise.all([...document.querySelectorAll('.bs img, .bc img')].map(image => image.decode()));
+    await Promise.all([...document.querySelectorAll('.bs img, .bc img, .bl img')].map(image => image.decode()));
     await Promise.all([document.fonts.load("300 200px Fraunces"), document.fonts.load("italic 300 200px Fraunces"), document.fonts.load("400 40px Fraunces"), document.fonts.load("500 34px 'Hanken Grotesk'")]);
     ${FIT_COVER_TEXT};
   })()`;
@@ -292,12 +312,12 @@ const renderCoverInPage = async (page, cover, shareTitle) => {
   }
 
   const { data } = await page('Page.captureScreenshot', {
-    format: shareTitle ? 'jpeg' : 'webp',
+    format,
     quality: 86,
-    clip: { x: 0, y: 0, ...(shareTitle ? SHARE_SIZE : COVER_SIZE), scale: 1 },
+    clip: { x: 0, y: 0, ...size, scale },
   });
 
-  await page('Runtime.evaluate', { expression: 'document.querySelector(".bs, .bc")?.remove()' });
+  await page('Runtime.evaluate', { expression: 'document.querySelector(".bs, .bc, .bl")?.remove()' });
 
   return Buffer.from(data, 'base64');
 };
@@ -320,8 +340,8 @@ try {
 
   for (const job of jobs) {
     try {
-      const image = job.cover ? await renderCoverInPage(page, job.cover, job.shareTitle) : await renderInPage(page, job.card);
-      const photoNote = job.cover ? `фото: ${job.cover.photos.length}` : (job.card.photoUrl ? 'с фото' : 'без фото');
+      const image = job.markup ? await renderMarkupInPage(page, job.markup) : await renderInPage(page, job.card);
+      const photoNote = job.cover ? `фото: ${job.cover.photos.length}` : (job.card?.photoUrl ? 'с фото' : 'без фото');
 
       writeFileSync(job.output, image);
       console.log(`${job.name}: ${Math.round(image.length / 1024)} KB, ${photoNote}`);
