@@ -3,8 +3,8 @@ title: "Comprar roupa online em Angola: lojas que entregam em Luanda"
 description: "Instagram, sites angolanos ou compras do estrangeiro? Guia honesto para comprar roupa online em Angola, com checklist para não pagar adiantado às cegas."
 cluster: "A"
 targetQuery: "comprar roupa online angola"
-publishedAt: 2026-12-20
-updatedAt: 2026-12-20
+publishedAt: 2026-12-27
+updatedAt: 2026-12-27
 author: manuel
 cover: "/blog-assets/comprar-roupa-online-em-angola/cover.webp"
 categories:
@@ -23,7 +23,7 @@ faq:
     a: "É o risco mais comum das compras online. Na Amoda experimenta antes de pagar e devolve na prova o que não servir; noutras lojas, confirme a política de troca antes de pagar."
   - q: "Como se paga uma compra online na Amoda?"
     a: "Depois de experimentar: em dinheiro, por transferência ou TPA. Não há pagamento no site, nem cartão, nem envio de comprovativo para fazer o pedido."
-draft: true
+draft: false
 ---
 
 Comprar roupa online em Angola já é normal — o difícil é fazê-lo sem sustos. Hoje há três caminhos: as vendedoras de Instagram e Facebook, as lojas angolanas com site próprio e as encomendas do estrangeiro trazidas por intermediárias.
@@ -62,7 +62,7 @@ A [Amoda](/) foi montada para eliminar os dois riscos de uma vez. Escolhe as pe�
 ::article-image{src="/blog-assets/comprar-roupa-online-em-angola/02-conjunto-casual.webp" alt="Conjunto bege de casaco curto e saia rodada" caption="No site, cada peça tem preço em kz e os tamanhos disponíveis."}
 ::
 
-Depois, a equipa entra em contacto pelo WhatsApp para confirmar a disponibilidade, o horário e os detalhes — não precisa de escrever primeiro. Na prova, em casa ou no showroom, experimenta com calma (o estafeta aguarda) e paga apenas o que decidir levar, em dinheiro, por transferência ou TPA. O que não servir devolve no momento da prova, sem pagar por isso; os detalhes estão em [como funciona a entrega](/delivery), na [política de devolução](/return-policy) e no [guia passo a passo do pedido](/blog/como-funciona-experimenta-antes-de-pagar).
+Depois, a equipa entra em contacto pelo WhatsApp para confirmar a disponibilidade, o horário e os detalhes — não precisa de escrever primeiro. Na prova, em casa ou no showroom, experimenta com calma (o estafeta aguarda) e paga apenas o que decidir levar, em dinheiro, por transferência ou TPA. O que não servir devolve no momento da prova, sem pagar por isso. A excepção é a roupa interior: por higiene, não se experimenta nem se devolve. Os detalhes estão em [como funciona a entrega](/delivery), na [política de devolução](/return-policy) e no [guia passo a passo do pedido](/blog/como-funciona-experimenta-antes-de-pagar).
 
 Ao criar conta, pode acompanhar os pedidos, guardar favoritos e usar os cupões de desconto disponíveis.
 
