@@ -5,7 +5,7 @@ import { makeGa4Item } from '~/utils/ga4';
 import { PRODUCTS_PER_PAGE } from '~/constants/catalog';
 import type { CatalogProductCard } from '#shared/types/catalog';
 import { pricePresetToQuery } from '#shared/constants/priceFilters';
-import { buildCategoryMenu, flattenCategoryMenu } from '~/utils/categoryMenu';
+import { buildCategoryMenu } from '~/utils/categoryMenu';
 
 
 definePageMeta({ name: 'products' });
@@ -43,7 +43,7 @@ const { data: facets } = useFetch('/api/catalog/facets');
 const { data: categoriesResponse } = await useFetch('/api/categories/list');
 
 const categoriesNavigation = computed(() => ({
-  items: flattenCategoryMenu(buildCategoryMenu(categoriesResponse.value || [])).map(category => ({
+  items: buildCategoryMenu(categoriesResponse.value || []).map(category => ({
     slug: category.slug,
     name: category.name,
     image: category.image,

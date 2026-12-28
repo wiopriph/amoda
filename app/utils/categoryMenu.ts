@@ -32,7 +32,3 @@ export const buildCategoryMenu = (categories: MenuCategory[]): CategoryMenuNode[
 
   return roots;
 };
-
-// Одна строка на подраздел; раздел без подразделов идёт в список сам
-export const flattenCategoryMenu = (groups: CategoryMenuNode[]): CategoryMenuNode[] =>
-  groups.flatMap(group => (group.children.length ? group.children : [group]));

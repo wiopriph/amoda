@@ -1,6 +1,6 @@
 /* eslint-disable camelcase */
 import { describe, expect, it } from 'vitest';
-import { buildCategoryMenu, flattenCategoryMenu, type MenuCategory } from '~/utils/categoryMenu';
+import { buildCategoryMenu, type MenuCategory } from '~/utils/categoryMenu';
 
 
 const makeCategory = (id: number, slug: string, parentId: number | null): MenuCategory => ({
@@ -17,18 +17,32 @@ const slugTree = (nodes: ReturnType<typeof buildCategoryMenu>): unknown[] =>
 describe('buildCategoryMenu', () => {
   it('прячет единственный корень и показывает его разделы первым уровнем', () => {
     const menu = buildCategoryMenu([
-      makeCategory(1, 'roupas', 25),
-      makeCategory(2, 'vestidos', 1),
+      makeCategory(2, 'vestidos', 25),
       makeCategory(4, 'vestidos-longos', 2),
+      makeCategory(24, 'macacoes', 25),
       makeCategory(22, 'roupa-intima', 25),
       makeCategory(23, 'calcinhas', 22),
       makeCategory(25, 'mulheres', null),
     ]);
 
     expect(slugTree(menu)).toEqual([
-      ['roupas', [['vestidos', ['vestidos-longos']]]],
+      ['vestidos', ['vestidos-longos']],
+      'macacoes',
       ['roupa-intima', ['calcinhas']],
     ]);
+  });
+
+  it('первый уровень меню - сами разделы, а не их подразделы', () => {
+    const menu = buildCategoryMenu([
+      makeCategory(25, 'mulheres', null),
+      makeCategory(2, 'vestidos', 25),
+      makeCategory(4, 'vestidos-longos', 2),
+      makeCategory(5, 'vestidos-curtos', 2),
+      makeCategory(22, 'roupa-intima', 25),
+      makeCategory(23, 'calcinhas', 22),
+    ]);
+
+    expect(menu.map(category => category.slug)).toEqual(['vestidos', 'roupa-intima']);
   });
 
   it('оставляет корни как есть, если их несколько', () => {
@@ -57,22 +71,5 @@ describe('buildCategoryMenu', () => {
 
   it('пустой список даёт пустое меню', () => {
     expect(buildCategoryMenu([])).toEqual([]);
-  });
-});
-
-describe('flattenCategoryMenu', () => {
-  it('даёт подразделы одним списком, а раздел без подразделов оставляет сам', () => {
-    const groups = buildCategoryMenu([
-      makeCategory(25, 'mulheres', null),
-      makeCategory(1, 'roupas', 25),
-      makeCategory(2, 'vestidos', 1),
-      makeCategory(4, 'vestidos-longos', 2),
-      makeCategory(24, 'macacoes', 1),
-      makeCategory(22, 'roupa-intima', 25),
-      makeCategory(23, 'calcinhas', 22),
-      makeCategory(40, 'acessorios', 25),
-    ]);
-
-    expect(flattenCategoryMenu(groups).map(category => category.slug)).toEqual(['vestidos', 'macacoes', 'calcinhas', 'acessorios']);
   });
 });

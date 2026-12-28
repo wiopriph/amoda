@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { cartCountLabel } from '~/utils/cartCountLabel';
-import { buildCategoryMenu, flattenCategoryMenu, type MenuCategory } from '~/utils/categoryMenu';
+import { buildCategoryMenu, type MenuCategory } from '~/utils/categoryMenu';
 import { hasTabBar } from '~/utils/tabBar';
 
 
 const { data: categoryResponse } = await useFetch<MenuCategory[]>('/api/categories/list');
 
-const menuCategories = computed(() => flattenCategoryMenu(buildCategoryMenu(categoryResponse.value || [])));
+const menuCategories = computed(() => buildCategoryMenu(categoryResponse.value || []));
 
 const route = useRoute();
 

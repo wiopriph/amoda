@@ -92,6 +92,9 @@ export default defineNuxtConfig({
     preset: 'cloudflare_module',
 
     routeRules: {
+      // Уровень "Roupas" убран из дерева категорий, его страница склеена с корневой
+      '/category/roupas-femininas': { redirect: { to: '/category/mulheres', statusCode: 301 } },
+
       '/**': {
         headers: {
           'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',

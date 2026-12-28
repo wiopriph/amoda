@@ -41,7 +41,7 @@ const paragraphs = computed<TextPart[][]>(() => [
     ' e ',
     categoryLink('lingerie', 'roupa-intima'),
     '. Cada peça tem fotos, preço em kwanzas e os tamanhos disponíveis. Vê também todas as ',
-    categoryLink('roupas femininas', 'roupas-femininas'),
+    categoryLink('roupas femininas', 'mulheres'),
     ' num só lugar.',
   ],
   [
