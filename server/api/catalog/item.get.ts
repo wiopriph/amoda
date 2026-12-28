@@ -308,6 +308,7 @@ export default defineEventHandler(async (event) => {
       brand_id: product.brand?.id ?? null,
       brand_name: product.brand?.name ?? null,
       primary_category_id: currentCat?.id ?? null,
+      primary_category_name: currentCat?.name ?? null,
       variants: normalizedVariants,
       created_at: product.created_at,
       og_image: product.og_image,

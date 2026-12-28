@@ -161,8 +161,14 @@ const trackProductSelect = (product: CatalogProductCard) => {
 
 const requestUrl = useRequestURL();
 
-const title = computed(() => category.value?.seo_title || `${categoryTitle.value} em Luanda | Amoda`);
-const description = computed(() => category.value?.seo_description || `Encontra ${categoryTitle.value} na Amoda em Luanda. Escolhe online sem pagar, experimenta primeiro e leva apenas o que gostares.`);
+const categorySeoSource = computed(() => ({
+  name: categoryTitle.value,
+  seoTitle: category.value?.seo_title,
+  seoDescription: category.value?.seo_description,
+  minPrice: facets.value?.priceMin,
+}));
+const title = computed(() => buildCategoryTitle(categorySeoSource.value));
+const description = computed(() => buildCategoryDescription(categorySeoSource.value));
 // в HTML-разметке переносы между тегами не значат ничего, сохраняем их только в простом тексте
 const isSeoContentPlainText = computed(() => !/<[a-z]/i.test(category.value?.seo_content ?? ''));
 // Карточка для шаринга из админки; без неё квадратная картинка категории (400) или логотип (2048)

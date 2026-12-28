@@ -7,8 +7,8 @@ import type { CatalogProductCard } from '#shared/types/catalog';
 
 definePageMeta({ name: 'index' });
 
-const title = 'Amoda - Moda feminina em Luanda ao alcance de todos';
-const description = 'Escolhe moda feminina online em Luanda, seleciona sem pagar, experimenta com calma e leva só as peças que combinam contigo.';
+const title = 'Amoda - Loja de roupas online em Angola | Moda feminina';
+const description = 'Loja online de roupa feminina em Angola: vestidos, conjuntos, blusas e lingerie. Entrega em Luanda e envio para as províncias. Experimenta antes de pagar.';
 
 useHead({
   title,
@@ -122,10 +122,6 @@ const shoppingSteps = [
   },
 ];
 
-// Компактный SEO-абзац на «tu», без повторов сообщений страницы
-const seoDescription = 'A Amoda é uma loja online de roupa feminina em Angola. Escolhes as peças no site, recebes sem pagamento antecipado e experimentas antes de decidir. Se gostares, levas e pagas na hora — em dinheiro ou TPA. Se não gostares, devolves sem custo. Entregamos em Luanda e enviamos para as províncias.';
-
-
 // На телефоне сетка новинок короче: пять рядов карточек отодвигали отзывы слишком далеко
 const PHONE_GRID_LIMIT = 6;
 
@@ -224,12 +220,12 @@ const startShoppingTo = { name: 'products' } as const;
 
       <section class="mt-8 border-t border-neutral-100 pt-6 sm:mt-12">
         <h2 class="text-sm font-bold text-muted">
-          Loja online de roupa feminina em Luanda
+          Loja de roupas online em Angola
         </h2>
 
-        <p
-          class="mt-2 text-xs leading-6 text-dimmed sm:text-sm"
-          v-text="seoDescription"
+        <HomeSeoText
+          :categories="categoriesResponse || []"
+          class="mt-2"
         />
       </section>
     </UPageBody>

@@ -104,6 +104,7 @@ const officeLines = (offices: LlmsOffice[]) => offices.map((office) => {
 
 const pageLines = [
   `- [Catálogo completo](${LLMS_SITE_URL}/products): todos os produtos, com filtros por categoria, tamanho, cor e preço`,
+  `- [Sobre a Amoda](${LLMS_SITE_URL}/about): quem somos, como funciona a prova antes de pagar, entrega e pagamento`,
   `- [Como comprar](${LLMS_SITE_URL}/delivery): passos do pedido, prova antes de pagar e entrega`,
   `- [Showroom](${LLMS_SITE_URL}/pickup-points): morada, horário e mapa`,
   `- [Trocas e devoluções](${LLMS_SITE_URL}/return-policy): regras antes e depois da compra`,

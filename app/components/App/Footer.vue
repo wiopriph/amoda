@@ -12,6 +12,7 @@ const helpLinks = [
 ] as const;
 
 const companyLinks = [
+  { label: 'Sobre a Amoda', to: { name: 'about' } },
   { label: 'Blog', to: { name: 'blog' } },
   { label: 'Privacidade', to: { name: 'privacy-policy' } },
   { label: 'Termos de uso', to: { name: 'terms-of-use' } },

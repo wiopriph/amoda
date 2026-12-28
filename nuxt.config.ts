@@ -160,6 +160,7 @@ export default defineNuxtConfig({
         include: [
           '/',
           '/products',
+          '/about',
           '/delivery',
           '/pickup-points',
           '/return-policy',

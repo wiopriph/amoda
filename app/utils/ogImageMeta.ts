@@ -3,6 +3,7 @@ import { OG_CARD } from '~/utils/ogCard';
 // Карточки для шаринга страниц без своей картинки из базы; файлы делает scripts/og-cards.mjs
 export const PAGE_OG_IMAGES = {
   'products': '/og/products.jpg',
+  'about': '/og/about.jpg',
   'delivery': '/og/delivery.jpg',
   'return-policy': '/og/return-policy.jpg',
   'contacts': '/og/contacts.jpg',

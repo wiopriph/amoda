@@ -419,7 +419,10 @@ const deleteCategory = async () => {
             />
           </UFormField>
 
-          <UFormField label="SEO Description">
+          <UFormField
+            label="SEO Description"
+            :help="`${CATEGORY_PRICE_PLACEHOLDER} é trocado pelo preço mínimo da categoria`"
+          >
             <UTextarea
               v-model="form.seo_description"
               class="w-full"

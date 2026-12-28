@@ -371,7 +371,7 @@ const { data: welcomeCoupon } = await useFetch<CouponSummary | null>('/api/coupo
   default: () => null,
 });
 
-const title = computed(() => `${product.value?.title || ''} | Amoda`);
+const title = computed(() => buildProductTitle(productName.value, product.value?.primary_category_name));
 
 // Короткая мета под лимит сниппета (~160 симв.) — полное описание остаётся на странице
 const description = computed(() => {

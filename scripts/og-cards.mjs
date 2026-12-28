@@ -64,6 +64,7 @@ const STATIC_CARDS = {
   },
   // Страницы сайта: заголовок тот же, что стоит на самой странице. Карточки текстовые, без фото
   'products': { output: pageOutput('products'), title: 'Todos os produtos', kicker: 'Colecção' },
+  'about': { output: pageOutput('about'), title: 'Sobre a Amoda', kicker: 'Loja online' },
   'delivery': { output: pageOutput('delivery'), title: 'Escolhe online. Experimenta antes de pagar.', kicker: 'Como funciona' },
   'return-policy': { output: pageOutput('return-policy'), title: 'Trocas e devoluções', kicker: 'Amoda' },
   'contacts': { output: pageOutput('contacts'), title: 'Como podemos ajudar?', kicker: 'Contactos' },

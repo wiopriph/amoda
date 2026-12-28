@@ -27,8 +27,15 @@ const HERO_FACTS = [
       >
 
       <div class="absolute inset-x-0 bottom-0 flex flex-col justify-end bg-linear-to-t from-black/75 via-black/45 to-transparent px-4 pb-4 pt-24 text-white lg:static lg:justify-center lg:bg-none lg:p-12 lg:text-highlighted">
-        <h1 class="font-display text-[1.75rem] font-normal leading-[1.15] tracking-tight text-balance sm:text-4xl lg:text-5xl">
-          Moda feminina em Luanda. Experimenta antes de pagar.
+        <!-- Строка с запросом входит в h1 ради поиска, крупная фраза остаётся прежней -->
+        <h1 class="font-display font-normal">
+          <span class="block font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-white/85 sm:text-[13px] lg:text-muted">
+            Loja de roupas online em Angola
+          </span>
+
+          <span class="mt-2 block text-[1.75rem] leading-[1.15] tracking-tight text-balance sm:text-4xl lg:mt-3 lg:text-5xl">
+            Moda feminina em Luanda. Experimenta antes de pagar.
+          </span>
         </h1>
 
         <p class="mt-2 max-w-md text-sm text-white/85 sm:text-base lg:mt-4 lg:text-lg lg:text-muted">

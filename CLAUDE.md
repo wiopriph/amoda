@@ -55,7 +55,7 @@ node scripts/og-cards.mjs <slug>
 
 ### Страницы сайта
 
-У каталога и информационных страниц (`products`, `delivery`, `return-policy`, `contacts`, `pickup-points`, `terms-of-use`, `privacy-policy`) карточка лежит в `public/og/<имя>.jpg`. Для новой страницы: запись в `STATIC_CARDS` в `scripts/og-cards.mjs` (заголовок тот же, что на странице), путь в `PAGE_OG_IMAGES` в `app/utils/ogImageMeta.ts`, в мете страницы `...buildPageOgImageMeta('<имя>', '<подпись>')`, затем `node scripts/og-cards.mjs <имя>`.
+У каталога и информационных страниц (`products`, `about`, `delivery`, `return-policy`, `contacts`, `pickup-points`, `terms-of-use`, `privacy-policy`) карточка лежит в `public/og/<имя>.jpg`. Для новой страницы: запись в `STATIC_CARDS` в `scripts/og-cards.mjs` (заголовок тот же, что на странице), путь в `PAGE_OG_IMAGES` в `app/utils/ogImageMeta.ts`, в мете страницы `...buildPageOgImageMeta('<имя>', '<подпись>')`, затем `node scripts/og-cards.mjs <имя>`.
 
 ### Логотип и картинки страницы ошибки
 
