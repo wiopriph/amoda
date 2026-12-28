@@ -43,7 +43,7 @@ O inimigo da lingerie não é a água — é o atrito, o calor e o detergente fo
 4. **Feche os fechos** do sutiã antes de lavar: abertos, prendem-se na renda das outras peças.
 5. **Sem esfregar nem torcer.** À mão, bastam dez minutos de molho, apertar suavemente e enxaguar bem.
 
-Calcinhas lavam-se depois de cada uso, sempre; sutiãs, em geral, a cada dois ou três usos — com o calor de Luanda, mais vezes. Na dúvida, siga as indicações da etiqueta da peça.
+[Calcinhas](/category/calcinhas) lavam-se depois de cada uso, sempre; sutiãs, em geral, a cada dois ou três usos — com o calor de Luanda, mais vezes. Na dúvida, siga as indicações da etiqueta da peça.
 
 ::article-image{src="/blog-assets/como-cuidar-de-lingerie/01-calcinhas-de-algodao.webp" alt="Calcinhas de algodão canelado em várias cores" caption="Nas primeiras lavagens, as cores escuras vão à parte."}
 ::

@@ -55,7 +55,7 @@ Antes de ir, pergunte pelos modelos e tamanhos disponíveis. O stock, a possibil
 
 ## Comprar online com entrega em Luanda
 
-Na [Amoda](/), pode escolher os vestidos no site e enviar o pedido sem pagamento adiantado. A equipa confirma pelo WhatsApp os modelos, os tamanhos disponíveis e os detalhes da entrega ou da recolha no [showroom](/pickup-points). Depois, experimenta e paga apenas as peças que decidir levar — em dinheiro ou TPA.
+Na [Amoda](/), pode escolher [vestidos longos](/category/vestidos-longos) e [curtos](/category/vestidos-curtos) no site e enviar o pedido sem pagamento adiantado. A equipa confirma pelo WhatsApp os modelos, os tamanhos disponíveis e os detalhes da entrega ou da recolha no [showroom](/pickup-points). Depois, experimenta e paga apenas as peças que decidir levar — em dinheiro ou TPA.
 
 Ao [criar a sua conta](/entrar), pode acompanhar os pedidos, guardar os seus favoritos e consultar os cupões disponíveis. Se tiver dúvidas sobre um modelo ou tamanho, fale connosco pelo WhatsApp.
 

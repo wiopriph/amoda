@@ -37,7 +37,7 @@ Antes de sair de casa ou de abrir o site, ajuda definir quanto quer gastar. Os v
 |---|---|
 | Vestido casual (dia a dia) | 10–20 mil kz |
 | Vestido de festa | 15–35 mil kz |
-| Vestido longo | 15–35 mil kz |
+| [Vestido longo](/category/vestidos-longos) | 15–35 mil kz |
 
 Dentro de cada intervalo, o que separa o mínimo do máximo é sobretudo o tecido e o acabamento. Na Amoda, consulte o preço e os tamanhos disponíveis na página de cada modelo; noutros canais, use estes intervalos como ponto de partida e confirme o valor antes de decidir.
 

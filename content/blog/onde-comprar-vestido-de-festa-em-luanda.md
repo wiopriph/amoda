@@ -41,12 +41,12 @@ Este guia compara as opções, organiza a procura por orçamento e mostra como e
 
 Os cenários abaixo são um orçamento de procura — um ponto de partida para filtrar opções, não uma tabela de preços do mercado. Como referência, no catálogo da Amoda os vestidos ficam, em geral, entre 10 e 35 mil kz; o [guia de preços](/blog/quanto-custa-um-vestido-em-luanda-2026) mostra como o valor varia por tipo de vestido.
 
-**Orçamento mais contido.** Um vestido curto bem cortado costuma valer mais do que um longo barato. Aposte numa cor que favoreça e em sandálias que já tenha. Experimentar antes de pagar ajuda a confirmar que a economia não sai cara.
+**Orçamento mais contido.** Um [vestido curto](/category/vestidos-curtos) bem cortado costuma valer mais do que um longo barato. Aposte numa cor que favoreça e em sandálias que já tenha. Experimentar antes de pagar ajuda a confirmar que a economia não sai cara.
 
 ::article-image{src="/blog-assets/onde-comprar-vestido-de-festa-em-luanda/01-curto-bem-cortado.webp" alt="Vestido curto bordô sem alças com saia rodada" caption="Curto, numa cor que favorece: faz mais pela festa do que um longo escolhido à pressa."}
 ::
 
-**Orçamento intermédio.** É a faixa onde vivem os longos fluidos e os curtos de cetim que servem para [casamento](/blog/o-que-vestir-casamento-luanda-convidada), [batizado](/blog/vestido-para-batizado) e [jantar de empresa](/blog/look-festa-fim-de-ano). Aqui a prova compensa especialmente: duas peças com fotos parecidas podem assentar de formas muito diferentes.
+**Orçamento intermédio.** É a faixa onde vivem os [longos fluidos](/category/vestidos-longos) e os curtos de cetim que servem para [casamento](/blog/o-que-vestir-casamento-luanda-convidada), [batizado](/blog/vestido-para-batizado) e [jantar de empresa](/blog/look-festa-fim-de-ano). Aqui a prova compensa especialmente: duas peças com fotos parecidas podem assentar de formas muito diferentes.
 
 ::article-image{src="/blog-assets/onde-comprar-vestido-de-festa-em-luanda/02-longo-fluido.webp" alt="Vestido longo creme com decote cruzado preto e estampado na barra" caption="Longo fluido: o caimento só se confirma vestido — por isso a prova vale a pena."}
 ::

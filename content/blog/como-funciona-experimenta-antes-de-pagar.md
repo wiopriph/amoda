@@ -34,7 +34,7 @@ Veja como funciona, passo a passo, com imagens do site.
 
 ## Passo 1 — Escolha a peça
 
-Navegue pelas [peças disponíveis](/products): cada página mostra as fotos, o preço em kz, as cores e os tamanhos disponíveis. Encontrou uma peça de que gosta? Escolha o tamanho e toque em **Escolher** para a adicionar ao carrinho.
+Navegue pelas [peças disponíveis](/products) — [vestidos](/category/vestidos), [blusas](/category/blusas), [conjuntos](/category/conjunto-feminino) e mais: cada página mostra as fotos, o preço em kz, as cores e os tamanhos disponíveis. Encontrou uma peça de que gosta? Escolha o tamanho e toque em **Escolher** para a adicionar ao carrinho.
 
 Nesta fase, está apenas a seleccionar o que pretende experimentar. Não há pagamento.
 

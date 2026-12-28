@@ -71,12 +71,12 @@ Acontece a quase toda a gente: busto de M, anca de L. Regras simples que ajudam:
 - **Vestido justo ou de tecido sem elasticidade**: optar pelo tamanho maior é a escolha prudente. Apertar depois é fácil; alargar, quase impossível.
 - **Vestido de malha ou com elastano**: o tecido cede, por isso o tamanho menor costuma servir bem.
 - **Diferença grande entre cintura e anca**: prefira modelos evasê, transpassados ou de cintura marcada com saia solta — perdoam muito mais do que um modelo colado ao corpo.
-- **Pode pedir os dois**: quando há stock, levamos os dois tamanhos à prova e leva só o que serviu. Na página de cada vestido vê os tamanhos disponíveis.
+- **Pode pedir os dois**: quando há stock, levamos os dois tamanhos à prova e leva só o que serviu. Na página de cada vestido — [longo](/category/vestidos-longos) ou [curto](/category/vestidos-curtos) — vê os tamanhos disponíveis.
 - **Na dúvida**: envie as suas medidas pelo WhatsApp e a equipa ajuda a confirmar o tamanho antes de a encomenda sair.
 
 ## Na Amoda, experimenta antes de pagar
 
-É esta a diferença que tira o medo de comprar online. Escolhe o vestido no site e envia o pedido em cerca de um minuto: basta indicar o número de telefone (a entrada por SMS é opcional) e escolher onde experimentar — no showroom em Luanda, onde a prova é gratuita, ou com [entrega ao domicílio](/delivery), cuja taxa depende da distância e é combinada no WhatsApp antes de a encomenda sair. Sem pagamento adiantado, sem cartão, sem comprovativo.
+É esta a diferença que tira o medo de comprar online. Escolhe o [vestido](/category/vestidos) no site e envia o pedido em cerca de um minuto: basta indicar o número de telefone (a entrada por SMS é opcional) e escolher onde experimentar — no showroom em Luanda, onde a prova é gratuita, ou com [entrega ao domicílio](/delivery), cuja taxa depende da distância e é combinada no WhatsApp antes de a encomenda sair. Sem pagamento adiantado, sem cartão, sem comprovativo.
 
 Depois, a equipa entra em contacto pelo WhatsApp para confirmar a disponibilidade e o horário — não precisa de escrever primeiro. Na prova, em casa ou no showroom, vê o caimento com calma e **paga apenas o que decidir levar**, em dinheiro, por transferência ou TPA. Mesmo que a medida falhe, não perde dinheiro.
 

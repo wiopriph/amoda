@@ -33,7 +33,7 @@ Este guia organiza as ideias por tipo de festa, com 6 sugestões de look. Os val
 
 **Festas de família e amigos:** o meio-termo. Cores alegres e conforto para comer, dançar e aguentar o calor — em dezembro Luanda está quente e húmida, e muita festa acontece em quintais e terraços.
 
-**Réveillon:** o nível máximo. É a noite do brilho, do branco tradicional, do dourado. Se há uma noite para o vestido especial, é esta — na Ilha, num salão ou na marginal.
+**Réveillon:** o nível máximo. É a noite do brilho, do branco tradicional, do dourado. Se há uma noite para um [vestido longo](/category/vestidos-longos) especial, é esta — na Ilha, num salão ou na marginal.
 
 ## 6 ideias de look para as festas de dezembro
 
@@ -60,7 +60,7 @@ Leve, alegre, com espaço para o almoço que não acaba. Sandálias rasas ou sal
 
 ### 4. Amigos — curto com brilho subtil
 
-Lurex, paetês finos ou tecido acetinado, num corte simples.
+Lurex, paetês finos ou tecido acetinado, num [vestido curto](/category/vestidos-curtos) de corte simples.
 
 **Orçamento de procura:** 18 000–30 000 kz. **Porquê:** brilha na noite sem parecer excessivo — o equilíbrio «brilho sem exagero» em versão literal.
 
@@ -87,7 +87,7 @@ Para quem quer a noite máxima: brilho total, mas num vestido só, com acessóri
 
 ## Quanto reservar no orçamento de dezembro
 
-Como exemplo de planeamento — não uma cotação de mercado: um look de empresa entre 15 000 e 28 000 kz; looks de família e amigos entre 12 000 e 30 000 kz; o réveillon entre 25 000 e 60 000 kz. O truque para não gastar em triplicado é escolher **uma peça coringa** — um vestido em cor lisa que, mudando os acessórios, serve em duas das três frentes — e reservar o valor maior só para o vestido do réveillon.
+Como exemplo de planeamento — não uma cotação de mercado: um look de empresa entre 15 000 e 28 000 kz; looks de família e amigos entre 12 000 e 30 000 kz; o réveillon entre 25 000 e 60 000 kz. O truque para não gastar em triplicado é escolher **uma peça coringa** — um [vestido](/category/vestidos) em cor lisa que, mudando os acessórios, serve em duas das três frentes — e reservar o valor maior só para o vestido do réveillon.
 
 Um lembrete prático: perto das festas, a procura aumenta e sobra menos tempo para trocar um tamanho. Vale a pena escolher com antecedência, em vez de deixar para a última semana.
 

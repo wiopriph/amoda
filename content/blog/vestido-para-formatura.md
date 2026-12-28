@@ -32,9 +32,9 @@ Neste guia explicamos quando escolher cada um e propomos 5 ideias de look. Os va
 
 ## Longo ou curto: quando escolher cada um
 
-**Vestido longo** faz sentido quando a festa é à noite num salão, há jantar servido ou o convite fala em traje formal. É o look mais clássico de graduação e, num salão com ar condicionado, o comprimento não incomoda com o calor.
+**[Vestido longo](/category/vestidos-longos)** faz sentido quando a festa é à noite num salão, há jantar servido ou o convite fala em traje formal. É o look mais clássico de graduação e, num salão com ar condicionado, o comprimento não incomoda com o calor.
 
-**Vestido curto** funciona quando o evento é de dia ou ao fim da tarde, num espaço aberto, ou quando o ambiente é mais festa do que cerimónia. Também dá mais liberdade se a noite acabar na pista de dança.
+**[Vestido curto](/category/vestidos-curtos)** funciona quando o evento é de dia ou ao fim da tarde, num espaço aberto, ou quando o ambiente é mais festa do que cerimónia. Também dá mais liberdade se a noite acabar na pista de dança.
 
 Na dúvida, o **midi** é um meio-termo prudente: suficientemente formal para a cerimónia e prático para a festa. Seja qual for a escolha, experimente sentar-se, levantar os braços e caminhar antes de decidir.
 

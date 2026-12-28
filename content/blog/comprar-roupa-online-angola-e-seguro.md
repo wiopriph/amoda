@@ -62,7 +62,7 @@ E desconfie da pressa. «Só hoje», «última peça» e «transfira já para re
 
 ## Como «experimentar antes de pagar» reduz o risco
 
-O modelo da Amoda inverte a lógica da compra online: o dinheiro só sai da sua mão depois de ver e experimentar a peça. Escolhe a roupa no site e envia o pedido em cerca de um minuto, indicando o número de telefone e onde prefere experimentar — no [showroom](/pickup-points) em Luanda, onde a prova é gratuita, ou com [entrega ao domicílio](/delivery). Sem pagamento adiantado, sem cartão, sem comprovativo.
+O modelo da Amoda inverte a lógica da compra online: o dinheiro só sai da sua mão depois de ver e experimentar a peça. Escolhe [vestidos](/category/vestidos), [blusas](/category/blusas) ou outras peças no site e envia o pedido em cerca de um minuto, indicando o número de telefone e onde prefere experimentar — no [showroom](/pickup-points) em Luanda, onde a prova é gratuita, ou com [entrega ao domicílio](/delivery). Sem pagamento adiantado, sem cartão, sem comprovativo.
 
 ::article-image{src="/blog-assets/comprar-roupa-online-angola-e-seguro/01-showroom-amoda.webp" alt="Showroom da Amoda em Luanda com vestidos em cabides e manequins" caption="Uma loja com showroom: vê e experimenta as peças antes de o dinheiro sair da sua mão."}
 ::
@@ -80,7 +80,7 @@ Antes de confirmar um pedido em qualquer loja, faça três perguntas: quando é 
 
 ## Experimente sem risco
 
-Veja algumas peças do catálogo — escolha, experimente e só depois decida:
+Veja algumas peças do [catálogo](/category/mulheres) — escolha, experimente e só depois decida:
 
 ::product-grid{category="vestidos" limit="4"}
 ::

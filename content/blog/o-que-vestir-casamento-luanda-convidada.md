@@ -44,12 +44,12 @@ Se o convite indicar dress code (traje formal, esporte fino), siga-o. Se não in
 
 ## Longo, midi ou curto: o comprimento certo
 
-O **vestido longo** é uma escolha clássica para convidadas — funciona no salão e nas fotos. Para casamentos formais, é uma opção segura; numa cerimónia religiosa, tenha também atenção ao decote, às transparências e à cobertura dos ombros.
+O **[vestido longo](/category/vestidos-longos)** é uma escolha clássica para convidadas — funciona no salão e nas fotos. Para casamentos formais, é uma opção segura; numa cerimónia religiosa, tenha também atenção ao decote, às transparências e à cobertura dos ombros.
 
 ::category-cta{path="/category/vestidos-longos"}
 ::
 
-O **midi** (a meio da canela) é o meio-termo perfeito para casamentos civis e festas de dia: elegante sem ser pesado, sobretudo num tecido leve. Já o **curto** elegante tem o seu lugar em festas descontraídas e recepções ao ar livre — desde que não seja mini e o tecido tenha estrutura.
+O **midi** (a meio da canela) é o meio-termo perfeito para casamentos civis e festas de dia: elegante sem ser pesado, sobretudo num tecido leve. Já o **[curto](/category/vestidos-curtos)** elegante tem o seu lugar em festas descontraídas e recepções ao ar livre — desde que não seja mini e o tecido tenha estrutura.
 
 ## 6 looks por orçamento
 
@@ -86,7 +86,7 @@ As faixas abaixo ajudam a planear a compra; não são cotações dos looks fotog
 ::article-image{src="/blog-assets/o-que-vestir-casamento-luanda-convidada/05-vestido-preto-bordado.webp" alt="Modelo com vestido longo preto, decote ombro a ombro e bordados dourados no corpete" caption="Inspiração: bordados concentrados no corpete. Fotografia: Mustapha Damilola / Pexels."}
 ::
 
-**6. O conjunto inesperado.** Um macacão de festa bem cortado destaca-se no meio dos vestidos e pode ser confortável para dançar até ao fim. Experimente sentar-se e caminhar com ele antes de decidir. Se o modelo já tiver mangas ou decote trabalhados, prefira brincos mais discretos.
+**6. O conjunto inesperado.** Um [macacão](/category/macacoes) de festa bem cortado destaca-se no meio dos vestidos e pode ser confortável para dançar até ao fim. Experimente sentar-se e caminhar com ele antes de decidir. Se o modelo já tiver mangas ou decote trabalhados, prefira brincos mais discretos.
 
 ::article-image{src="/blog-assets/o-que-vestir-casamento-luanda-convidada/06-macacao-vermelho.webp" alt="Modelo com macacão vermelho de pernas largas e decote com folhos, fotografada ao ar livre" caption="Inspiração: macacão de pernas largas numa cor viva. Fotografia: Jvxhn Visuals / Pexels."}
 ::

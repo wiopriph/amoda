@@ -31,7 +31,7 @@ Neste guia reunimos cuidados para a cerimónia e 5 ideias de look, com orientaç
 
 ## O dress code da igreja: ombros e comprimento
 
-Antes de escolher o vestido, tenha atenção a três pontos:
+Antes de escolher o [vestido](/category/vestidos), tenha atenção a três pontos:
 
 - **Ombros:** confirme as orientações da igreja. Se escolher um vestido de alças, leve um lenço, uma blusa leve ou um casaquinho para a cerimónia.
 - **Comprimento:** perto do joelho ou abaixo é uma escolha prudente. Experimente sentar-se para verificar se continua confortável e com a cobertura que deseja.
@@ -61,7 +61,7 @@ Um estampado floral, pequeno ou mais marcado, pode trazer alegria ao look. Para 
 
 ### 3. Vestido longo fluido em cor lisa
 
-Verde-água, terracota suave ou bege, sem brilho excessivo e com uma saia que não arraste no chão. Um modelo longo pode ser confortável, mas o tecido e o forro fazem diferença no calor. O comprimento, por si só, não resolve a cobertura dos ombros ou do decote.
+Verde-água, terracota suave ou bege, sem brilho excessivo e com uma saia que não arraste no chão. Um [modelo longo](/category/vestidos-longos) pode ser confortável, mas o tecido e o forro fazem diferença no calor. O comprimento, por si só, não resolve a cobertura dos ombros ou do decote.
 
 **Orçamento de procura:** 18 000–35 000 kz. **Porquê:** cria uma composição elegante com poucos acessórios. Prefira um tecido leve e confirme se consegue caminhar sem pisar a barra.
 

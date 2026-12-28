@@ -57,7 +57,7 @@ Estes dois riscos multiplicam-se um pelo outro: quando paga adiantado e o tamanh
 
 ## Como funciona a Amoda
 
-A [Amoda](/) foi montada para eliminar os dois riscos de uma vez. Escolhe as peças no site e envia o pedido em cerca de um minuto: indica o número de telefone (a entrada por SMS é opcional) e escolhe onde experimentar — o [showroom](/pickup-points) em Luanda, onde a prova é gratuita, ou a entrega ao domicílio, com taxa que depende da distância e é combinada no WhatsApp antes de a encomenda sair. Sem pagamento adiantado, sem cartão, sem comprovativo.
+A [Amoda](/) foi montada para eliminar os dois riscos de uma vez. Escolhe [vestidos](/category/vestidos), [blusas](/category/blusas) ou [conjuntos](/category/conjunto-feminino) no site e envia o pedido em cerca de um minuto: indica o número de telefone (a entrada por SMS é opcional) e escolhe onde experimentar — o [showroom](/pickup-points) em Luanda, onde a prova é gratuita, ou a entrega ao domicílio, com taxa que depende da distância e é combinada no WhatsApp antes de a encomenda sair. Sem pagamento adiantado, sem cartão, sem comprovativo.
 
 ::article-image{src="/blog-assets/comprar-roupa-online-em-angola/02-conjunto-casual.webp" alt="Conjunto bege de casaco curto e saia rodada" caption="No site, cada peça tem preço em kz e os tamanhos disponíveis."}
 ::

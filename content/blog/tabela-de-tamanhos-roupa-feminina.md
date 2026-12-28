@@ -41,9 +41,9 @@ Estas são medidas aproximadas do corpo (não da peça), usadas como referência
 | L | 90–⁠96 | 70–⁠76 | 96–⁠102 |
 | XL | 96–⁠102 | 76–⁠84 | 102–⁠108 |
 
-Se uma medida cai num tamanho e outra no seguinte, decida pela zona onde a peça é mais justa: num vestido colado ao corpo, manda a anca; numa blusa, o busto.
+Se uma medida cai num tamanho e outra no seguinte, decida pela zona onde a peça é mais justa: num [vestido](/category/vestidos) colado ao corpo, manda a anca; numa [blusa](/category/blusas), o busto.
 
-No catálogo da Amoda, as peças vêm em S, M, L e XL — alguns modelos também em tamanhos maiores — e a página de cada peça mostra os tamanhos disponíveis.
+No [catálogo da Amoda](/category/mulheres), as peças vêm em S, M, L e XL — alguns modelos também em tamanhos maiores — e a página de cada peça mostra os tamanhos disponíveis.
 
 ::category-cta{path="/category/vestidos"}
 ::

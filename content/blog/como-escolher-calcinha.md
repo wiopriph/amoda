@@ -52,7 +52,7 @@ Nenhum tipo é «o melhor» em tudo — a de algodão vence em conforto no clima
 
 ## O que usar com cada roupa
 
-- **Vestido justo ou de tecido fino**: sem costura em tom de pele, ou fio dental se o vestido colar mesmo. Evite renda com relevo — cada textura aparece.
+- **[Vestido](/category/vestidos) justo ou de tecido fino**: sem costura em tom de pele, ou fio dental se o vestido colar mesmo. Evite renda com relevo — cada textura aparece.
 - **Calças claras (brancas, beges, de linho)**: sem costura cor de pele. Branca por baixo de branco transparece; parece contra-intuitivo, mas é assim.
 - **Desporto e caminhadas**: algodão com elástico largo ou modelos sem costura — ficam no sítio com o movimento. Convém trocar logo depois do treino.
 - **Dia a dia no trabalho**: algodão clássica ou cintura alta, conforme a preferência.
@@ -64,14 +64,14 @@ Nenhum tipo é «o melhor» em tudo — a de algodão vence em conforto no clima
 
 ## Como acertar no tamanho sem experimentar
 
-Por higiene, roupa interior não se experimenta nem se devolve — é o que diz a [política de devolução](/return-policy) da Amoda. Por isso, o tamanho decide-se antes do pedido:
+Por higiene, [roupa interior](/category/roupa-intima) não se experimenta nem se devolve — é o que diz a [política de devolução](/return-policy) da Amoda. Por isso, o tamanho decide-se antes do pedido:
 
 - **Meça a anca** na parte mais larga, com os pés juntos e a fita sem apertar.
 - **Compare com a tabela**: como referência aproximada, S para 88–92 cm, M para 92–96, L para 96–102 e XL para 102–108. A [tabela de tamanhos em centímetros](/blog/tabela-de-tamanhos-roupa-feminina) tem as restantes medidas.
 - **Entre dois tamanhos**: no algodão pode ficar com o menor, porque o tecido cede com o uso; nos modelos sem costura, fique com o maior.
 - **Na dúvida, pergunte**: envie a medida da anca pelo WhatsApp e a equipa ajuda a escolher antes de confirmar o pedido.
 
-O sinal de que acertou: a calcinha que deixa vinco na pele está pequena; a que faz pregas está grande — e ambas marcam na roupa por cima. No catálogo, a maioria dos modelos vai do S ou M ao XL, e alguns packs chegam ao 2XL e 3XL; os tamanhos disponíveis aparecem na página de cada peça.
+O sinal de que acertou: a calcinha que deixa vinco na pele está pequena; a que faz pregas está grande — e ambas marcam na roupa por cima. No [catálogo](/category/calcinhas), a maioria dos modelos vai do S ou M ao XL, e alguns packs chegam ao 2XL e 3XL; os tamanhos disponíveis aparecem na página de cada peça.
 
 ## Packs: a conta que compensa
 
