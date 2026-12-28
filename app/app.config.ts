@@ -19,9 +19,10 @@ export default defineAppConfig({
       },
     },
 
+    // scroll-mt: у шапки сайта есть промо-полоса и строка категорий, штатного отступа Nuxt UI под неё не хватает
     prose: {
-      h2: { slots: { base: 'font-display font-normal tracking-tight' } },
-      h3: { slots: { base: 'font-medium' } },
+      h2: { slots: { base: 'font-display font-normal tracking-tight scroll-mt-[calc(var(--app-header-offset)+1.5rem)] lg:scroll-mt-[calc(var(--app-header-offset)+1.5rem)]' } },
+      h3: { slots: { base: 'font-medium scroll-mt-[calc(var(--app-header-offset)+1.5rem)] lg:scroll-mt-[calc(var(--app-header-offset)+1.5rem)]' } },
     },
 
     container: {
