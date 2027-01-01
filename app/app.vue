@@ -9,6 +9,8 @@ import {
 } from '~/constants/contacts';
 
 
+const BRAND_ALTERNATE_NAMES = ['Amoda Angola', 'amoda.ao'];
+
 useHead({
   script: [
     {
@@ -22,6 +24,7 @@ useHead({
             '@type': 'Organization',
             '@id': 'https://amoda.ao/#organization',
             name: 'Amoda',
+            alternateName: BRAND_ALTERNATE_NAMES,
             url: 'https://amoda.ao',
             logo: {
               '@type': 'ImageObject',
@@ -33,6 +36,7 @@ useHead({
             '@type': 'WebSite',
             '@id': 'https://amoda.ao/#website',
             name: 'Amoda',
+            alternateName: BRAND_ALTERNATE_NAMES,
             url: 'https://amoda.ao',
             publisher: { '@id': 'https://amoda.ao/#organization' },
             inLanguage: 'pt-AO',
@@ -61,9 +65,10 @@ useHead({
               addressCountry: 'AO',
             },
             hasMap: COMPANY_ADDRESS_MAP_LINK,
+            areaServed: { '@type': 'Country', name: 'Angola' },
             priceRange: '$$',
             currenciesAccepted: 'AOA',
-            paymentAccepted: 'Cash, Mobile Payment',
+            paymentAccepted: 'Cash, Bank Transfer, Debit Card',
             sameAs: [INSTAGRAM_LINK, FACEBOOK_LINK, TIKTOK_LINK],
           },
         ],

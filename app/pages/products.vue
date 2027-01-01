@@ -91,8 +91,8 @@ const trackProductSelect = (product: CatalogProductCard) => {
 };
 
 
-const title = 'Todos os Produtos | Roupa Feminina em Luanda — Amoda';
-const description = 'Vê todas as peças da Amoda em Luanda: vestidos, blusas, conjuntos e mais. Escolhe online, experimenta primeiro e paga só o que gostar.';
+const title = 'Catálogo completo: todas as peças | Amoda';
+const description = 'Todas as peças da Amoda num só lugar, com filtros por categoria, tamanho, cor e preço. Escolhe online, experimenta primeiro e paga só o que levares.';
 
 // Пагинация self-canonical (как в категориях), фильтры отброшены
 const canonicalUrl = computed(() => {
